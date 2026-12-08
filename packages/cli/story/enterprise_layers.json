@@ -1,0 +1,75 @@
+{
+  "version": "1.0",
+  "description": "Maps real status page fixtures to enterprise business layers for article narrative framing.",
+  "layers": [
+    {
+      "id": "payments",
+      "display_name": "Payments & Billing",
+      "description": "Payment processing infrastructure — card networks, billing APIs, settlement pipelines. Downtime here means lost revenue per minute.",
+      "icon": "credit-card",
+      "fixture_source": "cloudflare-status",
+      "fixture_profile": {
+        "total_services": 479,
+        "groups": 8,
+        "operational": 403,
+        "degraded": 76
+      },
+      "executive_pointer": {
+        "healthy": "All payment processing infrastructure operating normally. No customer-facing billing impact.",
+        "degraded": "Payment processing infrastructure partially degraded. 76 of 479 services reporting non-operational status. Potential billing and settlement impact."
+      }
+    },
+    {
+      "id": "devtools",
+      "display_name": "Developer Platform",
+      "description": "Developer tools and CI/CD — source control, build pipelines, deployment automation. Degradation slows every engineering team.",
+      "icon": "terminal",
+      "fixture_source": "github-status",
+      "fixture_profile": {
+        "total_services": 12,
+        "groups": 0,
+        "operational": 12,
+        "degraded": 0
+      },
+      "executive_pointer": {
+        "healthy": "Developer platform fully operational. All CI/CD pipelines and source control systems running.",
+        "degraded": "Developer platform degraded. Engineering velocity reduced — deployments may be delayed."
+      }
+    },
+    {
+      "id": "customer",
+      "display_name": "Customer Platform",
+      "description": "Customer-facing applications — web frontends, edge delivery, serverless compute. Outages here are visible to end users.",
+      "icon": "globe",
+      "fixture_source": "vercel-status",
+      "fixture_profile": {
+        "total_services": 59,
+        "groups": 8,
+        "operational": 59,
+        "degraded": 0
+      },
+      "executive_pointer": {
+        "healthy": "Customer-facing platform fully operational. All web properties and edge delivery systems running.",
+        "degraded": "Customer-facing applications degraded. End users may experience errors or slow responses."
+      }
+    },
+    {
+      "id": "overall",
+      "display_name": "Enterprise Status",
+      "description": "Aggregated view across all business layers. The number a VP of Engineering sees first.",
+      "icon": "shield",
+      "fixture_source": null,
+      "aggregates": ["payments", "devtools", "customer"],
+      "fixture_profile": {
+        "total_services": 550,
+        "groups": 16,
+        "operational": 474,
+        "degraded": 76
+      },
+      "executive_pointer": {
+        "healthy": "All enterprise systems operating normally across payments, developer tools, and customer platform.",
+        "degraded": "Enterprise infrastructure partially degraded. Review individual business layers for impact assessment."
+      }
+    }
+  ]
+}
