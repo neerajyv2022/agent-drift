@@ -23,6 +23,7 @@ Read this ENTIRE file, then follow the reading order below before doing any work
 - `TOOL_BUILDER.md` — Builds the CLI, ground truth engine, diff engine, harness
 - `FIXTURE_ENGINEER.md` — Captures status pages, builds reproducible fixtures, writes parsers
 - `ARCHITECT.md` — Designs interfaces, reviews code, defines agent harness configs
+- `PR_REVIEWER.md` — Reviews every PR against the Constitution and best practice; its `agent-review` status gates merges into staging
 
 ## Project Context
 
