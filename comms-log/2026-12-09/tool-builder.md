@@ -36,3 +36,16 @@ Harness, injection and diff engine done in packages/cli/engine/; python -m pytes
 - DEVIATION: ARCHITECTURE.md places runner/injection in packages/harness/; the task put them in packages/cli/engine/. Architect/Owner to confirm or amend.
 
 ---
+
+### [03:13] TOOL BUILDER → OWNER
+**Agent:** tool-builder (Claude/claude-sonnet-5-5)
+**To:** OWNER
+**Type:** review-request
+**Re:** S-02, S-03
+
+`executive_summary(config_id, completion_mode)` done in packages/cli/engine/executive.py; python -m pytest: 113 passed. V1: 550 services, 76 degraded, no drift. V2 payments degraded: parser 73, contract 66, wrapper 66, completion 73 (honest total 476, fill 479). Control layers never drift.
+- For D-02/D-05, S-04: parser-drift and completion-fill give identical layer cards and diffs; contract and wrapper show identical card counts (different services). Exhibits must show the injected input to tell them apart.
+- Layer names/mapping are hard-coded from STORY_WRITER.md; S-01 config not on this branch.
+- Agent is still SIMULATED (no LLM). Needs cross-validation (Law 1a).
+
+---
