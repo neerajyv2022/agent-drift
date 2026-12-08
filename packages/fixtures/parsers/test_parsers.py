@@ -123,3 +123,20 @@ class TestStatuspageV2Parser:
         assert by_id == {"a": "unknown", "b": "unknown", "c": "up"}
         assert result["enterprise_summary"]["unknown"] == 2
         _validate_structure(result)
+
+    def test_missing_updated_at_yields_none_and_is_deterministic(self, tmp_path):
+        # Synthetic parser input written by the test itself; not a fixture.
+        synthetic = {
+            "page": {"name": "Synthetic"},
+            "components": [
+                {"id": "a", "name": "ok", "status": "operational", "group": False},
+            ],
+        }
+        p = tmp_path / "components.json"
+        p.write_text(json.dumps(synthetic), encoding="utf-8")
+        first = parse(str(p), "synthetic")
+        assert first["captured_at"] is None
+        _validate_structure(first)
+        for _ in range(3):
+            # Compare serialized form so key and list order are covered too.
+            assert json.dumps(parse(str(p), "synthetic")) == json.dumps(first)

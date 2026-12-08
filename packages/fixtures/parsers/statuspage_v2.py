@@ -7,11 +7,11 @@ Every non-group component is a service. The `showcase` flag is not used:
 some pages (Cloudflare) never set it, and filtering on it silently drops
 every service, which reads as "healthy" downstream. Group components are
 reported separately under `groups`. A missing or unrecognized status maps
-to "unknown" rather than being guessed.
+to "unknown" rather than being guessed. Likewise, `captured_at` is None when
+the page has no `updated_at`; the parser never reads the clock.
 """
 
 import json
-from datetime import datetime, timezone
 from pathlib import Path
 
 STATUS_MAP = {
@@ -69,7 +69,7 @@ def parse(fixture_path: str, source_name: str | None = None) -> dict:
 
     return {
         "source": source_name,
-        "captured_at": page.get("updated_at", datetime.now(timezone.utc).isoformat()),
+        "captured_at": page.get("updated_at"),
         "services": services,
         "groups": groups,
         "enterprise_summary": summary,
