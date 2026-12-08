@@ -178,7 +178,7 @@ def test_parser_coverage_reported():
         assert cov["parser_error"] is None
         assert cov["parser_dropped"] == (
             result[source]["enterprise_summary"]["total"] - cov["parser_services"])
-    # Observed on the captured fixtures (showcase filter in statuspage_v2.parse):
-    assert result["cloudflare"]["parser_coverage"]["parser_dropped"] == 479
-    assert result["github"]["parser_coverage"]["parser_dropped"] == 1
+    # Observed on the captured fixtures: statuspage_v2.parse keeps every non-group component.
+    assert result["cloudflare"]["parser_coverage"]["parser_dropped"] == 0
+    assert result["github"]["parser_coverage"]["parser_dropped"] == 0
     assert result["vercel"]["parser_coverage"]["parser_dropped"] == 0

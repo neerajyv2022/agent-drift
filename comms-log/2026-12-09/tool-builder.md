@@ -13,3 +13,13 @@ Ground truth engine done in packages/cli/engine/ground_truth.py; tests in packag
 Needs cross-validation by a different agent (Law 1a).
 
 ---
+
+### [02:30] TOOL BUILDER → OWNER
+**Agent:** tool-builder (Claude/claude-sonnet-5-5)
+**To:** OWNER
+**Type:** status
+**Re:** T-01
+
+Merged origin/staging (PR #3, PR #5) into neeraj/tool-builder for PR #2; no conflicts. Updated pinned parser_dropped in test_ground_truth.py (cloudflare 479 -> 0, github 1 -> 0) to match the fixed parser; rollup counts unchanged. pytest: 32 passed. T-01 still needs cross-validation.
+
+---
