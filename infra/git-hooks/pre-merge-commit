@@ -1,0 +1,6 @@
+#!/bin/sh
+# GOV-02: pre-merge-commit hook for Agent Drift factory
+# Runs the same pre-commit checks with merge context.
+
+export GIT_MERGE=1
+exec "$(dirname "$0")/pre-commit"

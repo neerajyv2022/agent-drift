@@ -1,0 +1,52 @@
+#!/bin/sh
+# GOV-02: pre-commit hook for Agent Drift factory
+# Blocks direct commits on main, enforces comms-log append-only, protects Constitution and delivery board.
+
+BRANCH=$(git symbolic-ref --short HEAD 2>/dev/null)
+BASE_BRANCH="main"
+
+# Block direct commits on base branch (unless DRIFT_OWNER=1)
+if [ "$BRANCH" = "$BASE_BRANCH" ] && [ "$DRIFT_OWNER" != "1" ]; then
+    echo "ERROR: Direct commits to $BASE_BRANCH are forbidden."
+    echo "Work on your agent branch and merge through staging."
+    echo "Owner override: set DRIFT_OWNER=1"
+    exit 1
+fi
+
+# Check for line deletions in comms-log/ (append-only)
+if git diff --cached --name-only | grep -q "^comms-log/"; then
+    DELETED_LINES=$(git diff --cached -- comms-log/ | grep "^-[^-]" | wc -l)
+    if [ "$DELETED_LINES" -gt 0 ]; then
+        echo "ERROR: comms-log/ is append-only. You are deleting $DELETED_LINES line(s)."
+        echo "Never edit or remove lines from comms-log."
+        exit 1
+    fi
+fi
+
+# Protect CONSTITUTION.md
+if git diff --cached --name-only | grep -q "^CONSTITUTION.md$"; then
+    if [ "$DRIFT_OWNER" != "1" ]; then
+        echo "ERROR: CONSTITUTION.md can only be edited by the Owner."
+        echo "Owner override: set DRIFT_OWNER=1"
+        exit 1
+    fi
+fi
+
+# Protect DELIVERY_PHASES.md (Owner only, or on staging)
+if git diff --cached --name-only | grep -q "^DELIVERY_PHASES.md$"; then
+    if [ "$DRIFT_OWNER" != "1" ] && [ "$BRANCH" != "staging" ]; then
+        echo "ERROR: DELIVERY_PHASES.md can only be edited by the Owner or on the staging branch."
+        exit 1
+    fi
+fi
+
+# Block DELIVERY_PHASES.md changes during merges into staging
+if [ -f "$(git rev-parse --git-dir)/MERGE_HEAD" ]; then
+    if git diff --cached --name-only | grep -q "^DELIVERY_PHASES.md$"; then
+        echo "ERROR: DELIVERY_PHASES.md changes during merges into staging are blocked."
+        echo "This prevents stale copies from overwriting the board."
+        exit 1
+    fi
+fi
+
+exit 0

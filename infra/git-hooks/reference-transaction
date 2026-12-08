@@ -1,0 +1,45 @@
+#!/bin/sh
+# GOV-02: reference-transaction hook for Agent Drift factory
+# Guards base branch. Cannot be bypassed with --no-verify.
+# Base (main) may only move to staging tip with a pass marker.
+
+BASE_BRANCH="main"
+STAGING_BRANCH="staging"
+
+while read OLD NEW REF; do
+    SHORT_REF=$(echo "$REF" | sed 's|refs/heads/||')
+
+    # Prevent base branch deletion
+    if [ "$SHORT_REF" = "$BASE_BRANCH" ] && [ "$NEW" = "0000000000000000000000000000000000000000" ]; then
+        echo "ERROR: Cannot delete $BASE_BRANCH branch."
+        exit 1
+    fi
+
+    # Guard base branch advancement
+    if [ "$SHORT_REF" = "$BASE_BRANCH" ] && [ "$NEW" != "0000000000000000000000000000000000000000" ]; then
+        # Base must equal staging tip
+        STAGING_TIP=$(git rev-parse "refs/heads/$STAGING_BRANCH" 2>/dev/null)
+        if [ "$NEW" != "$STAGING_TIP" ]; then
+            echo "ERROR: $BASE_BRANCH can only move to the $STAGING_BRANCH tip."
+            echo "Expected: $STAGING_TIP"
+            echo "Got:      $NEW"
+            exit 1
+        fi
+
+        # Check for pass marker (skip for markdown-only changes)
+        GIT_COMMON_DIR=$(git rev-parse --git-common-dir)
+        PASS_MARKER="$GIT_COMMON_DIR/drift-gate/$NEW"
+
+        # Check if changes are markdown-only
+        CHANGED_FILES=$(git diff --name-only "$OLD" "$NEW" 2>/dev/null)
+        NON_MD=$(echo "$CHANGED_FILES" | grep -v '\.md$' | head -1)
+
+        if [ -n "$NON_MD" ] && [ ! -f "$PASS_MARKER" ]; then
+            echo "ERROR: No integration test pass marker for $NEW."
+            echo "Run infra/integration-test.ps1 on staging first."
+            exit 1
+        fi
+    fi
+done
+
+exit 0
