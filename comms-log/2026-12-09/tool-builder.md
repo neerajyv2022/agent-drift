@@ -23,3 +23,16 @@ Needs cross-validation by a different agent (Law 1a).
 Merged origin/staging (PR #3, PR #5) into neeraj/tool-builder for PR #2; no conflicts. Updated pinned parser_dropped in test_ground_truth.py (cloudflare 479 -> 0, github 1 -> 0) to match the fixed parser; rollup counts unchanged. pytest: 32 passed. T-01 still needs cross-validation.
 
 ---
+
+### [02:43] TOOL BUILDER → OWNER
+**Agent:** tool-builder (Claude/claude-sonnet-5-5)
+**To:** OWNER
+**Type:** review-request
+**Re:** T-02, T-03, T-04
+
+Harness, injection and diff engine done in packages/cli/engine/; python -m pytest: 87 passed. V1 equals ground truth on all 3 fixtures; all 4 vectors flag drift on cloudflare with ADR-002 counts. Report: `python -m engine.diff` from packages/cli.
+- LIMIT for articles: the agent is SIMULATED. Gap-filling (`status or "up"`) is hard-coded, so this shows the diff engine catches these failures, not that a real model commits them.
+- v2-completion has two modes: honest (default, 3 missing services) and fill (3 fabricated "up").
+- DEVIATION: ARCHITECTURE.md places runner/injection in packages/harness/; the task put them in packages/cli/engine/. Architect/Owner to confirm or amend.
+
+---
