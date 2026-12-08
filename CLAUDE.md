@@ -24,6 +24,8 @@ Read this ENTIRE file, then follow the reading order below before doing any work
 - `FIXTURE_ENGINEER.md` — Captures status pages, builds reproducible fixtures, writes parsers
 - `ARCHITECT.md` — Designs interfaces, reviews code, defines agent harness configs
 - `PR_REVIEWER.md` — Reviews every PR against the Constitution and best practice; its `agent-review` status gates merges into staging
+- `STORY_WRITER.md` — Maps technical data to enterprise narrative for the LinkedIn article series
+- `DASHBOARD_DESIGNER.md` — Builds polished HTML dashboards and visual artifacts for articles
 
 ## Project Context
 
@@ -42,4 +44,4 @@ The tool uses McKeeman-style differential testing: same inputs, compare outputs,
 
 ## Current Phase
 
-Phase 1: POC 1 — Prove drift is reproducible and crude diffing catches it.
+Phase 1: Sprint 1 complete (87 tests, all green). Sprint 2: Story & visual artifacts for the article series.
