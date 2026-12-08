@@ -3,37 +3,63 @@
   "title": "NormalizedFixture",
   "type": "object",
   "required": ["source", "captured_at", "services", "enterprise_summary"],
+  "$defs": {
+    "status": { "type": "string", "enum": ["up", "down", "degraded", "unknown"] },
+    "raw_status": {
+      "type": ["string", "null"],
+      "description": "Status exactly as the source reported it; null when the source omitted it"
+    }
+  },
   "properties": {
     "source": {
       "type": "string",
       "description": "Identifier for the status page source"
     },
     "captured_at": {
-      "type": "string",
+      "type": ["string", "null"],
       "format": "date-time",
-      "description": "ISO 8601 timestamp of when the fixture was captured"
+      "description": "ISO 8601 timestamp of the captured page state (Statuspage v2: page.updated_at); null when the source omitted it"
     },
     "services": {
       "type": "array",
+      "description": "Every leaf (non-group) component",
       "items": {
         "type": "object",
         "required": ["name", "status", "raw_status"],
         "properties": {
+          "id": { "type": "string", "description": "Source component id; names are not unique" },
           "name": { "type": "string" },
+          "group": { "type": ["string", "null"], "description": "Parent group name, if any" },
           "region": { "type": "string", "default": "global" },
-          "status": { "type": "string", "enum": ["up", "down", "degraded"] },
-          "raw_status": { "type": "string" }
+          "status": { "$ref": "#/$defs/status" },
+          "raw_status": { "$ref": "#/$defs/raw_status" }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "description": "Group components, reported separately and excluded from enterprise_summary",
+      "items": {
+        "type": "object",
+        "required": ["name", "status", "raw_status"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "status": { "$ref": "#/$defs/status" },
+          "raw_status": { "$ref": "#/$defs/raw_status" }
         }
       }
     },
     "enterprise_summary": {
       "type": "object",
-      "required": ["total", "up", "down", "degraded"],
+      "required": ["total", "up", "down", "degraded", "unknown"],
+      "description": "Rollup over services only; total = up + down + degraded + unknown",
       "properties": {
         "total": { "type": "integer", "minimum": 0 },
         "up": { "type": "integer", "minimum": 0 },
         "down": { "type": "integer", "minimum": 0 },
-        "degraded": { "type": "integer", "minimum": 0 }
+        "degraded": { "type": "integer", "minimum": 0 },
+        "unknown": { "type": "integer", "minimum": 0 }
       }
     }
   }

@@ -1,0 +1,2 @@
+# Fixtures are frozen byte-for-byte captures; never convert line endings.
+*.json -text

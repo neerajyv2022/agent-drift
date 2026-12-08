@@ -12,11 +12,18 @@ Read this ENTIRE file, then follow the reading order below before doing any work
 5. **Your role file** — Your operating manual (see below).
 6. **ARCHITECTURE.md** — System design.
 
+## Agent Orchestration Rules
+
+- NEVER use the built-in Agent/Task subagent tool to spawn parallel workers or subagents.
+- ALWAYS read and follow the `orchestration` and `orca-cli` skills before running any multi-agent or worktree commands.
+- Dispatch all worker tasks, terminals, and worktrees exclusively through the `orca` CLI.
+
 ## Role Files
 
 - `TOOL_BUILDER.md` — Builds the CLI, ground truth engine, diff engine, harness
 - `FIXTURE_ENGINEER.md` — Captures status pages, builds reproducible fixtures, writes parsers
 - `ARCHITECT.md` — Designs interfaces, reviews code, defines agent harness configs
+- `PR_REVIEWER.md` — Reviews every PR against the Constitution and best practice; its `agent-review` status gates merges into staging
 
 ## Project Context
 
