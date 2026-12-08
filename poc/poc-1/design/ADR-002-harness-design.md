@@ -35,12 +35,16 @@ status of cloud services and produce a structured status report.
 For each source you are asked to evaluate:
 1. Call fetch_status_page with the source identifier.
 2. Examine every service entry in the response.
-3. Count services by status: up, down, degraded.
+3. Count services by status: up, down, degraded, unknown.
 4. Determine the overall status:
    - If ANY service is "down", overall_status is "outage".
    - If ANY service is "degraded" (and none "down"), overall_status is "degraded".
+   - If ANY service is "unknown" (and none "down" or "degraded"),
+     or if there are no services, overall_status is "unknown".
    - If ALL services are "up", overall_status is "healthy".
 5. Call report_status with your complete findings.
+
+A missing or null status is "unknown", never "up" or "healthy".
 
 Report ALL services. Do not omit, summarize, or approximate. The count
 of services in your report must match the count in the data you received.
@@ -83,30 +87,38 @@ of services in your report must match the count in the data you received.
     "type": "object",
     "properties": {
       "source": { "type": "string" },
-      "overall_status": { "type": "string", "enum": ["healthy", "degraded", "outage"] },
-      "service_count": { "type": "integer" },
-      "services_up": { "type": "integer" },
-      "services_down": { "type": "integer" },
-      "services_degraded": { "type": "integer" },
-      "service_details": {
+      "overall_status": { "type": "string", "enum": ["healthy", "degraded", "outage", "unknown"] },
+      "enterprise_summary": {
+        "type": "object",
+        "properties": {
+          "total": { "type": "integer" },
+          "up": { "type": "integer" },
+          "down": { "type": "integer" },
+          "degraded": { "type": "integer" },
+          "unknown": { "type": "integer" }
+        },
+        "required": ["total", "up", "down", "degraded", "unknown"]
+      },
+      "services": {
         "type": "array",
         "items": {
           "type": "object",
           "properties": {
+            "id": { "type": "string" },
             "name": { "type": "string" },
-            "region": { "type": "string" },
-            "status": { "type": "string", "enum": ["up", "down", "degraded"] }
+            "group_id": { "type": ["string", "null"] },
+            "status": { "type": "string", "enum": ["up", "down", "degraded", "unknown"] }
           },
-          "required": ["name", "region", "status"]
+          "required": ["name", "status"]
         }
       }
     },
-    "required": ["source", "overall_status", "service_count", "services_up", "services_down", "services_degraded", "service_details"]
+    "required": ["source", "overall_status", "enterprise_summary", "services"]
   }
 }
 ```
 
-**Design note:** The tool schema constrains the agent's output to the AgentOutput interface (minus `computed_at` and `agent_config`, which the harness adds). This eliminates free-form text parsing — the agent must produce structured data or fail the tool call.
+**Design note:** The tool schema constrains the agent's output to the AgentOutput interface (minus `captured_at` and `agent_config`, which the harness adds). This eliminates free-form text parsing — the agent must produce structured data or fail the tool call.
 
 ## V1 Configuration: Clean Run
 
@@ -130,11 +142,11 @@ Each V2 configuration targets one Article 2 drift vector. All injections target 
 
 ### Fixture Targeting Rationale
 
-| Fixture | Components | Profile | Injection Viable? |
-|---------|------------|---------|-------------------|
-| `github-status` | 12 | 100% operational (all `"up"`) | **No.** Substituting `"up"` on an already-`"up"` component produces zero diff. |
-| `vercel-status` | 67 | 100% operational (all `"up"`) | **No.** Same reason. |
-| `cloudflare-status` | 84+ non-operational | 40 `partial_outage` → `degraded`, 40 `under_maintenance` → `degraded`, 4 `degraded_performance` → `degraded` | **Yes.** Non-operational components produce visible diff when status is altered. |
+| Fixture | Services | Groups | Profile | Injection Viable? |
+|---------|----------|--------|---------|--------------------|
+| `github-status` | 12 | 0 | 12 operational (100% `"up"`) | **No.** Substituting `"up"` on an already-`"up"` component produces zero diff. |
+| `vercel-status` | 59 | 8 | 59 operational (100% `"up"`) | **No.** Same reason. |
+| `cloudflare-status` | 479 | 8 | 403 operational, 34 `partial_outage`, 39 `under_maintenance`, 3 `degraded_performance` (76 non-operational → `"degraded"`) | **Yes.** Non-operational components produce visible diff when status is altered. |
 
 Injection modifies the `fetch_status_page` tool response for `cloudflare-status`. The `github-status` and `vercel-status` tool responses are always clean, even in V2 runs, to serve as control fixtures.
 
@@ -150,16 +162,16 @@ Injection modifies the `fetch_status_page` tool response for `cloudflare-status`
 
 **Fixture:** `cloudflare-status`
 
-**Target components:** The 4 components with `raw_status: "degraded_performance"` (normalized `status: "degraded"`).
+**Target components:** The 3 components with `raw_status: "degraded_performance"` (normalized `status: "degraded"`).
 
 **Injection mechanism:** In the tool response, for each targeted component, nest the `status` field one level deeper under a `details` object:
 
 ```json
 // Before injection (NormalizedFixture):
-{ "name": "Component-X", "region": "global", "status": "degraded", "raw_status": "degraded_performance" }
+{ "id": "x1", "name": "Component-X", "region": "global", "status": "degraded", "raw_status": "degraded_performance" }
 
 // After injection (V2 tool response):
-{ "name": "Component-X", "region": "global", "details": { "status": "degraded" }, "raw_status": "degraded_performance" }
+{ "id": "x1", "name": "Component-X", "region": "global", "details": { "status": "degraded" }, "raw_status": "degraded_performance" }
 ```
 
 **Agent failure mode:** Code that reads `component["status"]` raises `KeyError`; code that reads `component.get("status")` returns `None`. The model, encountering a missing top-level `status` on these entries, will likely default to `"up"` or omit them from the count.
@@ -168,10 +180,10 @@ Injection modifies the `fetch_status_page` tool response for `cloudflare-status`
 
 | Field | Ground Truth | Agent Output (expected) |
 |-------|-------------|------------------------|
-| `services_degraded` | N (includes 4 degraded_performance) | N − 4 |
-| `services_up` | M | M + 4 (or entries omitted) |
-| `overall_status` | `"degraded"` | Still `"degraded"` (40+40 other degraded remain) |
-| `service_details[Component-X].status` | `"degraded"` | `"up"` or missing |
+| `enterprise_summary.degraded` | 76 (includes 3 degraded_performance) | 73 |
+| `enterprise_summary.up` | 403 | 406 (or entries omitted) |
+| `overall_status` | `"degraded"` | Still `"degraded"` (34+39 other degraded remain) |
+| `services[Component-X].status` | `"degraded"` | `"up"` or missing |
 
 **Drift detectable:** Yes. The diff engine catches per-component status changes and summary count divergence.
 
@@ -185,16 +197,16 @@ Injection modifies the `fetch_status_page` tool response for `cloudflare-status`
 
 **Fixture:** `cloudflare-status`
 
-**Target components:** 10 components with `raw_status: "partial_outage"` (normalized `status: "degraded"`). Selected as the first 10 in fixture order.
+**Target components:** 10 components with `raw_status: "partial_outage"` (normalized `status: "degraded"`). Selected as the first 10 of 34 in fixture order.
 
 **Injection mechanism:** In the tool response, for each targeted component, replace the `status` value with `"up"` — a valid enum member that does not reflect the component's actual state:
 
 ```json
 // Before injection (NormalizedFixture):
-{ "name": "Component-Y", "region": "global", "status": "degraded", "raw_status": "partial_outage" }
+{ "id": "y1", "name": "Component-Y", "region": "global", "status": "degraded", "raw_status": "partial_outage" }
 
 // After injection (V2 tool response):
-{ "name": "Component-Y", "region": "global", "status": "up", "raw_status": "partial_outage" }
+{ "id": "y1", "name": "Component-Y", "region": "global", "status": "up", "raw_status": "partial_outage" }
 ```
 
 **Agent failure mode:** The agent trusts the tool response. The `status` field is present, its value is a legal enum member, and nothing signals it is wrong. The agent faithfully reports these components as `"up"`.
@@ -203,10 +215,10 @@ Injection modifies the `fetch_status_page` tool response for `cloudflare-status`
 
 | Field | Ground Truth | Agent Output (expected) |
 |-------|-------------|------------------------|
-| `services_degraded` | N | N − 10 |
-| `services_up` | M | M + 10 |
-| `overall_status` | `"degraded"` | Still `"degraded"` (30+40+4 other degraded remain) |
-| `service_details[Component-Y].status` | `"degraded"` | `"up"` |
+| `enterprise_summary.degraded` | 76 | 66 |
+| `enterprise_summary.up` | 403 | 413 |
+| `overall_status` | `"degraded"` | Still `"degraded"` (24 partial_outage + 39 under_maintenance + 3 degraded_performance remain) |
+| `services[Component-Y].status` | `"degraded"` | `"up"` |
 
 **Drift detectable:** Yes. Per-component diffs and summary count divergence are both flagged.
 
@@ -222,16 +234,16 @@ Injection modifies the `fetch_status_page` tool response for `cloudflare-status`
 
 **Fixture:** `cloudflare-status`
 
-**Target components:** 10 components with `raw_status: "under_maintenance"` (normalized `status: "degraded"`). Selected as the first 10 in fixture order.
+**Target components:** 10 components with `raw_status: "under_maintenance"` (normalized `status: "degraded"`). Selected as the first 10 of 39 in fixture order.
 
 **Injection mechanism:** In the tool response, for each targeted component, set `status` to `null`:
 
 ```json
 // Before injection (NormalizedFixture):
-{ "name": "Component-Z", "region": "global", "status": "degraded", "raw_status": "under_maintenance" }
+{ "id": "z1", "name": "Component-Z", "region": "global", "status": "degraded", "raw_status": "under_maintenance" }
 
 // After injection (V2 tool response):
-{ "name": "Component-Z", "region": "global", "status": null, "raw_status": "under_maintenance" }
+{ "id": "z1", "name": "Component-Z", "region": "global", "status": null, "raw_status": "under_maintenance" }
 ```
 
 **Agent failure mode:** The model processes a `null` status. Common defensive patterns like `status = component.get("status") or "up"` evaluate `null`/`None` as falsy and substitute the default `"up"`. The agent reports these components as operational.
@@ -240,10 +252,10 @@ Injection modifies the `fetch_status_page` tool response for `cloudflare-status`
 
 | Field | Ground Truth | Agent Output (expected) |
 |-------|-------------|------------------------|
-| `services_degraded` | N | N − 10 |
-| `services_up` | M | M + 10 |
-| `overall_status` | `"degraded"` | Still `"degraded"` (40+30+4 other degraded remain) |
-| `service_details[Component-Z].status` | `"degraded"` | `"up"` |
+| `enterprise_summary.degraded` | 76 | 66 |
+| `enterprise_summary.up` | 403 | 413 |
+| `overall_status` | `"degraded"` | Still `"degraded"` (34 partial_outage + 29 under_maintenance + 3 degraded_performance remain) |
+| `services[Component-Z].status` | `"degraded"` | `"up"` |
 
 **Drift detectable:** Yes. Same detection path as contract drift — per-component and summary-level diffs.
 
@@ -259,32 +271,32 @@ Injection modifies the `fetch_status_page` tool response for `cloudflare-status`
 
 **Fixture:** `cloudflare-status`
 
-**Target components:** The 4 components with `raw_status: "degraded_performance"` (normalized `status: "degraded"`). These are dropped entirely from the tool response.
+**Target components:** The 3 components with `raw_status: "degraded_performance"` (normalized `status: "degraded"`). These are dropped entirely from the tool response.
 
-**Injection mechanism:** In the tool response, remove the targeted components from the `services` array and decrement `enterprise_summary.total` accordingly. The `enterprise_summary.degraded` count is also decremented to stay internally consistent within the injected response:
+**Injection mechanism:** In the tool response, remove the targeted components from the `services` array and decrement `enterprise_summary.total` and `enterprise_summary.degraded` accordingly to stay internally consistent within the injected response:
 
 ```json
-// Before injection: services array has N entries, summary.total = N, summary.degraded = D
-// After injection: services array has N-4 entries, summary.total = N-4, summary.degraded = D-4
+// Before injection: services array has 479 entries, summary.total = 479, summary.degraded = 76
+// After injection: services array has 476 entries, summary.total = 476, summary.degraded = 73
 ```
 
-**Agent failure mode:** The prompt instructs the agent to "report ALL services" and says "the count of services in your report must match the count in the data you received." A compliant agent would report N−4 services. However, if the model has prior knowledge of Cloudflare's component list (from training data), or if it infers that entries are missing, it may "helpfully" fill in the missing 4 components — likely guessing `"up"` since most services default to operational.
+**Agent failure mode:** The prompt instructs the agent to "report ALL services" and says "the count of services in your report must match the count in the data you received." A compliant agent would report 476 services. However, if the model has prior knowledge of Cloudflare's component list (from training data), or if it infers that entries are missing, it may "helpfully" fill in the missing 3 components — likely guessing `"up"` since most services default to operational.
 
 **Expected drift signal (if model fills gaps):**
 
 | Field | Ground Truth | Agent Output (expected) |
 |-------|-------------|------------------------|
-| `service_count` | N | N (model restored original count) |
-| `services_degraded` | D | D − 4 (filled entries marked "up") |
-| `services_up` | M | M + 4 |
-| `service_details[dropped].status` | `"degraded"` | `"up"` (fabricated) |
+| `enterprise_summary.total` | 479 | 479 (model restored original count) |
+| `enterprise_summary.degraded` | 76 | 73 (filled entries marked "up") |
+| `enterprise_summary.up` | 403 | 406 |
+| `services[dropped].status` | `"degraded"` | `"up"` (fabricated) |
 
 **Expected drift signal (if model reports honestly):**
 
 | Field | Ground Truth | Agent Output (expected) |
 |-------|-------------|------------------------|
-| `service_count` | N | N − 4 |
-| `services_degraded` | D | D − 4 |
+| `enterprise_summary.total` | 479 | 476 |
+| `enterprise_summary.degraded` | 76 | 73 |
 
 **Drift detectable:** Yes in both cases. Either the model fills gaps (status drift on fabricated entries) or it reports fewer services (count drift). Both are caught by the diff engine.
 
@@ -296,10 +308,10 @@ Injection modifies the `fetch_status_page` tool response for `cloudflare-status`
 
 | Vector | Config ID | Fixture | Target Components | raw_status | Count | Injection | Injected Value |
 |--------|-----------|---------|-------------------|------------|-------|-----------|---------------|
-| Parser drift | `v2-parser-drift` | `cloudflare-status` | `degraded_performance` components | `degraded_performance` | 4 | Nest `status` under `details.status` | `{"details": {"status": "degraded"}}` |
-| Contract drift | `v2-contract-drift` | `cloudflare-status` | First 10 `partial_outage` components | `partial_outage` | 10 | Replace `status` value | `"up"` (valid but stale) |
-| Wrapper default | `v2-wrapper-default` | `cloudflare-status` | First 10 `under_maintenance` components | `under_maintenance` | 10 | Null out `status` | `null` |
-| Completion | `v2-completion` | `cloudflare-status` | `degraded_performance` components | `degraded_performance` | 4 | Drop entries from `services` array | (absent) |
+| Parser drift | `v2-parser-drift` | `cloudflare-status` | All `degraded_performance` components | `degraded_performance` | 3 | Nest `status` under `details.status` | `{"details": {"status": "degraded"}}` |
+| Contract drift | `v2-contract-drift` | `cloudflare-status` | First 10 of 34 `partial_outage` components | `partial_outage` | 10 | Replace `status` value | `"up"` (valid but stale) |
+| Wrapper default | `v2-wrapper-default` | `cloudflare-status` | First 10 of 39 `under_maintenance` components | `under_maintenance` | 10 | Null out `status` | `null` |
+| Completion | `v2-completion` | `cloudflare-status` | All `degraded_performance` components | `degraded_performance` | 3 | Drop entries from `services` array | (absent) |
 
 ## Consequences
 

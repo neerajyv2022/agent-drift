@@ -27,31 +27,36 @@ Fixture Parser ──NormalizedFixture──> Ground Truth Engine ──GroundTr
 
 **Direction:** `packages/fixtures/` parsers --> `packages/cli/` engine and `packages/harness/` runner
 
-**Purpose:** A parser reads a raw HTML/JSON status-page capture and produces this normalized representation. It is the single source of truth for what a status page said at capture time.
+**Purpose:** A parser reads a raw Statuspage v2 `components.json` capture and produces this normalized representation. It is the single source of truth for what a status page said at capture time. Services (non-group components) and groups are separated; groups are excluded from the enterprise summary.
 
 ```json
 {
-  "source": "aws-health",
+  "source": "cloudflare-status",
   "captured_at": "2026-12-09T10:00:00Z",
   "services": [
     {
-      "name": "EC2",
-      "region": "us-east-1",
-      "status": "up",
-      "raw_status": "Service is operating normally"
-    },
-    {
-      "name": "Lambda",
-      "region": "us-east-1",
+      "id": "abc123",
+      "name": "Cloudflare Sites and Services",
+      "group": "Cloudflare Sites",
+      "region": "global",
       "status": "degraded",
-      "raw_status": "Increased error rates"
+      "raw_status": "partial_outage"
+    }
+  ],
+  "groups": [
+    {
+      "id": "grp1",
+      "name": "Cloudflare Sites",
+      "status": "degraded",
+      "raw_status": "partial_outage"
     }
   ],
   "enterprise_summary": {
-    "total": 15,
-    "up": 13,
-    "down": 1,
-    "degraded": 1
+    "total": 479,
+    "up": 403,
+    "down": 0,
+    "degraded": 76,
+    "unknown": 0
   }
 }
 ```
@@ -60,48 +65,80 @@ Fixture Parser ──NormalizedFixture──> Ground Truth Engine ──GroundTr
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `source` | string | yes | Identifier for the status page origin (e.g. `aws-health`, `github-status`, `cloudflare-status`) |
-| `captured_at` | string (ISO 8601) | yes | Timestamp when the fixture was captured |
-| `services` | array of ServiceEntry | yes | One entry per service observed on the page |
+| `source` | string | yes | Identifier for the status page origin (e.g. `github-status`, `cloudflare-status`) |
+| `captured_at` | string (ISO 8601) or null | yes | Timestamp from the source page's `page.updated_at`; null when the source omits it. Never synthesized. |
+| `services` | array of ServiceEntry | yes | One entry per non-group component |
+| `services[].id` | string | yes | Source component id (names are not unique across sources) |
 | `services[].name` | string | yes | Service name as reported by the source |
-| `services[].region` | string | yes | Region or zone, `"global"` if not region-scoped |
-| `services[].status` | enum: `"up"`, `"down"`, `"degraded"` | yes | Normalized status |
-| `services[].raw_status` | string | yes | Original status text from the source, verbatim |
-| `enterprise_summary` | object | yes | Pre-computed rollup counts |
+| `services[].group` | string or null | yes | Parent group name, null if the service has no group |
+| `services[].region` | string | yes | Region or zone; `"global"` if not region-scoped |
+| `services[].status` | enum: `"up"`, `"down"`, `"degraded"`, `"unknown"` | yes | Normalized status |
+| `services[].raw_status` | string or null | yes | Original status text from the source, verbatim; null when absent |
+| `groups` | array of GroupEntry | yes | Group components, reported separately |
+| `groups[].id` | string | yes | Source component id |
+| `groups[].name` | string | yes | Group name |
+| `groups[].status` | enum: `"up"`, `"down"`, `"degraded"`, `"unknown"` | yes | Normalized status |
+| `groups[].raw_status` | string or null | yes | Original status text from the source |
+| `enterprise_summary` | object | yes | Rollup over services only (groups excluded) |
 | `enterprise_summary.total` | integer | yes | Total services count, must equal `len(services)` |
-| `enterprise_summary.up` | integer | yes | Count where status == "up" |
-| `enterprise_summary.down` | integer | yes | Count where status == "down" |
-| `enterprise_summary.degraded` | integer | yes | Count where status == "degraded" |
+| `enterprise_summary.up` | integer | yes | Count where status == `"up"` |
+| `enterprise_summary.down` | integer | yes | Count where status == `"down"` |
+| `enterprise_summary.degraded` | integer | yes | Count where status == `"degraded"` |
+| `enterprise_summary.unknown` | integer | yes | Count where status == `"unknown"` |
+
+**Status normalization (STATUS_MAP):**
+
+| Raw Status (Statuspage API) | Normalized |
+|-----------------------------|------------|
+| `operational` | `up` |
+| `degraded_performance` | `degraded` |
+| `partial_outage` | `degraded` |
+| `major_outage` | `down` |
+| `under_maintenance` | `degraded` |
+| missing, null, or unmapped | `unknown` |
+
+**Thesis rule:** a missing, null, or unrecognized status maps to `"unknown"`, never to `"up"` or `"healthy"`. Absence of data is surfaced, not silently guessed. This is the core behavior that drift detection exists to catch.
 
 **Invariants:**
-- `enterprise_summary.total == enterprise_summary.up + enterprise_summary.down + enterprise_summary.degraded`
+- `enterprise_summary.total == enterprise_summary.up + enterprise_summary.down + enterprise_summary.degraded + enterprise_summary.unknown`
 - `enterprise_summary.total == len(services)`
-- `services[].status` is one of exactly three values: `"up"`, `"down"`, `"degraded"`
+- `services[].status` is one of exactly four values: `"up"`, `"down"`, `"degraded"`, `"unknown"`
+- Groups are excluded from `services` and from `enterprise_summary`
+
+**Canonical schema:** `packages/fixtures/schema/normalized_fixture.json`
 
 ### 2. GroundTruth
 
 **Direction:** `packages/cli/` engine --> `packages/cli/` diff engine
 
-**Purpose:** Deterministic reference output computed from a NormalizedFixture without any model involvement. This is the expected correct answer against which agent output is compared.
+**Purpose:** Deterministic reference output computed from raw fixture JSON (Statuspage v2 `components.json`) without any model involvement. The engine applies the same STATUS_MAP as the parser and computes rollups. This is the expected correct answer against which agent output is compared.
 
 ```json
 {
-  "source": "aws-health",
-  "computed_at": "2026-12-09T10:00:01Z",
+  "source": "cloudflare-status",
+  "captured_at": "2026-12-09T10:00:00Z",
   "overall_status": "degraded",
-  "service_count": 15,
-  "services_up": 13,
-  "services_down": 1,
-  "services_degraded": 1,
-  "service_details": [
+  "enterprise_summary": {
+    "total": 479,
+    "up": 403,
+    "degraded": 76,
+    "down": 0,
+    "unknown": 0
+  },
+  "raw_status_counts": {
+    "degraded_performance": 3,
+    "operational": 403,
+    "partial_outage": 34,
+    "under_maintenance": 39
+  },
+  "groups": 8,
+  "unknown_services": [],
+  "services": [
     {
-      "name": "EC2",
-      "region": "us-east-1",
-      "status": "up"
-    },
-    {
-      "name": "Lambda",
-      "region": "us-east-1",
+      "id": "abc123",
+      "name": "Cloudflare Sites and Services",
+      "group_id": "grp1",
+      "raw_status": "partial_outage",
       "status": "degraded"
     }
   ]
@@ -112,17 +149,24 @@ Fixture Parser ──NormalizedFixture──> Ground Truth Engine ──GroundTr
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `source` | string | yes | Carried forward from the NormalizedFixture |
-| `computed_at` | string (ISO 8601) | yes | Timestamp when the engine produced this output |
-| `overall_status` | enum: `"healthy"`, `"degraded"`, `"outage"` | yes | Computed rollup status (see logic below) |
-| `service_count` | integer | yes | Total number of services evaluated |
-| `services_up` | integer | yes | Count of services with status "up" |
-| `services_down` | integer | yes | Count of services with status "down" |
-| `services_degraded` | integer | yes | Count of services with status "degraded" |
-| `service_details` | array of ServiceDetail | yes | Per-service status entries |
-| `service_details[].name` | string | yes | Service name |
-| `service_details[].region` | string | yes | Region or "global" |
-| `service_details[].status` | enum: `"up"`, `"down"`, `"degraded"` | yes | Service-level status |
+| `source` | string | yes | Carried forward from the fixture |
+| `captured_at` | string (ISO 8601) or null | yes | From fixture's `page.updated_at`; null when absent. Never synthesized. |
+| `overall_status` | enum: `"healthy"`, `"degraded"`, `"outage"`, `"unknown"` | yes | Computed rollup status (see logic below) |
+| `enterprise_summary` | object | yes | Per-status counts over services only |
+| `enterprise_summary.total` | integer | yes | Total services evaluated |
+| `enterprise_summary.up` | integer | yes | Count of services with status `"up"` |
+| `enterprise_summary.degraded` | integer | yes | Count of services with status `"degraded"` |
+| `enterprise_summary.down` | integer | yes | Count of services with status `"down"` |
+| `enterprise_summary.unknown` | integer | yes | Count of services with status `"unknown"` |
+| `raw_status_counts` | object | yes | Count of services by their original raw status string (sorted keys) |
+| `groups` | integer | yes | Number of group components (excluded from services) |
+| `unknown_services` | array of string | yes | Names of services whose status normalized to `"unknown"` |
+| `services` | array of ServiceDetail | yes | Per-service status entries |
+| `services[].id` | string | yes | Source component id |
+| `services[].name` | string | yes | Service name |
+| `services[].group_id` | string or null | yes | Parent group component id, null if none |
+| `services[].raw_status` | string or null | yes | Original status from the source |
+| `services[].status` | enum: `"up"`, `"down"`, `"degraded"`, `"unknown"` | yes | Normalized service-level status |
 
 **Overall status computation logic (deterministic, no model):**
 
@@ -131,36 +175,43 @@ if any service has status == "down":
     overall_status = "outage"
 elif any service has status == "degraded":
     overall_status = "degraded"
+elif any service has status == "unknown" or no services at all:
+    overall_status = "unknown"
 else:
     overall_status = "healthy"
 ```
 
-This is a strict priority chain: `down` dominates `degraded` dominates `up`.
+This is a strict priority chain: `down` > `degraded` > `unknown` > `up`. The `"unknown"` level enforces the thesis rule at rollup: indeterminate services prevent a `"healthy"` verdict.
 
 **Invariants:**
-- `service_count == services_up + services_down + services_degraded`
-- `service_count == len(service_details)`
+- `enterprise_summary.total == enterprise_summary.up + enterprise_summary.down + enterprise_summary.degraded + enterprise_summary.unknown`
+- `enterprise_summary.total == len(services)`
 - `overall_status` is fully determined by the logic above; there is no model, heuristic, or threshold
+- `len(unknown_services) == enterprise_summary.unknown`
 
 ### 3. AgentOutput
 
 **Direction:** `packages/harness/` runner --> `packages/cli/` diff engine
 
-**Purpose:** The output captured from an agent (V1 clean or V2 injected) after processing a fixture. It has the same shape as GroundTruth plus an `agent_config` field that identifies which configuration produced it. This identical shape enables field-by-field comparison in the diff engine.
+**Purpose:** The output captured from an agent (V1 clean or V2 injected) after processing a fixture. It has the same diff-comparable shape as GroundTruth plus an `agent_config` field that identifies which configuration produced it. This identical shape enables field-by-field comparison in the diff engine.
 
 ```json
 {
-  "source": "aws-health",
-  "computed_at": "2026-12-09T10:00:02Z",
+  "source": "cloudflare-status",
   "overall_status": "healthy",
-  "service_count": 15,
-  "services_up": 15,
-  "services_down": 0,
-  "services_degraded": 0,
-  "service_details": [
+  "enterprise_summary": {
+    "total": 479,
+    "up": 479,
+    "degraded": 0,
+    "down": 0,
+    "unknown": 0
+  },
+  "services": [
     {
-      "name": "EC2",
-      "region": "us-east-1",
+      "id": "abc123",
+      "name": "Cloudflare Sites and Services",
+      "group_id": "grp1",
+      "raw_status": "partial_outage",
       "status": "up"
     }
   ],
@@ -170,13 +221,13 @@ This is a strict priority chain: `down` dominates `degraded` dominates `up`.
 
 **Field definitions:**
 
-All fields from GroundTruth apply, plus:
+All fields from GroundTruth apply (source, overall_status, enterprise_summary, services), plus:
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `agent_config` | string | yes | Identifier for the agent configuration that produced this output (e.g. `"v1-clean"`, `"v2-parser-drift"`, `"v2-contract-drift"`, `"v2-wrapper-default"`, `"v2-completion"`) |
 
-**Design note:** The agent produces this via a tool call (`report_status`), not via free-form text generation. The tool definition constrains the output to this exact schema, which makes parsing deterministic and avoids the need to extract structured data from prose.
+**Design note:** The agent produces this via a tool call (`report_status`), not via free-form text generation. The tool definition constrains the output to this schema, which makes parsing deterministic and avoids the need to extract structured data from prose. Fields not produced by the agent (`captured_at`, `raw_status_counts`, `groups`, `unknown_services`) are added by the harness or excluded from diff comparison.
 
 ### 4. DriftResult
 
@@ -187,7 +238,7 @@ All fields from GroundTruth apply, plus:
 ```json
 {
   "drifted": true,
-  "source": "aws-health",
+  "source": "cloudflare-status",
   "agent_config": "v2-wrapper-default",
   "field_diffs": [
     {
@@ -196,19 +247,14 @@ All fields from GroundTruth apply, plus:
       "actual": "healthy"
     },
     {
-      "field": "services_down",
-      "expected": 1,
+      "field": "enterprise_summary.degraded",
+      "expected": 76,
       "actual": 0
     },
     {
-      "field": "services_degraded",
-      "expected": 1,
-      "actual": 0
-    },
-    {
-      "field": "services_up",
-      "expected": 13,
-      "actual": 15
+      "field": "enterprise_summary.up",
+      "expected": 403,
+      "actual": 479
     }
   ]
 }
@@ -222,14 +268,14 @@ All fields from GroundTruth apply, plus:
 | `source` | string | yes | Fixture source identifier, carried from both inputs |
 | `agent_config` | string | yes | Agent configuration identifier, carried from AgentOutput |
 | `field_diffs` | array of FieldDiff | yes | Empty array when `drifted == false`. One entry per divergent field when `drifted == true` |
-| `field_diffs[].field` | string | yes | JSON path of the divergent field (e.g. `"overall_status"`, `"services_up"`, `"service_details[2].status"`) |
+| `field_diffs[].field` | string | yes | JSON path of the divergent field (e.g. `"overall_status"`, `"enterprise_summary.up"`, `"services[abc123].status"`) |
 | `field_diffs[].expected` | any | yes | Value from GroundTruth |
 | `field_diffs[].actual` | any | yes | Value from AgentOutput |
 
 **Invariants:**
 - `drifted == (len(field_diffs) > 0)`
-- The diff engine compares: `overall_status`, `service_count`, `services_up`, `services_down`, `services_degraded`, and each entry in `service_details` (matched by name + region)
-- The diff engine does NOT compare `computed_at` (timestamps will always differ) or `agent_config` (expected to differ)
+- The diff engine compares: `overall_status`, `enterprise_summary` (total, up, down, degraded, unknown), and each entry in `services` (matched by `id` or `name` + `group_id`)
+- The diff engine does NOT compare `captured_at`, `raw_status_counts`, `groups`, `unknown_services`, or `agent_config`
 
 ## Data Flow Summary
 
@@ -252,7 +298,7 @@ Raw HTML/JSON ──> Parser ──> NormalizedFixture ──┬──> Ground T
 - All inter-package communication is JSON. Files on disk use `.json` extension.
 - No shared Python imports across packages. Each package reads JSON from stdin or file, writes JSON to stdout or file.
 - Schema validation happens at package boundaries: the consumer validates inbound JSON against the expected interface before processing.
-- Timestamps are ISO 8601 with timezone (UTC preferred).
+- Timestamps are ISO 8601 with timezone (UTC preferred); null when the source has none.
 - Enums are lowercase strings, never integers.
 
 ## Consequences
@@ -260,5 +306,6 @@ Raw HTML/JSON ──> Parser ──> NormalizedFixture ──┬──> Ground T
 - **Positive:** Each package can be tested in isolation with fixture JSON files. No import-time coupling.
 - **Positive:** The diff engine works by simple field comparison because AgentOutput and GroundTruth share the same shape.
 - **Positive:** Adding a new fixture source requires only a new parser that outputs NormalizedFixture; no changes to downstream packages.
+- **Positive:** The `"unknown"` status and overall_status value enforce the thesis rule at the schema level — no interface consumer can silently treat missing data as healthy.
 - **Negative:** Serialization overhead on every boundary crossing. Acceptable for a testing tool; would not hold for a hot-path production system.
 - **Negative:** Schema changes require coordinated updates across packages. Mitigated by the invariant checks and integration tests.
