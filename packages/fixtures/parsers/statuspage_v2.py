@@ -2,6 +2,12 @@
 
 Used by GitHub Status, Cloudflare Status, Vercel Status, and any
 Atlassian Statuspage-powered status page.
+
+Every non-group component is a service. The `showcase` flag is not used:
+some pages (Cloudflare) never set it, and filtering on it silently drops
+every service, which reads as "healthy" downstream. Group components are
+reported separately under `groups`. A missing or unrecognized status maps
+to "unknown" rather than being guessed.
 """
 
 import json
@@ -16,6 +22,12 @@ STATUS_MAP = {
     "under_maintenance": "degraded",
 }
 
+NORMALIZED_STATUSES = ("up", "down", "degraded", "unknown")
+
+
+def normalize_status(raw_status) -> str:
+    return STATUS_MAP.get(raw_status, "unknown")
+
 
 def parse(fixture_path: str, source_name: str | None = None) -> dict:
     path = Path(fixture_path)
@@ -27,34 +39,38 @@ def parse(fixture_path: str, source_name: str | None = None) -> dict:
         source_name = page["name"].lower().replace(" ", "-")
 
     components = raw["components"]
-    services = []
-    for c in components:
-        if c.get("group", False):
-            continue
-        if not c.get("showcase", False):
-            continue
+    group_names = {c["id"]: c["name"] for c in components if c.get("group", False)}
 
-        raw_status = c["status"]
-        normalized = STATUS_MAP.get(raw_status, "degraded")
-        services.append({
+    services = []
+    groups = []
+    for c in components:
+        raw_status = c.get("status")
+        entry = {
+            "id": c["id"],
             "name": c["name"],
+            "status": normalize_status(raw_status),
+            "raw_status": raw_status,
+        }
+        if c.get("group", False):
+            groups.append(entry)
+            continue
+        services.append({
+            "id": entry["id"],
+            "name": entry["name"],
+            "group": group_names.get(c.get("group_id")),
             "region": "global",
-            "status": normalized,
+            "status": entry["status"],
             "raw_status": raw_status,
         })
 
-    up = sum(1 for s in services if s["status"] == "up")
-    down = sum(1 for s in services if s["status"] == "down")
-    degraded = sum(1 for s in services if s["status"] == "degraded")
+    summary = {"total": len(services)}
+    for status in NORMALIZED_STATUSES:
+        summary[status] = sum(1 for s in services if s["status"] == status)
 
     return {
         "source": source_name,
         "captured_at": page.get("updated_at", datetime.now(timezone.utc).isoformat()),
         "services": services,
-        "enterprise_summary": {
-            "total": len(services),
-            "up": up,
-            "down": down,
-            "degraded": degraded,
-        },
+        "groups": groups,
+        "enterprise_summary": summary,
     }
