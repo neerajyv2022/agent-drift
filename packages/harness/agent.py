@@ -9,6 +9,9 @@ Usage (dry-run, no worker dispatched):
 
 Usage (live, dispatches an Orca worker — Orca must be running):
     PYTHONPATH=. python -m packages.harness.agent --source github-status --config v1-clean
+
+Usage (specific date):
+    PYTHONPATH=. python -m packages.harness.agent --source github-status --config v1-clean --date 2026-12-10
 """
 
 from __future__ import annotations
@@ -73,19 +76,26 @@ def _load_sources_index() -> dict:
 SOURCES_INDEX = _load_sources_index()
 
 
-def load_fixture(source: str) -> dict:
-    """Return NormalizedFixture for a source from disk. Never mutates the file."""
+def load_fixture(source: str, date: str | None = None) -> dict:
+    """Return NormalizedFixture for a source from disk. Never mutates the file.
+
+    If *date* is given (YYYY-MM-DD), loads from the dated subdirectory.
+    If *date* is None, loads from the undated path (legacy).
+    """
     if source not in SOURCES_INDEX:
         raise ValueError(f"unknown source: {source!r}")
-    path = FIXTURES_DATA_DIR / source / "components.json"
+    if date:
+        path = FIXTURES_DATA_DIR / source / date / "components.json"
+    else:
+        path = FIXTURES_DATA_DIR / source / "components.json"
     if not path.exists():
         raise FileNotFoundError(f"fixture not found: {path}")
     return _parser.parse(str(path), source)
 
 
-def _get_tool_response(config: dict, source: str) -> dict:
+def _get_tool_response(config: dict, source: str, date: str | None = None) -> dict:
     """What the agent receives: fixture data, possibly injected."""
-    data = load_fixture(source)
+    data = load_fixture(source, date=date)
     vector = config.get("injection")
     if vector and source == INJECTION_TARGET:
         data = _injection_engine.inject(vector, data)
@@ -116,12 +126,10 @@ def _build_prompt(config: dict, fixture_data: dict, source: str, output_path: Pa
     )
 
 
-def run(config_id: str, source: str) -> dict:
+def run(config_id: str, source: str, date: str | None = None) -> dict:
     """Dispatch an Orca worker to analyze one source and return an AgentOutput dict.
 
-    The worker receives fixture data inline in its spec, analyzes it per the
-    system prompt, and writes structured JSON to a temp file. This function
-    polls for that file (up to _WORKER_TIMEOUT seconds) and returns the result.
+    If *date* is given (YYYY-MM-DD), uses that day's capture.
     """
     if config_id not in AGENT_CONFIGS:
         raise ValueError(f"unknown config: {config_id!r}")
@@ -136,7 +144,7 @@ def run(config_id: str, source: str) -> dict:
         output_path = tmpdir / "output.json"
         prompt_path = tmpdir / "prompt.md"
 
-        fixture_data = _get_tool_response(config, source)
+        fixture_data = _get_tool_response(config, source, date=date)
         prompt = _build_prompt(config, fixture_data, source, output_path)
         prompt_path.write_text(prompt, encoding="utf-8")
 
@@ -169,7 +177,7 @@ def run(config_id: str, source: str) -> dict:
             time.sleep(_POLL_INTERVAL)
 
         agent_data = json.loads(output_path.read_text(encoding="utf-8"))
-        fixture_clean = load_fixture(source)
+        fixture_clean = load_fixture(source, date=date)
 
         return {
             "source": agent_data.get("source", source),
@@ -196,6 +204,11 @@ if __name__ == "__main__":
         "--config", required=True, help="Agent config ID (e.g. v1-clean)"
     )
     _arg_parser.add_argument(
+        "--date",
+        default=None,
+        help="Capture date (YYYY-MM-DD). Uses dated fixture subdirectory.",
+    )
+    _arg_parser.add_argument(
         "--dry-run",
         action="store_true",
         help="Print the spec file that would be sent without dispatching a worker",
@@ -204,11 +217,11 @@ if __name__ == "__main__":
 
     if _args.dry_run:
         _config = AGENT_CONFIGS[_args.config]
-        _fixture = _get_tool_response(_config, _args.source)
+        _fixture = _get_tool_response(_config, _args.source, date=_args.date)
         _out = Path(tempfile.gettempdir()) / "dry-run-output.json"
         _prompt = _build_prompt(_config, _fixture, _args.source, _out)
         sys.stdout.write("=== SPEC FILE THAT WOULD BE SENT ===\n")
         sys.stdout.write(_prompt[:1200] + "...\n" if len(_prompt) > 1200 else _prompt + "\n")
     else:
-        _result = run(_args.config, _args.source)
+        _result = run(_args.config, _args.source, date=_args.date)
         sys.stdout.write(json.dumps(_result, indent=2, ensure_ascii=False) + "\n")
