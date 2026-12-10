@@ -4,7 +4,7 @@ These are four scenarios showing how an agentic workflow could silently corrupt 
 
 ---
 
-## 1. The API Restructuring That Hid a Payment Outage
+## 1. The API Restructuring That Masked a Degradation
 
 **Vector: Parser Drift** | Config: `v2-parser-drift`
 
@@ -42,7 +42,7 @@ A caching layer between the status API and the agent serves stale data. The resp
 
 ---
 
-## 3. The Null Safety That Swallowed an Outage
+## 3. The Null Safety That Swallowed a Maintenance Window
 
 **Vector: Wrapper Default** | Config: `v2-wrapper-default`
 
@@ -89,6 +89,6 @@ Every vector follows the same progression:
 3. **The output looks correct** — valid JSON, valid schema, plausible numbers.
 4. **Leadership could act on the wrong picture** — a deployment proceeds, a maintenance scope is misjudged, a degradation is missed.
 
-Each vector affects at most 10 services per run — a 2.1% error rate against 479 services. Across all four vectors, 23 distinct services are targeted. The numbers are small enough to pass casual review, and existing monitoring — health checks, schema validation, HTTP status codes — would not catch any of them. Only differential testing catches it: same input, compare outputs, flag divergence.
+Each vector affects at most 10 services per run — a 2.1% error rate against 479 services. Across all four vectors, 23 distinct services are targeted. Schema validation catches two of them: parser drift (the `status` field is missing at the top level) and wrapper default (`status` is `null`, not a valid string). But contract drift and completion pass schema validation cleanly — the data is structurally correct with the wrong values, or the right shape with fabricated entries. Health checks and HTTP status codes catch none. For the vectors that slip past validation, only differential testing catches it: same input, compare outputs, flag divergence.
 
 This is the gray failure in the agent layer. The system is not down. The system is *wrong*.
