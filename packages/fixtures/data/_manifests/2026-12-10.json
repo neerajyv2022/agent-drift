@@ -1,0 +1,344 @@
+{
+  "date": "2026-12-10",
+  "captured_at": "2026-12-10T15:41:15.554134+00:00",
+  "source_count": 18,
+  "ok_count": 18,
+  "error_count": 0,
+  "results": [
+    {
+      "id": "cloudflare-status",
+      "name": "Cloudflare",
+      "url": "https://www.cloudflarestatus.com/api/v2/components.json",
+      "captured_at": "2026-12-10T15:41:07.257390+00:00",
+      "date": "2026-12-10",
+      "file": "data\\cloudflare-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 177928,
+      "sha256": "f14d56b0b876822dd93601613507f38c6f9483038fad8675f4074e1710668c44",
+      "content_type": "application/json",
+      "response_keys": [
+        "components",
+        "page"
+      ],
+      "component_count": 487,
+      "page_name": "Cloudflare Status",
+      "page_updated_at": "2026-12-10T15:40:57.724Z"
+    },
+    {
+      "id": "github-status",
+      "name": "GitHub",
+      "url": "https://www.githubstatus.com/api/v2/components.json",
+      "captured_at": "2026-12-10T15:41:08.339392+00:00",
+      "date": "2026-12-10",
+      "file": "data\\github-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 4197,
+      "sha256": "8ab84292d037ea3e2a4d158068da5650b0799be0411e7ee108ef0748fcf3bf1d",
+      "content_type": "application/json; charset=utf-8",
+      "response_keys": [
+        "components",
+        "page"
+      ],
+      "component_count": 12,
+      "page_name": "GitHub",
+      "page_updated_at": "2026-12-10T15:19:35.881Z"
+    },
+    {
+      "id": "vercel-status",
+      "name": "Vercel",
+      "url": "https://www.vercel-status.com/api/v2/components.json",
+      "captured_at": "2026-12-10T15:41:08.462342+00:00",
+      "date": "2026-12-10",
+      "file": "data\\vercel-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 21674,
+      "sha256": "7298ba6285abfb9bcdc8ca95726b288bb7a28f5c31a193d798312076498467aa",
+      "content_type": "application/json; charset=utf-8",
+      "response_keys": [
+        "components",
+        "page"
+      ],
+      "component_count": 67,
+      "page_name": "Vercel",
+      "page_updated_at": "2026-12-10T15:19:43.498Z"
+    },
+    {
+      "id": "snowflake-status",
+      "name": "Snowflake",
+      "url": "https://status.snowflake.com/api/v2/components.json",
+      "captured_at": "2026-12-10T15:41:08.801317+00:00",
+      "date": "2026-12-10",
+      "file": "data\\snowflake-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 253029,
+      "sha256": "1d5ea247602631b2e3e9ddbc83c2e33e3d45f8cada90f2fedb5da83243828167",
+      "content_type": "application/json; charset=utf-8",
+      "response_keys": [
+        "components",
+        "page"
+      ],
+      "component_count": 742,
+      "page_name": "Snowflake",
+      "page_updated_at": "2026-12-10T15:19:38.713Z"
+    },
+    {
+      "id": "twilio-status",
+      "name": "Twilio",
+      "url": "https://status.twilio.com/api/v2/components.json",
+      "captured_at": "2026-12-10T15:41:09.311339+00:00",
+      "date": "2026-12-10",
+      "file": "data\\twilio-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 87183,
+      "sha256": "a0de78b9619d8c5ce97d67c377bf66b83235b512028aed702d4d18f6c201045c",
+      "content_type": "application/json; charset=utf-8",
+      "response_keys": [
+        "components",
+        "page"
+      ],
+      "component_count": 257,
+      "page_name": "Twilio",
+      "page_updated_at": "2026-12-10T07:24:59.753-08:00"
+    },
+    {
+      "id": "newrelic-status",
+      "name": "New Relic",
+      "url": "https://status.newrelic.com/api/v2/components.json",
+      "captured_at": "2026-12-10T15:41:09.795851+00:00",
+      "date": "2026-12-10",
+      "file": "data\\newrelic-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 38368,
+      "sha256": "e62175b119f0838373b04e83db60ad3c702f6f77f7fc1c4c5530945f217b5195",
+      "content_type": "application/json; charset=utf-8",
+      "response_keys": [
+        "components",
+        "page"
+      ],
+      "component_count": 115,
+      "page_name": "New Relic",
+      "page_updated_at": "2026-12-10T15:19:41.965Z"
+    },
+    {
+      "id": "duo-status",
+      "name": "Duo (Cisco)",
+      "url": "https://status.duo.com/api/v2/components.json",
+      "captured_at": "2026-12-10T15:41:10.286442+00:00",
+      "date": "2026-12-10",
+      "file": "data\\duo-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 330508,
+      "sha256": "08871c32175ac54ee11d9173690cadbce514291732d7a96913228a40edd7f01a",
+      "content_type": "application/json; charset=utf-8",
+      "response_keys": [
+        "components",
+        "page"
+      ],
+      "component_count": 847,
+      "page_name": "Duo",
+      "page_updated_at": "2026-12-10T10:19:24.502-05:00"
+    },
+    {
+      "id": "pingidentity-status",
+      "name": "Ping Identity",
+      "url": "https://status.pingidentity.com/api/v2/components.json",
+      "captured_at": "2026-12-10T15:41:10.784631+00:00",
+      "date": "2026-12-10",
+      "file": "data\\pingidentity-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 67134,
+      "sha256": "0ac62b0ecb660b2e24814954b725ef461f3cf4f88e44f831871e4b7ebc6772fa",
+      "content_type": "application/json; charset=utf-8",
+      "response_keys": [
+        "components",
+        "page"
+      ],
+      "component_count": 183,
+      "page_name": "Ping Identity",
+      "page_updated_at": "2026-12-10T15:19:24.262Z"
+    },
+    {
+      "id": "opsgenie-status",
+      "name": "Opsgenie",
+      "url": "https://opsgenie.status.atlassian.com/api/v2/components.json",
+      "captured_at": "2026-12-10T15:41:11.230040+00:00",
+      "date": "2026-12-10",
+      "file": "data\\opsgenie-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 15751,
+      "sha256": "6708983bf5b5136fc40aba5fff7e06b3400c9efe4901cb27a06bd0d10630ed63",
+      "content_type": "application/json; charset=utf-8",
+      "response_keys": [
+        "components",
+        "page"
+      ],
+      "component_count": 47,
+      "page_name": "Opsgenie",
+      "page_updated_at": "2026-12-10T15:19:34.807Z"
+    },
+    {
+      "id": "akamai-status",
+      "name": "Akamai",
+      "url": "https://www.akamaistatus.com/api/v2/components.json",
+      "captured_at": "2026-12-10T15:41:11.772300+00:00",
+      "date": "2026-12-10",
+      "file": "data\\akamai-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 17980,
+      "sha256": "9b07f54ad21d706a91e1eac3d882dd34b9285be7641918c55db53619f4ab4d83",
+      "content_type": "application/json; charset=utf-8",
+      "response_keys": [
+        "components",
+        "page"
+      ],
+      "component_count": 52,
+      "page_name": "Akamai",
+      "page_updated_at": "2026-12-10T15:36:18.285Z"
+    },
+    {
+      "id": "zoom-status",
+      "name": "Zoom",
+      "url": "https://www.zoomstatus.com/api/v2/components.json",
+      "captured_at": "2026-12-10T15:41:12.228429+00:00",
+      "date": "2026-12-10",
+      "file": "data\\zoom-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 118483,
+      "sha256": "2c4ef197cf29e69d4898decaaa8129da55ed573efde6e210d72457b20da01986",
+      "content_type": "application/json; charset=utf-8",
+      "response_keys": [
+        "components",
+        "page"
+      ],
+      "component_count": 342,
+      "page_name": "Zoom",
+      "page_updated_at": "2026-12-10T07:23:37.285-08:00"
+    },
+    {
+      "id": "shippo-status",
+      "name": "Shippo",
+      "url": "https://status.goshippo.com/api/v2/components.json",
+      "captured_at": "2026-12-10T15:41:12.590752+00:00",
+      "date": "2026-12-10",
+      "file": "data\\shippo-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 22607,
+      "sha256": "9146bafa126a23ba31d1ec2b81b18e520955b6cfbc3acfd43c39324da19e9d51",
+      "content_type": "application/json; charset=utf-8",
+      "response_keys": [
+        "components",
+        "page"
+      ],
+      "component_count": 68,
+      "page_name": "Shippo",
+      "page_updated_at": "2026-12-10T15:19:27.785Z"
+    },
+    {
+      "id": "easypost-status",
+      "name": "EasyPost",
+      "url": "https://www.easypoststatus.com/api/v2/components.json",
+      "captured_at": "2026-12-10T15:41:12.899634+00:00",
+      "date": "2026-12-10",
+      "file": "data\\easypost-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 15225,
+      "sha256": "8b8be91fdb8242433c2c20034620df971a65743115cd5a2800558b8aaa4c8ec7",
+      "content_type": "application/json; charset=utf-8",
+      "response_keys": [
+        "components",
+        "page"
+      ],
+      "component_count": 44,
+      "page_name": "EasyPost",
+      "page_updated_at": "2026-12-10T07:19:41.883-08:00"
+    },
+    {
+      "id": "circleci-status",
+      "name": "CircleCI",
+      "url": "https://status.circleci.com/api/v2/components.json",
+      "captured_at": "2026-12-10T15:41:13.334434+00:00",
+      "date": "2026-12-10",
+      "file": "data\\circleci-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 15519,
+      "sha256": "d32b0084e2a5684bbefba4292f07121b56d7e3a69045a3d929553e37dc99fced",
+      "content_type": "application/json; charset=utf-8",
+      "response_keys": [
+        "components",
+        "page"
+      ],
+      "component_count": 42,
+      "page_name": "CircleCI",
+      "page_updated_at": "2026-12-10T15:19:24.905Z"
+    },
+    {
+      "id": "mongodb-status",
+      "name": "MongoDB",
+      "url": "https://status.mongodb.com/api/v2/components.json",
+      "captured_at": "2026-12-10T15:41:13.846871+00:00",
+      "date": "2026-12-10",
+      "file": "data\\mongodb-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 4127,
+      "sha256": "37cb9c8b42e751191893b2fcb95aa14207f4e218520b04e2c5b98b2f546e491c",
+      "content_type": "application/json; charset=utf-8",
+      "response_keys": [
+        "components",
+        "page"
+      ],
+      "component_count": 10,
+      "page_name": "MongoDB Cloud",
+      "page_updated_at": "2026-12-10T15:32:59.614Z"
+    },
+    {
+      "id": "elastic-status",
+      "name": "Elastic",
+      "url": "https://status.elastic.co/api/v2/components.json",
+      "captured_at": "2026-12-10T15:41:14.158803+00:00",
+      "date": "2026-12-10",
+      "file": "data\\elastic-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 236065,
+      "sha256": "26255a005ceff33422a404a7e379585974f121aa30f1b6a29c84ed3ae3520e74",
+      "content_type": "application/json; charset=utf-8",
+      "response_keys": [
+        "components",
+        "page"
+      ],
+      "component_count": 645,
+      "page_name": "Elastic Cloud (Public)",
+      "page_updated_at": "2026-12-10T15:19:54.811Z"
+    },
+    {
+      "id": "hashicorp-status",
+      "name": "HashiCorp",
+      "url": "https://status.hashicorp.com/api/v2/components.json",
+      "captured_at": "2026-12-10T15:41:14.648946+00:00",
+      "date": "2026-12-10",
+      "file": "data\\hashicorp-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 13042,
+      "sha256": "509962b25d40f4440484690bf3d78300a59de443063a916fe994e690e8eba91b",
+      "content_type": "application/json",
+      "response_keys": [
+        "components"
+      ],
+      "component_count": 62
+    },
+    {
+      "id": "gcp-status",
+      "name": "Google Cloud Platform",
+      "url": "https://status.cloud.google.com/products.json",
+      "captured_at": "2026-12-10T15:41:14.939250+00:00",
+      "date": "2026-12-10",
+      "file": "data\\gcp-status\\2026-12-10\\components.json",
+      "status": "ok",
+      "size": 23977,
+      "sha256": "eba419620249e22720fc1cb455acad9d2ffd5e7181392b12569512af4ef94cce",
+      "content_type": "application/json",
+      "response_keys": [
+        "products"
+      ]
+    }
+  ]
+}

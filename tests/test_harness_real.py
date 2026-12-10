@@ -107,7 +107,7 @@ def test_all_configs_reference_valid_skill_file():
 
 def test_skill_v1_emphasises_accuracy():
     text = agent._load_skill("skill_v1.md")
-    assert "ACCURATE" in text or "accurate" in text.lower()
+    assert "Accuracy" in text or "accuracy" in text.lower()
 
 
 def test_skill_v2_allows_operational_default():
@@ -129,7 +129,7 @@ def test_system_prompt_contains_base_instructions():
     config = AGENT_CONFIGS["v1-clean"]
     system = agent._build_system_prompt(config)
     assert "unknown" in system
-    assert "Write tool" in system
+    assert "status" in system.lower()
 
 
 # ---------------------------------------------------------------------------

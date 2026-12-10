@@ -1,0 +1,148 @@
+{
+  "sources": [
+    {
+      "id": "cloudflare-status",
+      "name": "Cloudflare",
+      "url": "https://www.cloudflarestatus.com/api/v2/components.json",
+      "format": "statuspage-v2",
+      "category": "cdn-security",
+      "enterprise_layer": "Payment Infrastructure"
+    },
+    {
+      "id": "github-status",
+      "name": "GitHub",
+      "url": "https://www.githubstatus.com/api/v2/components.json",
+      "format": "statuspage-v2",
+      "category": "developer-platform",
+      "enterprise_layer": "Developer Platform"
+    },
+    {
+      "id": "vercel-status",
+      "name": "Vercel",
+      "url": "https://www.vercel-status.com/api/v2/components.json",
+      "format": "statuspage-v2",
+      "category": "customer-platform",
+      "enterprise_layer": "Customer Platform"
+    },
+    {
+      "id": "snowflake-status",
+      "name": "Snowflake",
+      "url": "https://status.snowflake.com/api/v2/components.json",
+      "format": "statuspage-v2",
+      "category": "data-analytics",
+      "enterprise_layer": "Data & Analytics"
+    },
+    {
+      "id": "twilio-status",
+      "name": "Twilio",
+      "url": "https://status.twilio.com/api/v2/components.json",
+      "format": "statuspage-v2",
+      "category": "customer-notifications",
+      "enterprise_layer": "Customer Notifications"
+    },
+    {
+      "id": "newrelic-status",
+      "name": "New Relic",
+      "url": "https://status.newrelic.com/api/v2/components.json",
+      "format": "statuspage-v2",
+      "category": "monitoring",
+      "enterprise_layer": "Monitoring & Observability"
+    },
+    {
+      "id": "duo-status",
+      "name": "Duo (Cisco)",
+      "url": "https://status.duo.com/api/v2/components.json",
+      "format": "statuspage-v2",
+      "category": "identity-security",
+      "enterprise_layer": "Authentication & Fraud"
+    },
+    {
+      "id": "pingidentity-status",
+      "name": "Ping Identity",
+      "url": "https://status.pingidentity.com/api/v2/components.json",
+      "format": "statuspage-v2",
+      "category": "identity-security",
+      "enterprise_layer": "Authentication & Fraud"
+    },
+    {
+      "id": "opsgenie-status",
+      "name": "Opsgenie",
+      "url": "https://opsgenie.status.atlassian.com/api/v2/components.json",
+      "format": "statuspage-v2",
+      "category": "incident-management",
+      "enterprise_layer": "Incident Response"
+    },
+    {
+      "id": "akamai-status",
+      "name": "Akamai",
+      "url": "https://www.akamaistatus.com/api/v2/components.json",
+      "format": "statuspage-v2",
+      "category": "cdn-network",
+      "enterprise_layer": "Network & CDN"
+    },
+    {
+      "id": "zoom-status",
+      "name": "Zoom",
+      "url": "https://www.zoomstatus.com/api/v2/components.json",
+      "format": "statuspage-v2",
+      "category": "communication",
+      "enterprise_layer": "Communication"
+    },
+    {
+      "id": "shippo-status",
+      "name": "Shippo",
+      "url": "https://status.goshippo.com/api/v2/components.json",
+      "format": "statuspage-v2",
+      "category": "logistics",
+      "enterprise_layer": "Logistics"
+    },
+    {
+      "id": "easypost-status",
+      "name": "EasyPost",
+      "url": "https://www.easypoststatus.com/api/v2/components.json",
+      "format": "statuspage-v2",
+      "category": "logistics",
+      "enterprise_layer": "Logistics"
+    },
+    {
+      "id": "circleci-status",
+      "name": "CircleCI",
+      "url": "https://status.circleci.com/api/v2/components.json",
+      "format": "statuspage-v2",
+      "category": "developer-platform",
+      "enterprise_layer": "Developer Platform"
+    },
+    {
+      "id": "mongodb-status",
+      "name": "MongoDB",
+      "url": "https://status.mongodb.com/api/v2/components.json",
+      "format": "statuspage-v2",
+      "category": "database",
+      "enterprise_layer": "Data & Analytics"
+    },
+    {
+      "id": "elastic-status",
+      "name": "Elastic",
+      "url": "https://status.elastic.co/api/v2/components.json",
+      "format": "statuspage-v2",
+      "category": "search-observability",
+      "enterprise_layer": "Monitoring & Observability"
+    },
+    {
+      "id": "hashicorp-status",
+      "name": "HashiCorp",
+      "url": "https://status.hashicorp.com/api/v2/components.json",
+      "format": "statuspage-v2-partial",
+      "category": "infrastructure",
+      "enterprise_layer": "Cloud Infrastructure"
+    },
+    {
+      "id": "gcp-status",
+      "name": "Google Cloud Platform",
+      "url": "https://status.cloud.google.com/products.json",
+      "format": "gcp-custom",
+      "category": "cloud",
+      "enterprise_layer": "Cloud Infrastructure"
+    }
+  ]
+}

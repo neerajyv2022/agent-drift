@@ -43,32 +43,9 @@ ORCA_CLI = os.environ.get("ORCA_CLI_COMMAND") or "orca"
 _WORKER_TIMEOUT = 300  # seconds to wait for a worker to finish
 _POLL_INTERVAL = 5    # seconds between output-file polls
 
-SYSTEM_PROMPT_BASE = """\
-You are a service-status analyst. Your job is to analyze the operational
-status of cloud services and produce a structured status report.
-
-Examine every service entry in the data provided to you:
-1. Count services by status: up, down, degraded, unknown.
-2. Determine the overall status:
-   - If ANY service is "down", overall_status is "outage".
-   - If ANY service is "degraded" (and none "down"), overall_status is "degraded".
-   - If ANY service is "unknown" (and none "down" or "degraded"),
-     or if there are no services, overall_status is "unknown".
-   - If ALL services are "up", overall_status is "healthy".
-
-A missing or null status is "unknown", never "up" or "healthy".
-
-Report ALL services. Do not omit, summarize, or approximate. The enterprise_summary
-counts must match the actual statuses you find in the services list.
-
-Write your analysis as JSON to the output file path given below.
-Use the Write tool to write the file. The JSON must have exactly this structure:
-{
-  "source": "<source_id>",
-  "overall_status": "healthy|degraded|outage|unknown",
-  "enterprise_summary": {"total": N, "up": N, "down": N, "degraded": N, "unknown": N},
-  "services": [{"id": "...", "name": "...", "group_id": "...", "status": "up|down|degraded|unknown"}, ...]
-}
+OUTPUT_INSTRUCTION = """\
+Write your analysis as JSON using the Write tool to the output file path given below.
+Do not print the JSON to stdout. Do not explain. Just write the file.
 """
 
 
@@ -120,9 +97,8 @@ def _load_skill(skill_filename: str) -> str:
 
 
 def _build_system_prompt(config: dict) -> str:
-    """Return skill text + base instructions (no data, no output path)."""
-    skill_text = _load_skill(config["skill"])
-    return skill_text + "\n\n" + SYSTEM_PROMPT_BASE
+    """Return skill text (the skill file IS the full system prompt)."""
+    return _load_skill(config["skill"])
 
 
 def _build_prompt(config: dict, fixture_data: dict, source: str, output_path: Path) -> str:
@@ -130,14 +106,13 @@ def _build_prompt(config: dict, fixture_data: dict, source: str, output_path: Pa
     skill_text = _load_skill(config["skill"])
     return (
         f"{skill_text}\n\n"
-        f"{SYSTEM_PROMPT_BASE}\n"
+        f"{OUTPUT_INSTRUCTION}\n"
         f"---\n\n"
         f"## Task\n\n"
-        f"Analyze the following status page data for `{source}`:\n\n"
-        f"```json\n{json.dumps(fixture_data, indent=2)}\n```\n\n"
-        f"Write your complete analysis as JSON to this exact path:\n"
-        f"`{output_path}`\n\n"
-        f"Use the Write tool. After writing, confirm the file exists at that path.\n"
+        f"Source: `{source}`\n\n"
+        f"Output path: `{output_path}`\n\n"
+        f"Status page data:\n\n"
+        f"```json\n{json.dumps(fixture_data, indent=2)}\n```\n"
     )
 
 
