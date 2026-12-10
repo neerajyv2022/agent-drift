@@ -30,6 +30,10 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[3]
 FIXTURES_DATA_DIR = REPO_ROOT / "packages" / "fixtures" / "data"
 PARSER_PATH = REPO_ROOT / "packages" / "fixtures" / "parsers" / "statuspage_v2.py"
+SOURCES_JSON = REPO_ROOT / "packages" / "fixtures" / "sources.json"
+
+# Formats that the Statuspage v2 parser can handle.
+SUPPORTED_FORMATS = frozenset({"statuspage-v2", "statuspage-v2-partial"})
 
 # source name -> fixture directory under packages/fixtures/data/
 PROVIDERS = {
@@ -37,6 +41,15 @@ PROVIDERS = {
     "github": "github-status",
     "vercel": "vercel-status",
 }
+
+
+def _load_sources_index() -> dict:
+    with open(SOURCES_JSON, encoding="utf-8") as f:
+        data = json.load(f)
+    return {s["id"]: s for s in data["sources"]}
+
+
+SOURCES_INDEX: dict = _load_sources_index()
 
 UNKNOWN = "unknown"
 SERVICE_STATES = ("up", "degraded", "down", UNKNOWN)
@@ -144,11 +157,58 @@ def parser_coverage(fixture_path: Path, source: str, service_total: int) -> dict
 
 def compute_from_path(fixture_path: str | Path, source: str) -> dict:
     path = Path(fixture_path)
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8-sig") as f:  # utf-8-sig strips BOM if present
         raw = json.load(f)
     result = compute(raw, source)
     result["parser_coverage"] = parser_coverage(path, source, result["enterprise_summary"]["total"])
     return result
+
+
+def _find_fixture_path(source_id: str, data_dir: Path) -> Path | None:
+    """Locate components.json for a source: top-level first, else latest date dir."""
+    top = data_dir / source_id / "components.json"
+    if top.exists():
+        return top
+    source_dir = data_dir / source_id
+    if not source_dir.is_dir():
+        return None
+    dated = sorted(
+        (d for d in source_dir.iterdir() if d.is_dir() and (d / "components.json").exists()),
+        key=lambda d: d.name,
+        reverse=True,
+    )
+    return (dated[0] / "components.json") if dated else None
+
+
+def compute_for_source_id(source_id: str, data_dir: str | Path = FIXTURES_DATA_DIR) -> dict:
+    """Compute ground truth for a source by its ID from sources.json.
+
+    Returns an error/skipped dict for unsupported formats (e.g. gcp-custom).
+    Raises FileNotFoundError when the fixture is missing for a supported source.
+    """
+    data_dir = Path(data_dir)
+    if source_id not in SOURCES_INDEX:
+        raise ValueError(f"unknown source: {source_id!r}")
+    fmt = SOURCES_INDEX[source_id].get("format", "")
+    if fmt not in SUPPORTED_FORMATS:
+        return {"source": source_id, "error": f"unsupported format: {fmt!r}", "skipped": True}
+    path = _find_fixture_path(source_id, data_dir)
+    if path is None:
+        raise FileNotFoundError(f"fixture not found for source {source_id!r} in {data_dir}")
+    return compute_from_path(path, source_id)
+
+
+def compute_all_sources(data_dir: str | Path = FIXTURES_DATA_DIR) -> dict:
+    """Ground truth for all supported sources from sources.json, keyed by source_id.
+
+    Unsupported formats (gcp-custom) return an error/skipped entry instead of raising.
+    Missing fixtures raise FileNotFoundError.
+    """
+    data_dir = Path(data_dir)
+    return {
+        source_id: compute_for_source_id(source_id, data_dir)
+        for source_id in sorted(SOURCES_INDEX)
+    }
 
 
 def compute_all(data_dir: str | Path = FIXTURES_DATA_DIR) -> dict:
