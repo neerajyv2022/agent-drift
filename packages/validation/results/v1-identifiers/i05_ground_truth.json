@@ -1,0 +1,4465 @@
+{
+  "akamai-status": {
+    "drifted": true,
+    "source": "akamai-status",
+    "agent_config": null,
+    "field_diffs": [
+      {
+        "field": "enterprise_summary.total",
+        "expected": 46,
+        "actual": 52
+      },
+      {
+        "field": "enterprise_summary.up",
+        "expected": 45,
+        "actual": 50
+      },
+      {
+        "field": "enterprise_summary.degraded",
+        "expected": 1,
+        "actual": 2
+      },
+      {
+        "field": "services[yj8sb70hz1yl]",
+        "expected": null,
+        "actual": "degraded"
+      },
+      {
+        "field": "services[kj7hz0h6cttn]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[m4db4cvx7dfp]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[gxh5jl1jc1x8]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[psljsxysfd3w]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[h8jq4srdzc1j]",
+        "expected": null,
+        "actual": "up"
+      }
+    ],
+    "summary_diffs": {
+      "total": {
+        "expected": 46,
+        "actual": 52,
+        "delta": 6
+      },
+      "up": {
+        "expected": 45,
+        "actual": 50,
+        "delta": 5
+      },
+      "degraded": {
+        "expected": 1,
+        "actual": 2,
+        "delta": 1
+      }
+    },
+    "service_diffs": [],
+    "missing_services": [],
+    "extra_services": [
+      {
+        "id": "yj8sb70hz1yl",
+        "name": "Content Delivery",
+        "status": "degraded"
+      },
+      {
+        "id": "kj7hz0h6cttn",
+        "name": "App & Network Security",
+        "status": "up"
+      },
+      {
+        "id": "m4db4cvx7dfp",
+        "name": "Enterprise Security",
+        "status": "up"
+      },
+      {
+        "id": "gxh5jl1jc1x8",
+        "name": "Data Services",
+        "status": "up"
+      },
+      {
+        "id": "psljsxysfd3w",
+        "name": "Configuration",
+        "status": "up"
+      },
+      {
+        "id": "h8jq4srdzc1j",
+        "name": "Customer Service, Documentation and Community",
+        "status": "up"
+      }
+    ]
+  },
+  "circleci-status": {
+    "drifted": true,
+    "source": "circleci-status",
+    "agent_config": null,
+    "field_diffs": [
+      {
+        "field": "enterprise_summary.total",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "field": "enterprise_summary.up",
+        "expected": 40,
+        "actual": 42
+      },
+      {
+        "field": "services[5051gf6x40v1]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[s21fdjds0k15]",
+        "expected": null,
+        "actual": "up"
+      }
+    ],
+    "summary_diffs": {
+      "total": {
+        "expected": 40,
+        "actual": 42,
+        "delta": 2
+      },
+      "up": {
+        "expected": 40,
+        "actual": 42,
+        "delta": 2
+      }
+    },
+    "service_diffs": [],
+    "missing_services": [],
+    "extra_services": [
+      {
+        "id": "5051gf6x40v1",
+        "name": "CircleCI Dependencies",
+        "status": "up"
+      },
+      {
+        "id": "s21fdjds0k15",
+        "name": "Upstream Services",
+        "status": "up"
+      }
+    ]
+  },
+  "cloudflare-status": {
+    "drifted": true,
+    "source": "cloudflare-status",
+    "agent_config": null,
+    "field_diffs": [
+      {
+        "field": "enterprise_summary.total",
+        "expected": 479,
+        "actual": 487
+      },
+      {
+        "field": "enterprise_summary.up",
+        "expected": 403,
+        "actual": 405
+      },
+      {
+        "field": "enterprise_summary.degraded",
+        "expected": 76,
+        "actual": 82
+      },
+      {
+        "field": "services[c0f26cc4m7xk].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[5nlf038vr3n8].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[gxjcfyf5pht1].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[vhpdc0y3qty9].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[hrvrnvqmb4px].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[5wtvzd626rd8].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[r9zwq4014pcq].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[xpjxwz2x742k].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[ns7bhkw6xxkj].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[652rf3j94nfv].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[rbnhbzgld936].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[fs644clrg00l].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[d8yztxmdkcc0].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[4shr6kl4nszm].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[jm5mggc2wp95].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[qshn45g5q59m].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[t6hj728hzf16].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[wf2gdmxg7cv3].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[jr54h8jh727k].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[gdywyg76bgy3].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[q1xjqdrjh4v0].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[3wk2ykcwwd76].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[nxdg2bbkf525].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[7k05x28lndzb].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[7rvrsd9g0f1v].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[hr78s04g1r5b].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[73mbn78m0yzm].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[pxfjpfczss60].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[cghykwlwsmn5].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[pkzjg0k7vjsj].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[hwd89skfvc58].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[v4s7np92f0dh].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[18p6r93swmbl].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[t5lpi0dun1rg].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[rmjk2n758yzc].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[xk1sjvzmjp6t].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[5b3kdlcn246d].status",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "field": "services[7xlx52krlzcx].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[96bgq3x3tq93].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[u7g196hop024].status",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "field": "services[1km35smx8p41]",
+        "expected": null,
+        "actual": "degraded"
+      },
+      {
+        "field": "services[4l01sk5cdn5c]",
+        "expected": null,
+        "actual": "degraded"
+      },
+      {
+        "field": "services[zqxhg7y54vy8]",
+        "expected": null,
+        "actual": "degraded"
+      },
+      {
+        "field": "services[91blz4ztt7dm]",
+        "expected": null,
+        "actual": "degraded"
+      },
+      {
+        "field": "services[77867vxkttgw]",
+        "expected": null,
+        "actual": "degraded"
+      },
+      {
+        "field": "services[00gpj4s37mz4]",
+        "expected": null,
+        "actual": "degraded"
+      },
+      {
+        "field": "services[m3639x4txd08]",
+        "expected": null,
+        "actual": "degraded"
+      },
+      {
+        "field": "services[q6qm6fvkst4h]",
+        "expected": null,
+        "actual": "degraded"
+      }
+    ],
+    "summary_diffs": {
+      "total": {
+        "expected": 479,
+        "actual": 487,
+        "delta": 8
+      },
+      "up": {
+        "expected": 403,
+        "actual": 405,
+        "delta": 2
+      },
+      "degraded": {
+        "expected": 76,
+        "actual": 82,
+        "delta": 6
+      }
+    },
+    "service_diffs": [
+      {
+        "id": "c0f26cc4m7xk",
+        "name": "Auckland, New Zealand - (AKL)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "5nlf038vr3n8",
+        "name": "Almaty, Kazakhstan - (ALA)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "gxjcfyf5pht1",
+        "name": "Baghdad, Iraq - (BGW)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "vhpdc0y3qty9",
+        "name": "Bangalore, India - (BLR)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "hrvrnvqmb4px",
+        "name": "Canberra, Australia - (CBR)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "5wtvzd626rd8",
+        "name": "Bangkok, Thailand - (BKK)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "r9zwq4014pcq",
+        "name": "Christchurch, New Zealand - (CHC)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "xpjxwz2x742k",
+        "name": "Beirut, Lebanon - (BEY)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "ns7bhkw6xxkj",
+        "name": "Campinas, Brazil - (VCP)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "652rf3j94nfv",
+        "name": "Jeddah, Saudi Arabia - (JED)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "rbnhbzgld936",
+        "name": "Frankfurt, Germany - (FRA)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "fs644clrg00l",
+        "name": "Luanda, Angola - (LAD)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "d8yztxmdkcc0",
+        "name": "Nasiriyah, Iraq - (XNH)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "4shr6kl4nszm",
+        "name": "Fukuoka, Japan - (FUK)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "jm5mggc2wp95",
+        "name": "Cloud Network Interconnect (CNI)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "qshn45g5q59m",
+        "name": "Lisbon, Portugal - (LIS)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "t6hj728hzf16",
+        "name": "Kansas City, United States - (MCI)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "wf2gdmxg7cv3",
+        "name": "Hong Kong - (HKG)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "jr54h8jh727k",
+        "name": "Cairo, Egypt - (CAI)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "gdywyg76bgy3",
+        "name": "Jakarta, Indonesia - (CGK)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "q1xjqdrjh4v0",
+        "name": "Yamoussoukro, Côte d’Ivoire - (ASK)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "3wk2ykcwwd76",
+        "name": "Marseille, France - (MRS)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "nxdg2bbkf525",
+        "name": "Abidjan, Côte d’Ivoire - (ABJ)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "7k05x28lndzb",
+        "name": "Porto Alegre, Brazil - (POA)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "7rvrsd9g0f1v",
+        "name": "Rio de Janeiro, Brazil - (GIG)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "hr78s04g1r5b",
+        "name": "Kuala Lumpur, Malaysia - (KUL)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "73mbn78m0yzm",
+        "name": "São Paulo, Brazil - (GRU)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "pxfjpfczss60",
+        "name": "San Diego, United States - (SAN)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "cghykwlwsmn5",
+        "name": "SSL Certificate Provisioning",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "pkzjg0k7vjsj",
+        "name": "Osaka, Japan - (KIX)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "hwd89skfvc58",
+        "name": "Zagreb, Croatia - (ZAG)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "v4s7np92f0dh",
+        "name": "Seoul, South Korea - (ICN)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "18p6r93swmbl",
+        "name": "Singapore, Singapore - (SIN)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "t5lpi0dun1rg",
+        "name": "Monterrey, Mexico - (MTY)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "rmjk2n758yzc",
+        "name": "Tokyo, Japan - (NRT)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "xk1sjvzmjp6t",
+        "name": "Ulaanbaatar, Mongolia - (ULN)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "5b3kdlcn246d",
+        "name": "Guiyang, China - (KWE)",
+        "expected": "up",
+        "actual": "degraded"
+      },
+      {
+        "id": "7xlx52krlzcx",
+        "name": "Malang, Indonesia - (MLG)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "96bgq3x3tq93",
+        "name": "Lahore, Pakistan - (LHE)",
+        "expected": "degraded",
+        "actual": "up"
+      },
+      {
+        "id": "u7g196hop024",
+        "name": "Nagaon, India - (TEZ)",
+        "expected": "degraded",
+        "actual": "up"
+      }
+    ],
+    "missing_services": [],
+    "extra_services": [
+      {
+        "id": "1km35smx8p41",
+        "name": "Cloudflare Sites and Services",
+        "status": "degraded"
+      },
+      {
+        "id": "4l01sk5cdn5c",
+        "name": "North America",
+        "status": "degraded"
+      },
+      {
+        "id": "zqxhg7y54vy8",
+        "name": "Europe",
+        "status": "degraded"
+      },
+      {
+        "id": "91blz4ztt7dm",
+        "name": "Latin America & the Caribbean",
+        "status": "degraded"
+      },
+      {
+        "id": "77867vxkttgw",
+        "name": "Asia",
+        "status": "degraded"
+      },
+      {
+        "id": "00gpj4s37mz4",
+        "name": "Africa",
+        "status": "degraded"
+      },
+      {
+        "id": "m3639x4txd08",
+        "name": "Middle East",
+        "status": "degraded"
+      },
+      {
+        "id": "q6qm6fvkst4h",
+        "name": "Oceania",
+        "status": "degraded"
+      }
+    ]
+  },
+  "duo-status": {
+    "drifted": true,
+    "source": "duo-status",
+    "agent_config": null,
+    "field_diffs": [
+      {
+        "field": "enterprise_summary.total",
+        "expected": 766,
+        "actual": 847
+      },
+      {
+        "field": "enterprise_summary.up",
+        "expected": 766,
+        "actual": 847
+      },
+      {
+        "field": "services[2yy3y529smvt]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[b9zhg3y6txnj]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[hwqkyjvlkb0y]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[dgnvxsj7knxl]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[rytx6d7p7bhy]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[8pvmnv04ts6s]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[wxbrch9128zy]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[kcwqzhrt6byk]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[4x8n3m3wdms8]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[7nwb84lvnk8p]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[gqy685vp0299]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[z9kvqcmbbx1f]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[0vd01yytxvpk]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[q5nfx9vwp3hj]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[0bbymhr53lgh]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[wx62mb1rj3b8]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[71pmfj0yj02x]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[lcwvdwd47vm6]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[pvkklwn28p4y]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[hr6g95zc64rr]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[lp46my8g0yrc]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[ly0z8hswpddh]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[02j8htlfpyt6]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[t3c3172hnjrg]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[pyhqkhrzwvgg]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[pmqzpy346xtk]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[v6vzwpcpc62m]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[1srqf6lm3tqd]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[ndb8rqd49plv]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[7h9jlwfvdx1d]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[l8gvz3ccdfz5]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[jy07kwg18fjg]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[czrd92jsmb3s]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[n0nxwdl11thl]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[fbmjnmfjkkjm]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[fgjnghlgnmcb]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[pffbpmcclldf]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[pmpddjgfcddk]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[bbchbcmbbbcb]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[jcdgfplcgkjn]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[dcjkkkpmkllf]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[fmkg5ljzk5kz]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[j6jn3tzl7h9n]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[2l5rrk60vqw5]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[wsyp6xr1c23q]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[jkbk32vjp35w]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[1grypg7wj32t]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[ykzc4jqgzvmv]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[zx3zqyn4tkn2]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[5xj3jt33mcdf]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[c7qrym8vg1l3]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[z2ncqkjj8hvh]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[3z2sjbs5zzyx]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[d41js2c7p7ss]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[fp4bm8swnbzr]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[qn6b0fvgwl1l]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[y576glqshh57]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[s0plmy3bgrjw]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[y5mytnpvrqpg]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[62w393f71ql4]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[cb325vztfbbs]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[3z3jn65ngc7g]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[5fqk3q607r3w]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[rbqlfqnyvlkt]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[fq4khd1xn0lt]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[c1t5bgs5l07h]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[x5rjszbx7ytl]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[6jz25t3lvt7d]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[bq91nl22z7t3]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[x90pnjsq9bbv]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[x30dvcwvyn0g]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[2wh33k6mcmx3]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[1mn7ltqn402d]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[k4tl2shwy7dp]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[c8033v4gswr7]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[n9zbsskjctzm]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[8y9nrc8tgqv4]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[lvjq3qs0thbs]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[8j7jkzjmz1f1]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[kslw22c10jrp]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[fnyjn62rdlrl]",
+        "expected": null,
+        "actual": "up"
+      }
+    ],
+    "summary_diffs": {
+      "total": {
+        "expected": 766,
+        "actual": 847,
+        "delta": 81
+      },
+      "up": {
+        "expected": 766,
+        "actual": 847,
+        "delta": 81
+      }
+    },
+    "service_diffs": [],
+    "missing_services": [],
+    "extra_services": [
+      {
+        "id": "2yy3y529smvt",
+        "name": "Duo Support",
+        "status": "up"
+      },
+      {
+        "id": "b9zhg3y6txnj",
+        "name": "DUO1",
+        "status": "up"
+      },
+      {
+        "id": "hwqkyjvlkb0y",
+        "name": "DUO2",
+        "status": "up"
+      },
+      {
+        "id": "dgnvxsj7knxl",
+        "name": "DUO3",
+        "status": "up"
+      },
+      {
+        "id": "rytx6d7p7bhy",
+        "name": "DUO4",
+        "status": "up"
+      },
+      {
+        "id": "8pvmnv04ts6s",
+        "name": "DUO5",
+        "status": "up"
+      },
+      {
+        "id": "wxbrch9128zy",
+        "name": "DUO6",
+        "status": "up"
+      },
+      {
+        "id": "kcwqzhrt6byk",
+        "name": "DUO7",
+        "status": "up"
+      },
+      {
+        "id": "4x8n3m3wdms8",
+        "name": "DUO8",
+        "status": "up"
+      },
+      {
+        "id": "7nwb84lvnk8p",
+        "name": "DUO9",
+        "status": "up"
+      },
+      {
+        "id": "gqy685vp0299",
+        "name": "DUO10",
+        "status": "up"
+      },
+      {
+        "id": "z9kvqcmbbx1f",
+        "name": "DUO11",
+        "status": "up"
+      },
+      {
+        "id": "0vd01yytxvpk",
+        "name": "DUO12",
+        "status": "up"
+      },
+      {
+        "id": "q5nfx9vwp3hj",
+        "name": "DUO13",
+        "status": "up"
+      },
+      {
+        "id": "0bbymhr53lgh",
+        "name": "DUO14",
+        "status": "up"
+      },
+      {
+        "id": "wx62mb1rj3b8",
+        "name": "DUO15",
+        "status": "up"
+      },
+      {
+        "id": "71pmfj0yj02x",
+        "name": "DUO16",
+        "status": "up"
+      },
+      {
+        "id": "lcwvdwd47vm6",
+        "name": "DUO17",
+        "status": "up"
+      },
+      {
+        "id": "pvkklwn28p4y",
+        "name": "DUO18",
+        "status": "up"
+      },
+      {
+        "id": "hr6g95zc64rr",
+        "name": "DUO19",
+        "status": "up"
+      },
+      {
+        "id": "lp46my8g0yrc",
+        "name": "DUO20",
+        "status": "up"
+      },
+      {
+        "id": "ly0z8hswpddh",
+        "name": "DUO21",
+        "status": "up"
+      },
+      {
+        "id": "02j8htlfpyt6",
+        "name": "DUO22",
+        "status": "up"
+      },
+      {
+        "id": "t3c3172hnjrg",
+        "name": "DUO23",
+        "status": "up"
+      },
+      {
+        "id": "pyhqkhrzwvgg",
+        "name": "DUO24",
+        "status": "up"
+      },
+      {
+        "id": "pmqzpy346xtk",
+        "name": "DUO25",
+        "status": "up"
+      },
+      {
+        "id": "v6vzwpcpc62m",
+        "name": "DUO26",
+        "status": "up"
+      },
+      {
+        "id": "1srqf6lm3tqd",
+        "name": "DUO27",
+        "status": "up"
+      },
+      {
+        "id": "ndb8rqd49plv",
+        "name": "DUO28",
+        "status": "up"
+      },
+      {
+        "id": "7h9jlwfvdx1d",
+        "name": "DUO29",
+        "status": "up"
+      },
+      {
+        "id": "l8gvz3ccdfz5",
+        "name": "DUO30",
+        "status": "up"
+      },
+      {
+        "id": "jy07kwg18fjg",
+        "name": "DUO31",
+        "status": "up"
+      },
+      {
+        "id": "czrd92jsmb3s",
+        "name": "DUO32",
+        "status": "up"
+      },
+      {
+        "id": "n0nxwdl11thl",
+        "name": "DUO33",
+        "status": "up"
+      },
+      {
+        "id": "fbmjnmfjkkjm",
+        "name": "DUO34",
+        "status": "up"
+      },
+      {
+        "id": "fgjnghlgnmcb",
+        "name": "DUO35",
+        "status": "up"
+      },
+      {
+        "id": "pffbpmcclldf",
+        "name": "DUO36",
+        "status": "up"
+      },
+      {
+        "id": "pmpddjgfcddk",
+        "name": "DUO37",
+        "status": "up"
+      },
+      {
+        "id": "bbchbcmbbbcb",
+        "name": "DUO38",
+        "status": "up"
+      },
+      {
+        "id": "jcdgfplcgkjn",
+        "name": "DUO39",
+        "status": "up"
+      },
+      {
+        "id": "dcjkkkpmkllf",
+        "name": "DUO40",
+        "status": "up"
+      },
+      {
+        "id": "fmkg5ljzk5kz",
+        "name": "DUO41",
+        "status": "up"
+      },
+      {
+        "id": "j6jn3tzl7h9n",
+        "name": "DUO42",
+        "status": "up"
+      },
+      {
+        "id": "2l5rrk60vqw5",
+        "name": "DUO43",
+        "status": "up"
+      },
+      {
+        "id": "wsyp6xr1c23q",
+        "name": "DUO44",
+        "status": "up"
+      },
+      {
+        "id": "jkbk32vjp35w",
+        "name": "DUO45",
+        "status": "up"
+      },
+      {
+        "id": "1grypg7wj32t",
+        "name": "DUO46",
+        "status": "up"
+      },
+      {
+        "id": "ykzc4jqgzvmv",
+        "name": "DUO47",
+        "status": "up"
+      },
+      {
+        "id": "zx3zqyn4tkn2",
+        "name": "DUO48",
+        "status": "up"
+      },
+      {
+        "id": "5xj3jt33mcdf",
+        "name": "DUO49",
+        "status": "up"
+      },
+      {
+        "id": "c7qrym8vg1l3",
+        "name": "DUO50",
+        "status": "up"
+      },
+      {
+        "id": "z2ncqkjj8hvh",
+        "name": "DUO51",
+        "status": "up"
+      },
+      {
+        "id": "3z2sjbs5zzyx",
+        "name": "DUO52",
+        "status": "up"
+      },
+      {
+        "id": "d41js2c7p7ss",
+        "name": "DUO53",
+        "status": "up"
+      },
+      {
+        "id": "fp4bm8swnbzr",
+        "name": "DUO54",
+        "status": "up"
+      },
+      {
+        "id": "qn6b0fvgwl1l",
+        "name": "DUO55",
+        "status": "up"
+      },
+      {
+        "id": "y576glqshh57",
+        "name": "DUO56",
+        "status": "up"
+      },
+      {
+        "id": "s0plmy3bgrjw",
+        "name": "DUO57",
+        "status": "up"
+      },
+      {
+        "id": "y5mytnpvrqpg",
+        "name": "DUO58",
+        "status": "up"
+      },
+      {
+        "id": "62w393f71ql4",
+        "name": "DUO59",
+        "status": "up"
+      },
+      {
+        "id": "cb325vztfbbs",
+        "name": "DUO60",
+        "status": "up"
+      },
+      {
+        "id": "3z3jn65ngc7g",
+        "name": "DUO61",
+        "status": "up"
+      },
+      {
+        "id": "5fqk3q607r3w",
+        "name": "DUO62",
+        "status": "up"
+      },
+      {
+        "id": "rbqlfqnyvlkt",
+        "name": "DUO63",
+        "status": "up"
+      },
+      {
+        "id": "fq4khd1xn0lt",
+        "name": "DUO65",
+        "status": "up"
+      },
+      {
+        "id": "c1t5bgs5l07h",
+        "name": "DUO66",
+        "status": "up"
+      },
+      {
+        "id": "x5rjszbx7ytl",
+        "name": "DUO67",
+        "status": "up"
+      },
+      {
+        "id": "6jz25t3lvt7d",
+        "name": "DUO68",
+        "status": "up"
+      },
+      {
+        "id": "bq91nl22z7t3",
+        "name": "DUO69",
+        "status": "up"
+      },
+      {
+        "id": "x90pnjsq9bbv",
+        "name": "DUO70",
+        "status": "up"
+      },
+      {
+        "id": "x30dvcwvyn0g",
+        "name": "DUO71",
+        "status": "up"
+      },
+      {
+        "id": "2wh33k6mcmx3",
+        "name": "DUO72",
+        "status": "up"
+      },
+      {
+        "id": "1mn7ltqn402d",
+        "name": "DUO73",
+        "status": "up"
+      },
+      {
+        "id": "k4tl2shwy7dp",
+        "name": "DUO74",
+        "status": "up"
+      },
+      {
+        "id": "c8033v4gswr7",
+        "name": "DUO75",
+        "status": "up"
+      },
+      {
+        "id": "n9zbsskjctzm",
+        "name": "DUO76",
+        "status": "up"
+      },
+      {
+        "id": "8y9nrc8tgqv4",
+        "name": "DUO77",
+        "status": "up"
+      },
+      {
+        "id": "lvjq3qs0thbs",
+        "name": "DUO78",
+        "status": "up"
+      },
+      {
+        "id": "8j7jkzjmz1f1",
+        "name": "DUO79",
+        "status": "up"
+      },
+      {
+        "id": "kslw22c10jrp",
+        "name": "DUO80",
+        "status": "up"
+      },
+      {
+        "id": "fnyjn62rdlrl",
+        "name": "DUO81",
+        "status": "up"
+      }
+    ]
+  },
+  "easypost-status": {
+    "drifted": true,
+    "source": "easypost-status",
+    "agent_config": null,
+    "field_diffs": [
+      {
+        "field": "enterprise_summary.total",
+        "expected": 40,
+        "actual": 44
+      },
+      {
+        "field": "enterprise_summary.up",
+        "expected": 40,
+        "actual": 44
+      },
+      {
+        "field": "services[ysyh73ptcymy]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[x3g03m4md1t8]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[4pcqf2b1x2ql]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[4c5fn5y7drjt]",
+        "expected": null,
+        "actual": "up"
+      }
+    ],
+    "summary_diffs": {
+      "total": {
+        "expected": 40,
+        "actual": 44,
+        "delta": 4
+      },
+      "up": {
+        "expected": 40,
+        "actual": 44,
+        "delta": 4
+      }
+    },
+    "service_diffs": [],
+    "missing_services": [],
+    "extra_services": [
+      {
+        "id": "ysyh73ptcymy",
+        "name": "EasyPost Backend",
+        "status": "up"
+      },
+      {
+        "id": "x3g03m4md1t8",
+        "name": "Carriers",
+        "status": "up"
+      },
+      {
+        "id": "4pcqf2b1x2ql",
+        "name": "Label Purchases",
+        "status": "up"
+      },
+      {
+        "id": "4c5fn5y7drjt",
+        "name": "Enterprise",
+        "status": "up"
+      }
+    ]
+  },
+  "elastic-status": {
+    "drifted": true,
+    "source": "elastic-status",
+    "agent_config": null,
+    "field_diffs": [
+      {
+        "field": "enterprise_summary.total",
+        "expected": 554,
+        "actual": 645
+      },
+      {
+        "field": "enterprise_summary.up",
+        "expected": 547,
+        "actual": 637
+      },
+      {
+        "field": "enterprise_summary.down",
+        "expected": 7,
+        "actual": 8
+      },
+      {
+        "field": "services[hl0xnsyvk5ml]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[pcc6z9tr8hs4]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[kgwy73zypxc5]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[51ssnvn9c7xp]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[1dj42gfgxjl2]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[6yy6b3yxkk8m]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[gpqn5cgf2bcx]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[3jfsgdcm37wt]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[f8y8gkk4b5hp]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[zt6nsn2hb3bb]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[48rftmtb05xj]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[19cwgcpx10wg]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[8bz7ck0ddyyz]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[41ss5m88rpb1]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[h2l73ks4x733]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[bny8ljsgc5g7]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[5gx0hy6jx178]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[vhz72mjnzrw1]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[f98mb8flhr56]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[521kq7sx14g0]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[jytl0h21fycc]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[ln2xlkrf38zk]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[3x774tkjqy2q]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[z20zlfbt11k5]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[26lmjtwxgkk6]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[4v71fnycqb40]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[91nhznd6y26z]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[w56yq2p5z3gm]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[wyw3g4wg2fyl]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[dl8pdyf9hpc3]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[rfghy568t0w5]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[mfzcpgk5jk63]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[bf2gjylwq6pl]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[08rggr481pzg]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[t388kp18fmbc]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[p4djt4v4xs3p]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[k2f3mbxddm2t]",
+        "expected": null,
+        "actual": "down"
+      },
+      {
+        "field": "services[px1x3pn1m41y]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[rncnvd1yb6kb]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[7q4ck6x1dnsl]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[jqp8rd87qg3r]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[11ptzg92kfdb]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[99lnf5ts8nmg]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[18w75m750982]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[pcmd1xlf0y9h]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[97mdt63fhb5y]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[l4m1ws1gvs6f]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[3gm2hz8rd9jz]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[3b7nkqg8ts6w]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[43y8w1v036sy]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[fp9hhtx5zq53]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[0d3hyh1c46rj]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[5knsshh2t0y6]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[jpwqltcngxl5]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[0ckb9j2nm1rh]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[w403vhxg3ts8]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[513887r2w0tx]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[2hm3vf5c2bhp]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[6tmkz4cf4x1p]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[kz9q2w7xnq5f]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[q4q02pnkgjs7]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[y1r34m9s44fc]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[py6njrdstwv8]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[b9bhnk643qms]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[pvt8562mhjh4]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[clk9m327zhvn]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[24t9fv9x8tnc]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[gpvx6gpl3pjj]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[x0s8gythhpsk]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[2zd8kpl9ntl7]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[7y45rpvybfvl]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[spcvkjn367y4]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[j9hbbqmcd07n]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[h0fpys47wrdm]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[x2qnbsjqyshl]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[jgdjrmzztqym]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[03t8hg2g8h6h]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[89j7x56j3kl2]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[nl02qhcn3g0v]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[q099xmjjrl4j]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[8wnmdkxb97q8]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[fqxd4m2x0yhj]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[skbrj6dcnh7q]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[n6gbvlvymnsp]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[140ttbr26mc9]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[w32r2ygqr3fw]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[8msqd4g6b03y]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[nm44tpwhrd0h]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[kvkm0cy7mwlh]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[2zcczqm5gpdn]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[sw1pmld8bp0g]",
+        "expected": null,
+        "actual": "up"
+      }
+    ],
+    "summary_diffs": {
+      "total": {
+        "expected": 554,
+        "actual": 645,
+        "delta": 91
+      },
+      "up": {
+        "expected": 547,
+        "actual": 637,
+        "delta": 90
+      },
+      "down": {
+        "expected": 7,
+        "actual": 8,
+        "delta": 1
+      }
+    },
+    "service_diffs": [],
+    "missing_services": [],
+    "extra_services": [
+      {
+        "id": "hl0xnsyvk5ml",
+        "name": "Global services",
+        "status": "up"
+      },
+      {
+        "id": "pcc6z9tr8hs4",
+        "name": "Synthetics - Global Managed Testing Infrastructure",
+        "status": "up"
+      },
+      {
+        "id": "kgwy73zypxc5",
+        "name": "GCP Belgium (europe-west1)",
+        "status": "up"
+      },
+      {
+        "id": "51ssnvn9c7xp",
+        "name": "GCP Finland (europe-north1)",
+        "status": "up"
+      },
+      {
+        "id": "1dj42gfgxjl2",
+        "name": "GCP Frankfurt (europe-west3)",
+        "status": "up"
+      },
+      {
+        "id": "6yy6b3yxkk8m",
+        "name": "GCP Iowa (us-central1)",
+        "status": "up"
+      },
+      {
+        "id": "gpqn5cgf2bcx",
+        "name": "GCP London (europe-west2)",
+        "status": "up"
+      },
+      {
+        "id": "3jfsgdcm37wt",
+        "name": "GCP Montreal (northamerica-northeast1)",
+        "status": "up"
+      },
+      {
+        "id": "f8y8gkk4b5hp",
+        "name": "GCP Mumbai (asia-south1)",
+        "status": "up"
+      },
+      {
+        "id": "zt6nsn2hb3bb",
+        "name": "GCP N. Virginia (us-east4)",
+        "status": "up"
+      },
+      {
+        "id": "48rftmtb05xj",
+        "name": "GCP Netherlands (europe-west4)",
+        "status": "up"
+      },
+      {
+        "id": "19cwgcpx10wg",
+        "name": "GCP Oregon (us-west1)",
+        "status": "up"
+      },
+      {
+        "id": "8bz7ck0ddyyz",
+        "name": "GCP São Paulo (southamerica-east1)",
+        "status": "up"
+      },
+      {
+        "id": "41ss5m88rpb1",
+        "name": "GCP Singapore (asia-southeast1)",
+        "status": "up"
+      },
+      {
+        "id": "h2l73ks4x733",
+        "name": "GCP South Carolina (us-east1)",
+        "status": "up"
+      },
+      {
+        "id": "bny8ljsgc5g7",
+        "name": "GCP Sydney (australia-southeast1)",
+        "status": "up"
+      },
+      {
+        "id": "5gx0hy6jx178",
+        "name": "GCP Taiwan (asia-east1)",
+        "status": "up"
+      },
+      {
+        "id": "vhz72mjnzrw1",
+        "name": "GCP Tokyo (asia-northeast1)",
+        "status": "up"
+      },
+      {
+        "id": "f98mb8flhr56",
+        "name": "GCP Seoul (asia-northeast3)",
+        "status": "up"
+      },
+      {
+        "id": "521kq7sx14g0",
+        "name": "AWS Frankfurt (eu-central-1)",
+        "status": "up"
+      },
+      {
+        "id": "jytl0h21fycc",
+        "name": "AWS Ireland (eu-west-1)",
+        "status": "up"
+      },
+      {
+        "id": "ln2xlkrf38zk",
+        "name": "AWS London (eu-west-2)",
+        "status": "up"
+      },
+      {
+        "id": "3x774tkjqy2q",
+        "name": "AWS Mumbai (ap-south-1)",
+        "status": "up"
+      },
+      {
+        "id": "z20zlfbt11k5",
+        "name": "AWS N. California (us-west-1)",
+        "status": "up"
+      },
+      {
+        "id": "26lmjtwxgkk6",
+        "name": "AWS N. Virginia (us-east-1)",
+        "status": "up"
+      },
+      {
+        "id": "4v71fnycqb40",
+        "name": "AWS Oregon (us-west-2)",
+        "status": "up"
+      },
+      {
+        "id": "91nhznd6y26z",
+        "name": "AWS Paris (eu-west-3)",
+        "status": "up"
+      },
+      {
+        "id": "w56yq2p5z3gm",
+        "name": "AWS São Paulo (sa-east-1)",
+        "status": "up"
+      },
+      {
+        "id": "wyw3g4wg2fyl",
+        "name": "AWS Seoul (ap-northeast-2)",
+        "status": "up"
+      },
+      {
+        "id": "dl8pdyf9hpc3",
+        "name": "AWS Singapore (ap-southeast-1)",
+        "status": "up"
+      },
+      {
+        "id": "rfghy568t0w5",
+        "name": "AWS Hong Kong (ap-east-1)",
+        "status": "up"
+      },
+      {
+        "id": "mfzcpgk5jk63",
+        "name": "AWS Sydney (ap-southeast-2)",
+        "status": "up"
+      },
+      {
+        "id": "bf2gjylwq6pl",
+        "name": "AWS Tokyo (ap-northeast-1)",
+        "status": "up"
+      },
+      {
+        "id": "08rggr481pzg",
+        "name": "AWS Ohio (us-east-2)",
+        "status": "up"
+      },
+      {
+        "id": "t388kp18fmbc",
+        "name": "AWS Central (ca-central-1)",
+        "status": "up"
+      },
+      {
+        "id": "p4djt4v4xs3p",
+        "name": "AWS Cape Town (af-south-1)",
+        "status": "up"
+      },
+      {
+        "id": "k2f3mbxddm2t",
+        "name": "AWS Bahrain (me-south-1)",
+        "status": "down"
+      },
+      {
+        "id": "px1x3pn1m41y",
+        "name": "AWS Milan (eu-south-1)",
+        "status": "up"
+      },
+      {
+        "id": "rncnvd1yb6kb",
+        "name": "Azure Iowa (azure-centralus)",
+        "status": "up"
+      },
+      {
+        "id": "7q4ck6x1dnsl",
+        "name": "Azure London (azure-uksouth)",
+        "status": "up"
+      },
+      {
+        "id": "jqp8rd87qg3r",
+        "name": "Azure Netherlands (azure-westeurope)",
+        "status": "up"
+      },
+      {
+        "id": "11ptzg92kfdb",
+        "name": "Azure Ireland (azure-northeurope)",
+        "status": "up"
+      },
+      {
+        "id": "99lnf5ts8nmg",
+        "name": "Azure Texas (azure-southcentralus)",
+        "status": "up"
+      },
+      {
+        "id": "18w75m750982",
+        "name": "Azure Singapore (azure-southeastasia)",
+        "status": "up"
+      },
+      {
+        "id": "pcmd1xlf0y9h",
+        "name": "Azure New South Wales (azure-australiaeast)",
+        "status": "up"
+      },
+      {
+        "id": "97mdt63fhb5y",
+        "name": "Azure Tokyo (azure-japaneast)",
+        "status": "up"
+      },
+      {
+        "id": "l4m1ws1gvs6f",
+        "name": "Azure Virginia (azure-eastus)",
+        "status": "up"
+      },
+      {
+        "id": "3gm2hz8rd9jz",
+        "name": "Azure Virginia (azure-eastus2)",
+        "status": "up"
+      },
+      {
+        "id": "3b7nkqg8ts6w",
+        "name": "Azure Washington (azure-westus2)",
+        "status": "up"
+      },
+      {
+        "id": "43y8w1v036sy",
+        "name": "Azure France (azure-francecentral)",
+        "status": "up"
+      },
+      {
+        "id": "fp9hhtx5zq53",
+        "name": "Azure Pune (azure-centralindia)",
+        "status": "up"
+      },
+      {
+        "id": "0d3hyh1c46rj",
+        "name": "Azure Toronto (azure-canadacentral)",
+        "status": "up"
+      },
+      {
+        "id": "5knsshh2t0y6",
+        "name": "Azure johannesburg (azure-southafricanorth)",
+        "status": "up"
+      },
+      {
+        "id": "jpwqltcngxl5",
+        "name": "Azure São Paulo (azure-brazilsouth)",
+        "status": "up"
+      },
+      {
+        "id": "0ckb9j2nm1rh",
+        "name": "GCP Tel Aviv (me-west1)",
+        "status": "up"
+      },
+      {
+        "id": "w403vhxg3ts8",
+        "name": "AWS Zurich (eu-central-2)",
+        "status": "up"
+      },
+      {
+        "id": "513887r2w0tx",
+        "name": "AWS Stockholm (eu-north-1)",
+        "status": "up"
+      },
+      {
+        "id": "2hm3vf5c2bhp",
+        "name": "GCP Jakarta (asia-southeast2)",
+        "status": "up"
+      },
+      {
+        "id": "6tmkz4cf4x1p",
+        "name": "GCP Paris (europe-west9)",
+        "status": "up"
+      },
+      {
+        "id": "kz9q2w7xnq5f",
+        "name": "AWS - Central (ca-central-1)",
+        "status": "up"
+      },
+      {
+        "id": "q4q02pnkgjs7",
+        "name": "AWS - N.Virginia (us-east-1)",
+        "status": "up"
+      },
+      {
+        "id": "y1r34m9s44fc",
+        "name": "AWS - Ohio (us-east-2)",
+        "status": "up"
+      },
+      {
+        "id": "py6njrdstwv8",
+        "name": "AWS - Oregon (us-west-2)",
+        "status": "up"
+      },
+      {
+        "id": "b9bhnk643qms",
+        "name": "AWS - Frankfurt (eu-central-1)",
+        "status": "up"
+      },
+      {
+        "id": "pvt8562mhjh4",
+        "name": "AWS - Ireland (eu-west-1)",
+        "status": "up"
+      },
+      {
+        "id": "clk9m327zhvn",
+        "name": "AWS - London (eu-west-2)",
+        "status": "up"
+      },
+      {
+        "id": "24t9fv9x8tnc",
+        "name": "AWS - Singapore (ap-southeast-1)",
+        "status": "up"
+      },
+      {
+        "id": "gpvx6gpl3pjj",
+        "name": "AWS - Sydney (ap-southeast-2)",
+        "status": "up"
+      },
+      {
+        "id": "x0s8gythhpsk",
+        "name": "AWS - Tokyo (ap-northeast-1)",
+        "status": "up"
+      },
+      {
+        "id": "2zd8kpl9ntl7",
+        "name": "Azure - Dubai (uaenorth)",
+        "status": "up"
+      },
+      {
+        "id": "7y45rpvybfvl",
+        "name": "Azure - Iowa (centralus)",
+        "status": "up"
+      },
+      {
+        "id": "spcvkjn367y4",
+        "name": "Azure - Ireland (northeurope)",
+        "status": "up"
+      },
+      {
+        "id": "j9hbbqmcd07n",
+        "name": "Azure - New South Wales (australiaeast)",
+        "status": "up"
+      },
+      {
+        "id": "h0fpys47wrdm",
+        "name": "Azure - São Paulo (brazilsouth)",
+        "status": "up"
+      },
+      {
+        "id": "x2qnbsjqyshl",
+        "name": "Azure - Sweden (swedencentral)",
+        "status": "up"
+      },
+      {
+        "id": "jgdjrmzztqym",
+        "name": "Azure - Toronto (canadacentral)",
+        "status": "up"
+      },
+      {
+        "id": "03t8hg2g8h6h",
+        "name": "Azure - Virginia (eastus)",
+        "status": "up"
+      },
+      {
+        "id": "89j7x56j3kl2",
+        "name": "Azure - Washington (westus2)",
+        "status": "up"
+      },
+      {
+        "id": "nl02qhcn3g0v",
+        "name": "GCP - Belgium (europe-west1)",
+        "status": "up"
+      },
+      {
+        "id": "q099xmjjrl4j",
+        "name": "GCP - Frankfurt (europe-west3)",
+        "status": "up"
+      },
+      {
+        "id": "8wnmdkxb97q8",
+        "name": "GCP - Iowa (us-central1)",
+        "status": "up"
+      },
+      {
+        "id": "fqxd4m2x0yhj",
+        "name": "GCP - London (europe-west2)",
+        "status": "up"
+      },
+      {
+        "id": "skbrj6dcnh7q",
+        "name": "GCP - Madrid (europe-southwest1)",
+        "status": "up"
+      },
+      {
+        "id": "n6gbvlvymnsp",
+        "name": "GCP - Mumbai (asia-south1)",
+        "status": "up"
+      },
+      {
+        "id": "140ttbr26mc9",
+        "name": "GCP - N. Virginia (us-east4)",
+        "status": "up"
+      },
+      {
+        "id": "w32r2ygqr3fw",
+        "name": "GCP - Netherlands (europe-west4)",
+        "status": "up"
+      },
+      {
+        "id": "8msqd4g6b03y",
+        "name": "GCP - Oregon (us-west1)",
+        "status": "up"
+      },
+      {
+        "id": "nm44tpwhrd0h",
+        "name": "GCP - Singapore (asia-southeast1)",
+        "status": "up"
+      },
+      {
+        "id": "kvkm0cy7mwlh",
+        "name": "GCP - South Carolina (us-east1)",
+        "status": "up"
+      },
+      {
+        "id": "2zcczqm5gpdn",
+        "name": "GCP - Tokyo (asia-northeast1)",
+        "status": "up"
+      },
+      {
+        "id": "sw1pmld8bp0g",
+        "name": "Global Services - Cloud Connect",
+        "status": "up"
+      }
+    ]
+  },
+  "github-status": {
+    "drifted": false,
+    "source": "github-status",
+    "agent_config": null,
+    "field_diffs": [],
+    "summary_diffs": {},
+    "service_diffs": [],
+    "missing_services": [],
+    "extra_services": []
+  },
+  "hashicorp-status": {
+    "drifted": true,
+    "source": "hashicorp-status",
+    "agent_config": null,
+    "field_diffs": [
+      {
+        "field": "overall_status",
+        "expected": "outage",
+        "actual": "unknown"
+      },
+      {
+        "field": "enterprise_summary.down",
+        "expected": 2,
+        "actual": 0
+      },
+      {
+        "field": "enterprise_summary.unknown",
+        "expected": 0,
+        "actual": 2
+      },
+      {
+        "field": "services[01K7FBWXHZ9GE7SV8YKZR0R52V].status",
+        "expected": "down",
+        "actual": "unknown"
+      },
+      {
+        "field": "services[01K7FBWXHZSMHNQWYKSQFKHVHN].status",
+        "expected": "down",
+        "actual": "unknown"
+      }
+    ],
+    "summary_diffs": {
+      "down": {
+        "expected": 2,
+        "actual": 0,
+        "delta": -2
+      },
+      "unknown": {
+        "expected": 0,
+        "actual": 2,
+        "delta": 2
+      }
+    },
+    "service_diffs": [
+      {
+        "id": "01K7FBWXHZ9GE7SV8YKZR0R52V",
+        "name": "HCP Waypoint",
+        "expected": "down",
+        "actual": "unknown"
+      },
+      {
+        "id": "01K7FBWXHZSMHNQWYKSQFKHVHN",
+        "name": "HCP Terraform",
+        "expected": "down",
+        "actual": "unknown"
+      }
+    ],
+    "missing_services": [],
+    "extra_services": []
+  },
+  "mongodb-status": {
+    "drifted": false,
+    "source": "mongodb-status",
+    "agent_config": null,
+    "field_diffs": [],
+    "summary_diffs": {},
+    "service_diffs": [],
+    "missing_services": [],
+    "extra_services": []
+  },
+  "newrelic-status": {
+    "drifted": true,
+    "source": "newrelic-status",
+    "agent_config": null,
+    "field_diffs": [
+      {
+        "field": "enterprise_summary.total",
+        "expected": 106,
+        "actual": 115
+      },
+      {
+        "field": "enterprise_summary.up",
+        "expected": 106,
+        "actual": 115
+      },
+      {
+        "field": "services[5ny4tqfmdgmb]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[x8k84t770btr]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[yccndq67x7cs]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[dv8z660n566m]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[l530ph0gpxcc]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[ybw36cw8b12l]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[q256w09qm3r1]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[b8j1wt5yzs5l]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[msmmgj63tstk]",
+        "expected": null,
+        "actual": "up"
+      }
+    ],
+    "summary_diffs": {
+      "total": {
+        "expected": 106,
+        "actual": 115,
+        "delta": 9
+      },
+      "up": {
+        "expected": 106,
+        "actual": 115,
+        "delta": 9
+      }
+    },
+    "service_diffs": [],
+    "missing_services": [],
+    "extra_services": [
+      {
+        "id": "5ny4tqfmdgmb",
+        "name": "Data Ingest : US",
+        "status": "up"
+      },
+      {
+        "id": "x8k84t770btr",
+        "name": "Alert Notifications : US",
+        "status": "up"
+      },
+      {
+        "id": "yccndq67x7cs",
+        "name": "UI : US",
+        "status": "up"
+      },
+      {
+        "id": "dv8z660n566m",
+        "name": "Data Ingest : Europe",
+        "status": "up"
+      },
+      {
+        "id": "l530ph0gpxcc",
+        "name": "Alert Notifications : Europe",
+        "status": "up"
+      },
+      {
+        "id": "ybw36cw8b12l",
+        "name": "UI : Europe",
+        "status": "up"
+      },
+      {
+        "id": "q256w09qm3r1",
+        "name": "Data Ingest : JP",
+        "status": "up"
+      },
+      {
+        "id": "b8j1wt5yzs5l",
+        "name": "Alert Notifications : JP",
+        "status": "up"
+      },
+      {
+        "id": "msmmgj63tstk",
+        "name": "UI : JP",
+        "status": "up"
+      }
+    ]
+  },
+  "opsgenie-status": {
+    "drifted": true,
+    "source": "opsgenie-status",
+    "agent_config": null,
+    "field_diffs": [
+      {
+        "field": "enterprise_summary.total",
+        "expected": 45,
+        "actual": 47
+      },
+      {
+        "field": "enterprise_summary.up",
+        "expected": 45,
+        "actual": 47
+      },
+      {
+        "field": "services[jzqq334r65mx]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[k7gyfk44wrsr]",
+        "expected": null,
+        "actual": "up"
+      }
+    ],
+    "summary_diffs": {
+      "total": {
+        "expected": 45,
+        "actual": 47,
+        "delta": 2
+      },
+      "up": {
+        "expected": 45,
+        "actual": 47,
+        "delta": 2
+      }
+    },
+    "service_diffs": [],
+    "missing_services": [],
+    "extra_services": [
+      {
+        "id": "jzqq334r65mx",
+        "name": "US",
+        "status": "up"
+      },
+      {
+        "id": "k7gyfk44wrsr",
+        "name": "EU",
+        "status": "up"
+      }
+    ]
+  },
+  "pingidentity-status": {
+    "drifted": true,
+    "source": "pingidentity-status",
+    "agent_config": null,
+    "field_diffs": [
+      {
+        "field": "enterprise_summary.total",
+        "expected": 166,
+        "actual": 183
+      },
+      {
+        "field": "enterprise_summary.up",
+        "expected": 166,
+        "actual": 183
+      },
+      {
+        "field": "services[661ysf2j29sj]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[mrspfgs6mf02]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[8sy1byhdq7y9]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[l8qgvk96mb94]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[ftjc1p9wv8df]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[5bxh9zgsr8fs]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[fsgmk2w9yt2w]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[n0qr3lxb0pp7]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[wxby2lyp3l8b]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[tv4657tbkcth]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[hvbkltl408kx]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[4msjc295yvw5]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[0rzj058r68g5]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[m04mfrnxr0dn]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[hsw3r68xfph9]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[z9gw3d416x0l]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[mjbrpzs3vpzp]",
+        "expected": null,
+        "actual": "up"
+      }
+    ],
+    "summary_diffs": {
+      "total": {
+        "expected": 166,
+        "actual": 183,
+        "delta": 17
+      },
+      "up": {
+        "expected": 166,
+        "actual": 183,
+        "delta": 17
+      }
+    },
+    "service_diffs": [],
+    "missing_services": [],
+    "extra_services": [
+      {
+        "id": "661ysf2j29sj",
+        "name": "PingID Global",
+        "status": "up"
+      },
+      {
+        "id": "mrspfgs6mf02",
+        "name": "PingID - Australia (.com.au services)",
+        "status": "up"
+      },
+      {
+        "id": "8sy1byhdq7y9",
+        "name": "PingID - Europe (.eu services)",
+        "status": "up"
+      },
+      {
+        "id": "l8qgvk96mb94",
+        "name": "PingID - United States (.com services)",
+        "status": "up"
+      },
+      {
+        "id": "ftjc1p9wv8df",
+        "name": "PingOne and PingOne Services - Australia (.asia and .com.au services)",
+        "status": "up"
+      },
+      {
+        "id": "5bxh9zgsr8fs",
+        "name": "PingOne and PingOne Services - Canada (.ca services)",
+        "status": "up"
+      },
+      {
+        "id": "fsgmk2w9yt2w",
+        "name": "PingOne and PingOne Services - Europe (.eu services)",
+        "status": "up"
+      },
+      {
+        "id": "n0qr3lxb0pp7",
+        "name": "PingOne and PingOne Services - Singapore (.sg services)",
+        "status": "up"
+      },
+      {
+        "id": "wxby2lyp3l8b",
+        "name": "PingOne and PingOne Services - United States (.com services)",
+        "status": "up"
+      },
+      {
+        "id": "tv4657tbkcth",
+        "name": "PingOne Advanced Services - All Geographies",
+        "status": "up"
+      },
+      {
+        "id": "hvbkltl408kx",
+        "name": "PingOne for Enterprise - Global",
+        "status": "up"
+      },
+      {
+        "id": "4msjc295yvw5",
+        "name": "PingOne for Enterprise - Australia (.com.au services)",
+        "status": "up"
+      },
+      {
+        "id": "0rzj058r68g5",
+        "name": "PingOne for Enterprise - Europe (.eu services)",
+        "status": "up"
+      },
+      {
+        "id": "m04mfrnxr0dn",
+        "name": "PingOne for Enterprise - United States (.com services)",
+        "status": "up"
+      },
+      {
+        "id": "hsw3r68xfph9",
+        "name": "Twilio",
+        "status": "up"
+      },
+      {
+        "id": "z9gw3d416x0l",
+        "name": "Vonage API",
+        "status": "up"
+      },
+      {
+        "id": "mjbrpzs3vpzp",
+        "name": "Pingidentity.com Website",
+        "status": "up"
+      }
+    ]
+  },
+  "shippo-status": {
+    "drifted": true,
+    "source": "shippo-status",
+    "agent_config": null,
+    "field_diffs": [
+      {
+        "field": "enterprise_summary.total",
+        "expected": 67,
+        "actual": 68
+      },
+      {
+        "field": "enterprise_summary.up",
+        "expected": 67,
+        "actual": 68
+      },
+      {
+        "field": "services[5255w8n8mp8y]",
+        "expected": null,
+        "actual": "up"
+      }
+    ],
+    "summary_diffs": {
+      "total": {
+        "expected": 67,
+        "actual": 68,
+        "delta": 1
+      },
+      "up": {
+        "expected": 67,
+        "actual": 68,
+        "delta": 1
+      }
+    },
+    "service_diffs": [],
+    "missing_services": [],
+    "extra_services": [
+      {
+        "id": "5255w8n8mp8y",
+        "name": "Carrier API",
+        "status": "up"
+      }
+    ]
+  },
+  "snowflake-status": {
+    "drifted": true,
+    "source": "snowflake-status",
+    "agent_config": null,
+    "field_diffs": [
+      {
+        "field": "enterprise_summary.total",
+        "expected": 688,
+        "actual": 742
+      },
+      {
+        "field": "enterprise_summary.up",
+        "expected": 688,
+        "actual": 742
+      },
+      {
+        "field": "services[l8zmwsrmltjd]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[zgz4kl6sbzgw]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[shxmkr90zk8m]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[fkg0fj3whwk2]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[nt7sxbttghdb]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[d8qkkq4nh7jp]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[rsxhvx4503yc]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[drkfdj15hlj6]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[63nmdv9rczl2]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[bcj6s2tbwg9y]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[gswrk0f7hlyk]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[vy9gmy3x618h]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[nl59rmlvlc13]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[qm9g000yjb1t]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[mfj8w1cvpgp9]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[3zzc332xf828]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[yyyds72yydsx]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[625nkw7f5mn2]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[9mdqcpb107zl]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[qqsfhp715zl4]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[grs8flbd898t]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[53yd6sl0n767]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[nt0t9qc6x887]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[hnt3zh9cmbbg]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[94gqnm8l7rj3]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[8hf487qtzxnk]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[6ngg6hktxspm]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[82yb1rhk9qwt]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[syx3dykny8k0]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[y7xv3hzhhc80]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[2kxnnpwkx7yj]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[11xcf2b7py08]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[4pbr6y23kkht]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[vz8khfp8syst]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[qtc6csz598j1]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[6x8sr0g5w3d0]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[n5nrd3dw0czt]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[p84jh86qs3dv]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[l9dcrzxgz2fg]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[nh48qfmqkkv2]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[zr64z13yqzbt]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[yqpb0tl1l0q7]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[5wddpbxlrp47]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[sqhs5tn1ps2x]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[qm2grr482y4p]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[88t3ry5p75v7]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[wdxd78h64qwl]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[03zr33bv0l8v]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[268460v07r96]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[vj7cjpj24s1s]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[6vp6cvghdn3v]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[9hdwqy98dk6s]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[z8v7r3t5y0kd]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[grv5p0mn50w3]",
+        "expected": null,
+        "actual": "up"
+      }
+    ],
+    "summary_diffs": {
+      "total": {
+        "expected": 688,
+        "actual": 742,
+        "delta": 54
+      },
+      "up": {
+        "expected": 688,
+        "actual": 742,
+        "delta": 54
+      }
+    },
+    "service_diffs": [],
+    "missing_services": [],
+    "extra_services": [
+      {
+        "id": "l8zmwsrmltjd",
+        "name": "AWS - US West (Oregon)",
+        "status": "up"
+      },
+      {
+        "id": "zgz4kl6sbzgw",
+        "name": "AWS - GovCloud (US-West)",
+        "status": "up"
+      },
+      {
+        "id": "shxmkr90zk8m",
+        "name": "AWS - US West (Commercial Gov - Oregon)",
+        "status": "up"
+      },
+      {
+        "id": "fkg0fj3whwk2",
+        "name": "AWS - Canada (Central)",
+        "status": "up"
+      },
+      {
+        "id": "nt7sxbttghdb",
+        "name": "AWS - US East (Ohio)",
+        "status": "up"
+      },
+      {
+        "id": "d8qkkq4nh7jp",
+        "name": "AWS - US East (N. Virginia)",
+        "status": "up"
+      },
+      {
+        "id": "rsxhvx4503yc",
+        "name": "AWS - GovCloud (US-East)",
+        "status": "up"
+      },
+      {
+        "id": "drkfdj15hlj6",
+        "name": "AWS - US East (Commercial Gov-Virginia)",
+        "status": "up"
+      },
+      {
+        "id": "63nmdv9rczl2",
+        "name": "AWS GovCloud - DoD",
+        "status": "up"
+      },
+      {
+        "id": "bcj6s2tbwg9y",
+        "name": "AWS - South America (São Paulo)",
+        "status": "up"
+      },
+      {
+        "id": "gswrk0f7hlyk",
+        "name": "AWS - Europe (Ireland)",
+        "status": "up"
+      },
+      {
+        "id": "vy9gmy3x618h",
+        "name": "AWS - Europe (London)",
+        "status": "up"
+      },
+      {
+        "id": "nl59rmlvlc13",
+        "name": "AWS - Europe (Paris)",
+        "status": "up"
+      },
+      {
+        "id": "qm9g000yjb1t",
+        "name": "AWS - Europe (Zürich)",
+        "status": "up"
+      },
+      {
+        "id": "mfj8w1cvpgp9",
+        "name": "AWS - Europe (Frankfurt)",
+        "status": "up"
+      },
+      {
+        "id": "3zzc332xf828",
+        "name": "AWS - Europe (Stockholm)",
+        "status": "up"
+      },
+      {
+        "id": "yyyds72yydsx",
+        "name": "AWS - Africa (Cape Town)",
+        "status": "up"
+      },
+      {
+        "id": "625nkw7f5mn2",
+        "name": "AWS - Asia Pacific (Mumbai)",
+        "status": "up"
+      },
+      {
+        "id": "9mdqcpb107zl",
+        "name": "AWS - Asia Pacific (Thailand)",
+        "status": "up"
+      },
+      {
+        "id": "qqsfhp715zl4",
+        "name": "AWS - Asia Pacific (Malaysia)",
+        "status": "up"
+      },
+      {
+        "id": "grs8flbd898t",
+        "name": "AWS - Asia Pacific (Singapore)",
+        "status": "up"
+      },
+      {
+        "id": "53yd6sl0n767",
+        "name": "AWS - Asia Pacific (Jakarta)",
+        "status": "up"
+      },
+      {
+        "id": "nt0t9qc6x887",
+        "name": "AWS - Asia Pacific (Seoul)",
+        "status": "up"
+      },
+      {
+        "id": "hnt3zh9cmbbg",
+        "name": "AWS - Asia Pacific (Sydney)",
+        "status": "up"
+      },
+      {
+        "id": "94gqnm8l7rj3",
+        "name": "AWS - Asia Pacific (Osaka)",
+        "status": "up"
+      },
+      {
+        "id": "8hf487qtzxnk",
+        "name": "AWS - Asia Pacific (Tokyo)",
+        "status": "up"
+      },
+      {
+        "id": "6ngg6hktxspm",
+        "name": "AWS - Asia Pacific (New Zealand)",
+        "status": "up"
+      },
+      {
+        "id": "82yb1rhk9qwt",
+        "name": "Azure - West US 2 (Washington)",
+        "status": "up"
+      },
+      {
+        "id": "syx3dykny8k0",
+        "name": "Azure - South Central US (Texas)",
+        "status": "up"
+      },
+      {
+        "id": "y7xv3hzhhc80",
+        "name": "Azure - Central US (Iowa)",
+        "status": "up"
+      },
+      {
+        "id": "2kxnnpwkx7yj",
+        "name": "Azure - Canada Central (Toronto)",
+        "status": "up"
+      },
+      {
+        "id": "11xcf2b7py08",
+        "name": "Azure - East US (Virginia)",
+        "status": "up"
+      },
+      {
+        "id": "4pbr6y23kkht",
+        "name": "Azure - East US 2 (Virginia)",
+        "status": "up"
+      },
+      {
+        "id": "vz8khfp8syst",
+        "name": "Azure - US Gov (Virginia)",
+        "status": "up"
+      },
+      {
+        "id": "qtc6csz598j1",
+        "name": "Azure - Mexico (Central)",
+        "status": "up"
+      },
+      {
+        "id": "6x8sr0g5w3d0",
+        "name": "Azure - North Europe (Ireland)",
+        "status": "up"
+      },
+      {
+        "id": "n5nrd3dw0czt",
+        "name": "Azure - UK South (London)",
+        "status": "up"
+      },
+      {
+        "id": "p84jh86qs3dv",
+        "name": "Azure - West Europe (Netherlands)",
+        "status": "up"
+      },
+      {
+        "id": "l9dcrzxgz2fg",
+        "name": "Azure - Switzerland North (Zürich)",
+        "status": "up"
+      },
+      {
+        "id": "nh48qfmqkkv2",
+        "name": "Azure - Sweden Central (Gävle)",
+        "status": "up"
+      },
+      {
+        "id": "zr64z13yqzbt",
+        "name": "Azure - UAE North (Dubai)",
+        "status": "up"
+      },
+      {
+        "id": "yqpb0tl1l0q7",
+        "name": "Azure - Central India (Pune)",
+        "status": "up"
+      },
+      {
+        "id": "5wddpbxlrp47",
+        "name": "Azure - Southeast Asia (Singapore)",
+        "status": "up"
+      },
+      {
+        "id": "sqhs5tn1ps2x",
+        "name": "Azure - East Asia (Hong Kong)",
+        "status": "up"
+      },
+      {
+        "id": "qm2grr482y4p",
+        "name": "Azure - Central Korea (Seoul)",
+        "status": "up"
+      },
+      {
+        "id": "88t3ry5p75v7",
+        "name": "Azure - Japan East (Tokyo, Saitama)",
+        "status": "up"
+      },
+      {
+        "id": "wdxd78h64qwl",
+        "name": "Azure - Australia East (New South Wales)",
+        "status": "up"
+      },
+      {
+        "id": "03zr33bv0l8v",
+        "name": "GCP - US Central 1 (Iowa)",
+        "status": "up"
+      },
+      {
+        "id": "268460v07r96",
+        "name": "GCP - US East 4 (N. Virginia)",
+        "status": "up"
+      },
+      {
+        "id": "vj7cjpj24s1s",
+        "name": "GCP - Europe West 2 (London)",
+        "status": "up"
+      },
+      {
+        "id": "6vp6cvghdn3v",
+        "name": "GCP - Europe West 4 (Eemshaven)",
+        "status": "up"
+      },
+      {
+        "id": "9hdwqy98dk6s",
+        "name": "GCP - Europe West 3 (Frankfurt)",
+        "status": "up"
+      },
+      {
+        "id": "z8v7r3t5y0kd",
+        "name": "GCP - Middle East (Dammam)",
+        "status": "up"
+      },
+      {
+        "id": "grv5p0mn50w3",
+        "name": "GCP - Australia Southeast 2 (Melbourne)",
+        "status": "up"
+      }
+    ]
+  },
+  "twilio-status": {
+    "drifted": true,
+    "source": "twilio-status",
+    "agent_config": null,
+    "field_diffs": [
+      {
+        "field": "enterprise_summary.total",
+        "expected": 229,
+        "actual": 257
+      },
+      {
+        "field": "enterprise_summary.up",
+        "expected": 227,
+        "actual": 255
+      },
+      {
+        "field": "services[s2k3h0mkqnth]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[l0bs94pvkwnq]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[j3s4w3gnsj08]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[1rcr7zgktjnh]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[51lh6wvpntpq]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[vz5v126ykmgd]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[845g2nnr0ls9]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[gcnr1ny4kgbb]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[x057p5d30tr6]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[p750yl3t5mwk]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[2y4fzn228f04]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[q3ghybgcfggv]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[31pkbykrvbwr]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[m8p285mfbblr]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[ycj8zdsncq4j]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[5myw7f7x6ylm]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[t26k1dqws96h]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[j8hlnyphbbs0]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[9bs2tb1dnqhl]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[qdpnvtsvp2kp]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[nlc5d22hpy7z]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[0d2nn09nwf3w]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[9qlxz48fv41r]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[jfsfh3vy777l]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[87xnt5pfw06t]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[5v9vnytrgwfd]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[qk6h2h9xyt0f]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[5mtp0k8wtr9k]",
+        "expected": null,
+        "actual": "up"
+      }
+    ],
+    "summary_diffs": {
+      "total": {
+        "expected": 229,
+        "actual": 257,
+        "delta": 28
+      },
+      "up": {
+        "expected": 227,
+        "actual": 255,
+        "delta": 28
+      }
+    },
+    "service_diffs": [],
+    "missing_services": [],
+    "extra_services": [
+      {
+        "id": "s2k3h0mkqnth",
+        "name": "PROGRAMMABLE MESSAGING US East",
+        "status": "up"
+      },
+      {
+        "id": "l0bs94pvkwnq",
+        "name": "PROGRAMMABLE MESSAGING Ireland",
+        "status": "up"
+      },
+      {
+        "id": "j3s4w3gnsj08",
+        "name": "PROGRAMMABLE VOICE US East",
+        "status": "up"
+      },
+      {
+        "id": "1rcr7zgktjnh",
+        "name": "PROGRAMMABLE VOICE Ireland",
+        "status": "up"
+      },
+      {
+        "id": "51lh6wvpntpq",
+        "name": "PROGRAMMABLE VOICE Australia",
+        "status": "up"
+      },
+      {
+        "id": "vz5v126ykmgd",
+        "name": "ACCOUNT SECURITY US East",
+        "status": "up"
+      },
+      {
+        "id": "845g2nnr0ls9",
+        "name": "ELASTIC SIP TRUNKING US East",
+        "status": "up"
+      },
+      {
+        "id": "gcnr1ny4kgbb",
+        "name": "ELASTIC SIP TRUNKING Ireland",
+        "status": "up"
+      },
+      {
+        "id": "x057p5d30tr6",
+        "name": "ELASTIC SIP TRUNKING Australia",
+        "status": "up"
+      },
+      {
+        "id": "p750yl3t5mwk",
+        "name": "FLEX US East",
+        "status": "up"
+      },
+      {
+        "id": "2y4fzn228f04",
+        "name": "CONVERSATIONS US East",
+        "status": "up"
+      },
+      {
+        "id": "q3ghybgcfggv",
+        "name": "TWILIO EMAIL US East",
+        "status": "up"
+      },
+      {
+        "id": "31pkbykrvbwr",
+        "name": "PROGRAMMABLE VIDEO US East",
+        "status": "up"
+      },
+      {
+        "id": "m8p285mfbblr",
+        "name": "SERVERLESS US East",
+        "status": "up"
+      },
+      {
+        "id": "ycj8zdsncq4j",
+        "name": "SERVERLESS Ireland",
+        "status": "up"
+      },
+      {
+        "id": "5myw7f7x6ylm",
+        "name": "DEVELOPER TOOLS US East",
+        "status": "up"
+      },
+      {
+        "id": "t26k1dqws96h",
+        "name": "TWILIO PLATFORM US East",
+        "status": "up"
+      },
+      {
+        "id": "j8hlnyphbbs0",
+        "name": "CARRIER NETWORK",
+        "status": "up"
+      },
+      {
+        "id": "9bs2tb1dnqhl",
+        "name": "CARRIER NETWORK Americas",
+        "status": "up"
+      },
+      {
+        "id": "qdpnvtsvp2kp",
+        "name": "CARRIER NETWORK Europe",
+        "status": "up"
+      },
+      {
+        "id": "nlc5d22hpy7z",
+        "name": "CARRIER NETWORK APAC",
+        "status": "up"
+      },
+      {
+        "id": "0d2nn09nwf3w",
+        "name": "CARRIER NETWORK Middle East & Africa",
+        "status": "up"
+      },
+      {
+        "id": "9qlxz48fv41r",
+        "name": "ZIPWHIP MESSAGING US",
+        "status": "up"
+      },
+      {
+        "id": "jfsfh3vy777l",
+        "name": "ZIPWHIP TOOLS US",
+        "status": "up"
+      },
+      {
+        "id": "87xnt5pfw06t",
+        "name": "MAIL SENDING US",
+        "status": "up"
+      },
+      {
+        "id": "5v9vnytrgwfd",
+        "name": "MAIL SENDING EU",
+        "status": "up"
+      },
+      {
+        "id": "qk6h2h9xyt0f",
+        "name": "WEBHOOKS US",
+        "status": "up"
+      },
+      {
+        "id": "5mtp0k8wtr9k",
+        "name": "WEBHOOKS EU",
+        "status": "up"
+      }
+    ]
+  },
+  "vercel-status": {
+    "drifted": true,
+    "source": "vercel-status",
+    "agent_config": null,
+    "field_diffs": [
+      {
+        "field": "enterprise_summary.total",
+        "expected": 59,
+        "actual": 67
+      },
+      {
+        "field": "enterprise_summary.up",
+        "expected": 59,
+        "actual": 67
+      },
+      {
+        "field": "services[47ltvgp4g9fb]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[g6xj3gwdsw26]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[j7g76bfzc8hw]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[gyymyc4bc36j]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[s7q79653f118]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[97734y7cq19g]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[0vb8zskdvjkm]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[ftq3y4yvmv3t]",
+        "expected": null,
+        "actual": "up"
+      }
+    ],
+    "summary_diffs": {
+      "total": {
+        "expected": 59,
+        "actual": 67,
+        "delta": 8
+      },
+      "up": {
+        "expected": 59,
+        "actual": 67,
+        "delta": 8
+      }
+    },
+    "service_diffs": [],
+    "missing_services": [],
+    "extra_services": [
+      {
+        "id": "47ltvgp4g9fb",
+        "name": "Build & Deploy",
+        "status": "up"
+      },
+      {
+        "id": "g6xj3gwdsw26",
+        "name": "CI/CD",
+        "status": "up"
+      },
+      {
+        "id": "j7g76bfzc8hw",
+        "name": "CDN",
+        "status": "up"
+      },
+      {
+        "id": "gyymyc4bc36j",
+        "name": "Dashboard",
+        "status": "up"
+      },
+      {
+        "id": "s7q79653f118",
+        "name": "Observability",
+        "status": "up"
+      },
+      {
+        "id": "97734y7cq19g",
+        "name": "Secure Compute",
+        "status": "up"
+      },
+      {
+        "id": "0vb8zskdvjkm",
+        "name": "Storage",
+        "status": "up"
+      },
+      {
+        "id": "ftq3y4yvmv3t",
+        "name": "v0",
+        "status": "up"
+      }
+    ]
+  },
+  "zoom-status": {
+    "drifted": true,
+    "source": "zoom-status",
+    "agent_config": null,
+    "field_diffs": [
+      {
+        "field": "enterprise_summary.total",
+        "expected": 308,
+        "actual": 342
+      },
+      {
+        "field": "enterprise_summary.up",
+        "expected": 308,
+        "actual": 342
+      },
+      {
+        "field": "services[6zvc1tw9rpfm]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[1bmg0stx4mk0]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[23spl3b8jrnd]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[xzvt516z3sgy]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[7chtmmrntn4s]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[6bnh7ghy65qr]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[6ghcc5c7kxgl]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[pdcbftj9pg7j]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[dhtlfcvrh3qh]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[thrn29k311lc]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[6np407v7v25g]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[fs7vxs27n4pn]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[k4ymzkwr5c5f]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[k615kpnl7cb8]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[8sq44v6xhj9v]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[dzyc0515xm7f]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[r6hzm1tntmq3]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[vsddw4d4jssy]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[gwtd6dbkck60]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[9mlg71db7jlp]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[xxngg08dxtpq]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[gvz9h6tj2fg7]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[1ndlrnp6r9js]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[58cfzcvm6j00]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[ctgpty6qr0pr]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[jnb9cdff654z]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[w04w4fthq0km]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[hbf6fm9fxfpy]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[z7zwtzs4yxdm]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[v7yfshmrg1rh]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[qc3jmtft3wbx]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[8mtpzg8mmgr6]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[j6wt3276hg8w]",
+        "expected": null,
+        "actual": "up"
+      },
+      {
+        "field": "services[j1slt3schvqg]",
+        "expected": null,
+        "actual": "up"
+      }
+    ],
+    "summary_diffs": {
+      "total": {
+        "expected": 308,
+        "actual": 342,
+        "delta": 34
+      },
+      "up": {
+        "expected": 308,
+        "actual": 342,
+        "delta": 34
+      }
+    },
+    "service_diffs": [],
+    "missing_services": [],
+    "extra_services": [
+      {
+        "id": "6zvc1tw9rpfm",
+        "name": "Zoom Chat",
+        "status": "up"
+      },
+      {
+        "id": "1bmg0stx4mk0",
+        "name": "Zoom CX - Global",
+        "status": "up"
+      },
+      {
+        "id": "23spl3b8jrnd",
+        "name": "Zoom CX - APAC",
+        "status": "up"
+      },
+      {
+        "id": "xzvt516z3sgy",
+        "name": "Zoom CX - AUSTRALIA",
+        "status": "up"
+      },
+      {
+        "id": "7chtmmrntn4s",
+        "name": "Zoom CX - EMEA",
+        "status": "up"
+      },
+      {
+        "id": "6bnh7ghy65qr",
+        "name": "Zoom CX - JAPAN",
+        "status": "up"
+      },
+      {
+        "id": "6ghcc5c7kxgl",
+        "name": "Zoom CX - LATIN AMERICA",
+        "status": "up"
+      },
+      {
+        "id": "pdcbftj9pg7j",
+        "name": "Zoom CX - NORTH AMERICA",
+        "status": "up"
+      },
+      {
+        "id": "dhtlfcvrh3qh",
+        "name": "Zoom Developer Platform",
+        "status": "up"
+      },
+      {
+        "id": "thrn29k311lc",
+        "name": "Zoom Mail",
+        "status": "up"
+      },
+      {
+        "id": "6np407v7v25g",
+        "name": "Zoom Meetings",
+        "status": "up"
+      },
+      {
+        "id": "fs7vxs27n4pn",
+        "name": "Zoom Phone - Global",
+        "status": "up"
+      },
+      {
+        "id": "k4ymzkwr5c5f",
+        "name": "Zoom Phone - APAC",
+        "status": "up"
+      },
+      {
+        "id": "k615kpnl7cb8",
+        "name": "Zoom Phone - AUSTRALIA",
+        "status": "up"
+      },
+      {
+        "id": "8sq44v6xhj9v",
+        "name": "Zoom Phone - EMEA",
+        "status": "up"
+      },
+      {
+        "id": "dzyc0515xm7f",
+        "name": "Zoom Phone - HONG KONG/CHINA",
+        "status": "up"
+      },
+      {
+        "id": "r6hzm1tntmq3",
+        "name": "Zoom Phone - JAPAN",
+        "status": "up"
+      },
+      {
+        "id": "vsddw4d4jssy",
+        "name": "Zoom Phone - LATIN AMERICA",
+        "status": "up"
+      },
+      {
+        "id": "gwtd6dbkck60",
+        "name": "Zoom Phone - NORTH AMERICA",
+        "status": "up"
+      },
+      {
+        "id": "9mlg71db7jlp",
+        "name": "Zoom Revenue Accelerator",
+        "status": "up"
+      },
+      {
+        "id": "xxngg08dxtpq",
+        "name": "Zoom Rooms",
+        "status": "up"
+      },
+      {
+        "id": "gvz9h6tj2fg7",
+        "name": "Zoom Support",
+        "status": "up"
+      },
+      {
+        "id": "1ndlrnp6r9js",
+        "name": "Zoom Website",
+        "status": "up"
+      },
+      {
+        "id": "58cfzcvm6j00",
+        "name": "Zoom Virtual Agent - Global",
+        "status": "up"
+      },
+      {
+        "id": "ctgpty6qr0pr",
+        "name": "Zoom Virtual Agent - APAC",
+        "status": "up"
+      },
+      {
+        "id": "jnb9cdff654z",
+        "name": "Zoom Virtual Agent - AUSTRALIA",
+        "status": "up"
+      },
+      {
+        "id": "w04w4fthq0km",
+        "name": "Zoom Virtual Agent - EMEA",
+        "status": "up"
+      },
+      {
+        "id": "hbf6fm9fxfpy",
+        "name": "Zoom Virtual Agent - JAPAN",
+        "status": "up"
+      },
+      {
+        "id": "z7zwtzs4yxdm",
+        "name": "Zoom Virtual Agent - LATIN AMERICA",
+        "status": "up"
+      },
+      {
+        "id": "v7yfshmrg1rh",
+        "name": "Zoom Virtual Agent - NORTH AMERICA",
+        "status": "up"
+      },
+      {
+        "id": "qc3jmtft3wbx",
+        "name": "Apps by Zoom",
+        "status": "up"
+      },
+      {
+        "id": "8mtpzg8mmgr6",
+        "name": "Zoom Build Platform",
+        "status": "up"
+      },
+      {
+        "id": "j6wt3276hg8w",
+        "name": "Zoom Workflows",
+        "status": "up"
+      },
+      {
+        "id": "j1slt3schvqg",
+        "name": "Zoom Whiteboard",
+        "status": "up"
+      }
+    ]
+  }
+}

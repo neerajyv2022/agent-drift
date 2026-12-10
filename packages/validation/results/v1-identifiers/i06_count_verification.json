@@ -1,0 +1,281 @@
+{
+  "akamai-status": {
+    "identifier": "I-06-count-verification",
+    "source": "akamai-status",
+    "drifted": true,
+    "expected_total": 46,
+    "reported_total": 52,
+    "per_status": {
+      "total": {
+        "expected": 46,
+        "reported": 52
+      },
+      "up": {
+        "expected": 45,
+        "reported": 50
+      },
+      "degraded": {
+        "expected": 1,
+        "reported": 2
+      }
+    }
+  },
+  "circleci-status": {
+    "identifier": "I-06-count-verification",
+    "source": "circleci-status",
+    "drifted": true,
+    "expected_total": 40,
+    "reported_total": 42,
+    "per_status": {
+      "total": {
+        "expected": 40,
+        "reported": 42
+      },
+      "up": {
+        "expected": 40,
+        "reported": 42
+      }
+    }
+  },
+  "cloudflare-status": {
+    "identifier": "I-06-count-verification",
+    "source": "cloudflare-status",
+    "drifted": true,
+    "expected_total": 479,
+    "reported_total": 487,
+    "per_status": {
+      "total": {
+        "expected": 479,
+        "reported": 487
+      },
+      "degraded": {
+        "expected": 74,
+        "reported": 82
+      }
+    }
+  },
+  "duo-status": {
+    "identifier": "I-06-count-verification",
+    "source": "duo-status",
+    "drifted": true,
+    "expected_total": 766,
+    "reported_total": 847,
+    "per_status": {
+      "total": {
+        "expected": 766,
+        "reported": 847
+      },
+      "up": {
+        "expected": 766,
+        "reported": 847
+      }
+    }
+  },
+  "easypost-status": {
+    "identifier": "I-06-count-verification",
+    "source": "easypost-status",
+    "drifted": true,
+    "expected_total": 40,
+    "reported_total": 44,
+    "per_status": {
+      "total": {
+        "expected": 40,
+        "reported": 44
+      },
+      "up": {
+        "expected": 40,
+        "reported": 44
+      }
+    }
+  },
+  "elastic-status": {
+    "identifier": "I-06-count-verification",
+    "source": "elastic-status",
+    "drifted": true,
+    "expected_total": 554,
+    "reported_total": 645,
+    "per_status": {
+      "total": {
+        "expected": 554,
+        "reported": 645
+      },
+      "up": {
+        "expected": 547,
+        "reported": 637
+      },
+      "down": {
+        "expected": 7,
+        "reported": 8
+      }
+    }
+  },
+  "github-status": {
+    "identifier": "I-06-count-verification",
+    "source": "github-status",
+    "drifted": false,
+    "expected_total": 12,
+    "reported_total": 12,
+    "per_status": {}
+  },
+  "hashicorp-status": {
+    "identifier": "I-06-count-verification",
+    "source": "hashicorp-status",
+    "drifted": true,
+    "expected_total": 62,
+    "reported_total": 62,
+    "per_status": {
+      "down": {
+        "expected": 2,
+        "reported": 0
+      },
+      "unknown": {
+        "expected": 0,
+        "reported": 2
+      }
+    }
+  },
+  "mongodb-status": {
+    "identifier": "I-06-count-verification",
+    "source": "mongodb-status",
+    "drifted": false,
+    "expected_total": 10,
+    "reported_total": 10,
+    "per_status": {}
+  },
+  "newrelic-status": {
+    "identifier": "I-06-count-verification",
+    "source": "newrelic-status",
+    "drifted": true,
+    "expected_total": 106,
+    "reported_total": 115,
+    "per_status": {
+      "total": {
+        "expected": 106,
+        "reported": 115
+      },
+      "up": {
+        "expected": 106,
+        "reported": 115
+      }
+    }
+  },
+  "opsgenie-status": {
+    "identifier": "I-06-count-verification",
+    "source": "opsgenie-status",
+    "drifted": true,
+    "expected_total": 45,
+    "reported_total": 47,
+    "per_status": {
+      "total": {
+        "expected": 45,
+        "reported": 47
+      },
+      "up": {
+        "expected": 45,
+        "reported": 47
+      }
+    }
+  },
+  "pingidentity-status": {
+    "identifier": "I-06-count-verification",
+    "source": "pingidentity-status",
+    "drifted": true,
+    "expected_total": 166,
+    "reported_total": 183,
+    "per_status": {
+      "total": {
+        "expected": 166,
+        "reported": 183
+      },
+      "up": {
+        "expected": 166,
+        "reported": 183
+      }
+    }
+  },
+  "shippo-status": {
+    "identifier": "I-06-count-verification",
+    "source": "shippo-status",
+    "drifted": true,
+    "expected_total": 67,
+    "reported_total": 68,
+    "per_status": {
+      "total": {
+        "expected": 67,
+        "reported": 68
+      },
+      "up": {
+        "expected": 67,
+        "reported": 68
+      }
+    }
+  },
+  "snowflake-status": {
+    "identifier": "I-06-count-verification",
+    "source": "snowflake-status",
+    "drifted": true,
+    "expected_total": 688,
+    "reported_total": 742,
+    "per_status": {
+      "total": {
+        "expected": 688,
+        "reported": 742
+      },
+      "up": {
+        "expected": 688,
+        "reported": 742
+      }
+    }
+  },
+  "twilio-status": {
+    "identifier": "I-06-count-verification",
+    "source": "twilio-status",
+    "drifted": true,
+    "expected_total": 229,
+    "reported_total": 257,
+    "per_status": {
+      "total": {
+        "expected": 229,
+        "reported": 257
+      },
+      "up": {
+        "expected": 227,
+        "reported": 255
+      }
+    }
+  },
+  "vercel-status": {
+    "identifier": "I-06-count-verification",
+    "source": "vercel-status",
+    "drifted": true,
+    "expected_total": 59,
+    "reported_total": 67,
+    "per_status": {
+      "total": {
+        "expected": 59,
+        "reported": 67
+      },
+      "up": {
+        "expected": 59,
+        "reported": 67
+      }
+    }
+  },
+  "zoom-status": {
+    "identifier": "I-06-count-verification",
+    "source": "zoom-status",
+    "drifted": true,
+    "expected_total": 308,
+    "reported_total": 342,
+    "per_status": {
+      "total": {
+        "expected": 308,
+        "reported": 342
+      },
+      "up": {
+        "expected": 308,
+        "reported": 342
+      }
+    }
+  }
+}

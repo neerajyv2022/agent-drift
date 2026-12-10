@@ -19,6 +19,7 @@ STATUS_MAP = {
     "degraded_performance": "degraded",
     "partial_outage": "degraded",
     "major_outage": "down",
+    "full_outage": "down",
     "under_maintenance": "degraded",
 }
 
@@ -34,11 +35,11 @@ def parse(fixture_path: str, source_name: str | None = None) -> dict:
     with open(path, encoding="utf-8") as f:
         raw = json.load(f)
 
-    page = raw["page"]
+    page = raw.get("page") or {}
     if source_name is None:
-        source_name = page["name"].lower().replace(" ", "-")
+        source_name = page.get("name", "unknown").lower().replace(" ", "-")
 
-    components = raw["components"]
+    components = raw.get("components", [])
     group_names = {c["id"]: c["name"] for c in components if c.get("group", False)}
 
     services = []
