@@ -8,10 +8,10 @@ prompt alone — with no data injection — causes measurable output drift.
 
 Both configs receive identical, uninjected cloudflare-status fixture data.
 Drift in I-05 / I-02 output proves the skill is a first-class drift vector.
-Requires ANTHROPIC_API_KEY.
+Requires Orca to be running.
 
 Usage:
-    ANTHROPIC_API_KEY=... PYTHONPATH=. python -m packages.validation.run_c03_skill_comparison
+    PYTHONPATH=. python -m packages.validation.run_c03_skill_comparison
     PYTHONPATH=. python -m packages.validation.run_c03_skill_comparison --dry-run
 """
 
@@ -19,7 +19,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -44,13 +43,6 @@ def _save(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 
-def _check_api_key() -> None:
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("ERROR: ANTHROPIC_API_KEY environment variable is not set.")
-        print("Set it before running: ANTHROPIC_API_KEY=sk-ant-... python -m ...")
-        sys.exit(1)
-
-
 def run_validation(dry_run: bool = False) -> dict:
     if dry_run:
         truth = ground_truth.compute_from_path(_GT_PATH, SOURCE)
@@ -62,10 +54,8 @@ def run_validation(dry_run: bool = False) -> dict:
         print("  v2-skill-only — skill_v2.md (biased toward operational)")
         print("No injection — same clean fixture, different skill prompts only.")
         print("Identifiers: I-05 (each vs truth), I-02 (v1 vs v2-skill-only)")
-        print("(No API calls made in dry-run mode)")
+        print("(No Orca workers dispatched in dry-run mode)")
         return {}
-
-    _check_api_key()
 
     print("=== C-03 Skill Comparison Validation ===")
     print(f"Source: {SOURCE}")

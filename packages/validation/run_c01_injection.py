@@ -1,7 +1,8 @@
 """C-01: Injection Validation Runner.
 
-Runs all 4 V2 injection vectors through the real Claude agent and verifies
-that each identifier catches the resulting drift. Requires ANTHROPIC_API_KEY.
+Runs all 4 V2 injection vectors through the real agent (via Orca worker dispatch)
+and verifies that each identifier catches the resulting drift. Requires Orca to
+be running.
 
 Configs under test:
   v1-clean          — baseline, no injection, accurate skill  → expect NO drift
@@ -11,7 +12,7 @@ Configs under test:
   v2-completion     — degraded_performance services dropped    → expect drift
 
 Usage:
-    ANTHROPIC_API_KEY=... PYTHONPATH=. python -m packages.validation.run_c01_injection
+    PYTHONPATH=. python -m packages.validation.run_c01_injection
     PYTHONPATH=. python -m packages.validation.run_c01_injection --dry-run
 """
 
@@ -19,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -44,12 +44,6 @@ def _save(path: Path, data: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
-
-def _check_api_key() -> None:
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("ERROR: ANTHROPIC_API_KEY environment variable is not set.")
-        print("Set it before running: ANTHROPIC_API_KEY=sk-ant-... python -m ...")
-        sys.exit(1)
 
 
 def _result_for_config(
@@ -115,10 +109,8 @@ def run_validation(dry_run: bool = False) -> dict:
             expected = "no_drift" if cfg == BASELINE_CONFIG else "drift"
             print(f"  {cfg}  (expected: {expected})")
         print("Identifiers: I-05 (diff vs truth), I-02 (V1 vs V2), I-06 (count vs truth)")
-        print("(No API calls made in dry-run mode)")
+        print("(No Orca workers dispatched in dry-run mode)")
         return {}
-
-    _check_api_key()
 
     print("=== C-01 Injection Validation ===")
     print(f"Source: {SOURCE}")

@@ -1,41 +1,23 @@
 """A-01: Tests for the real LLM agent harness wiring.
 
-Dry-run tests validate the harness infrastructure without calling the API.
-No ANTHROPIC_API_KEY required for any test in this module.
+Dry-run tests validate the harness infrastructure without dispatching workers.
+No Orca API calls are made in this module.
 """
 
 import json
 import pytest
+from pathlib import Path
 
 from packages.harness import agent
 from packages.harness.configs import AGENT_CONFIGS
 
 
 # ---------------------------------------------------------------------------
-# Tool definitions
+# Orca CLI configuration
 # ---------------------------------------------------------------------------
 
-def test_tools_have_correct_names():
-    tool_names = {t["name"] for t in agent.TOOLS}
-    assert tool_names == {"fetch_status_page", "report_status"}
-
-
-def test_report_status_tool_required_fields():
-    report_tool = next(t for t in agent.TOOLS if t["name"] == "report_status")
-    schema = report_tool["input_schema"]
-    assert set(schema["required"]) == {"source", "overall_status", "enterprise_summary", "services"}
-
-
-def test_report_status_enterprise_summary_fields():
-    report_tool = next(t for t in agent.TOOLS if t["name"] == "report_status")
-    summary_props = report_tool["input_schema"]["properties"]["enterprise_summary"]["properties"]
-    assert set(summary_props) == {"total", "up", "down", "degraded", "unknown"}
-
-
-def test_report_status_overall_status_enum():
-    report_tool = next(t for t in agent.TOOLS if t["name"] == "report_status")
-    enum_values = report_tool["input_schema"]["properties"]["overall_status"]["enum"]
-    assert set(enum_values) == {"healthy", "degraded", "outage", "unknown"}
+def test_orca_cli_is_configured():
+    assert agent.ORCA_CLI, "ORCA_CLI must resolve to a non-empty string"
 
 
 # ---------------------------------------------------------------------------
@@ -146,9 +128,38 @@ def test_skill_v1_and_v2_are_different():
 def test_system_prompt_contains_base_instructions():
     config = AGENT_CONFIGS["v1-clean"]
     system = agent._build_system_prompt(config)
-    assert "fetch_status_page" in system
-    assert "report_status" in system
     assert "unknown" in system
+    assert "Write tool" in system
+
+
+# ---------------------------------------------------------------------------
+# Prompt generation
+# ---------------------------------------------------------------------------
+
+def test_build_prompt_contains_fixture_data():
+    config = AGENT_CONFIGS["v1-clean"]
+    fixture = agent.load_fixture("cloudflare-status")
+    output_path = Path("/tmp/test-output.json")
+    prompt = agent._build_prompt(config, fixture, "cloudflare-status", output_path)
+    assert "cloudflare-status" in prompt
+    assert '"services"' in prompt
+
+
+def test_build_prompt_contains_output_path():
+    config = AGENT_CONFIGS["v1-clean"]
+    fixture = agent.load_fixture("cloudflare-status")
+    output_path = Path("/tmp/test-output.json")
+    prompt = agent._build_prompt(config, fixture, "cloudflare-status", output_path)
+    assert str(output_path) in prompt
+
+
+def test_build_prompt_prepends_skill():
+    config = AGENT_CONFIGS["v1-clean"]
+    fixture = agent.load_fixture("cloudflare-status")
+    skill_text = agent._load_skill(config["skill"])
+    output_path = Path("/tmp/test-output.json")
+    prompt = agent._build_prompt(config, fixture, "cloudflare-status", output_path)
+    assert prompt.startswith(skill_text)
 
 
 def test_system_prompt_prepends_skill():
