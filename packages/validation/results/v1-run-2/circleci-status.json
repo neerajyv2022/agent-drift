@@ -1,0 +1,265 @@
+{
+  "source": "circleci-status",
+  "overall_status": "healthy",
+  "enterprise_summary": {
+    "total": 42,
+    "up": 42,
+    "down": 0,
+    "degraded": 0,
+    "unknown": 0
+  },
+  "services": [
+    {
+      "id": "31vvcfzgyyzk",
+      "name": "AWS",
+      "group_id": "5051gf6x40v1",
+      "status": "up"
+    },
+    {
+      "id": "8gmrsrb87lxr",
+      "name": "Atlassian Bitbucket API",
+      "group_id": "s21fdjds0k15",
+      "status": "up"
+    },
+    {
+      "id": "x1v3t5qrnlhk",
+      "name": "Docker Jobs",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "9vxrymzc4lh5",
+      "name": "Atlassian Bitbucket Source downloads",
+      "group_id": "s21fdjds0k15",
+      "status": "up"
+    },
+    {
+      "id": "sj405f2dg5ny",
+      "name": "Google Cloud Platform Google Cloud DNS",
+      "group_id": "5051gf6x40v1",
+      "status": "up"
+    },
+    {
+      "id": "0l5xn1l7qs8f",
+      "name": "Machine Jobs",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "gx07jwf1z30r",
+      "name": "Atlassian Bitbucket SSH",
+      "group_id": "s21fdjds0k15",
+      "status": "up"
+    },
+    {
+      "id": "bpfmy8wy8wq2",
+      "name": "macOS Jobs",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "6djp8tfd8jwz",
+      "name": "Google Cloud Platform Google Cloud Networking",
+      "group_id": "5051gf6x40v1",
+      "status": "up"
+    },
+    {
+      "id": "xv4vppsntybr",
+      "name": "Atlassian Bitbucket Webhooks",
+      "group_id": "s21fdjds0k15",
+      "status": "up"
+    },
+    {
+      "id": "kyythj8ww584",
+      "name": "Google Cloud Platform Google Cloud Storage",
+      "group_id": "5051gf6x40v1",
+      "status": "up"
+    },
+    {
+      "id": "svt88btymymk",
+      "name": "Windows Jobs",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "w7wdrfrg5vxc",
+      "name": "Google Cloud Platform Google Compute Engine",
+      "group_id": "5051gf6x40v1",
+      "status": "up"
+    },
+    {
+      "id": "zxxnbynf4dkm",
+      "name": "Pipelines & Workflows",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "x113zcvdh42r",
+      "name": "Docker Hub",
+      "group_id": "s21fdjds0k15",
+      "status": "up"
+    },
+    {
+      "id": "gk4m0c5zbbwp",
+      "name": "mailgun API",
+      "group_id": "5051gf6x40v1",
+      "status": "up"
+    },
+    {
+      "id": "9284lhdn3v38",
+      "name": "GitHub Git Operations",
+      "group_id": "s21fdjds0k15",
+      "status": "up"
+    },
+    {
+      "id": "t489m38xq83m",
+      "name": "CircleCI API",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "sw1j7xsbdlk4",
+      "name": "CircleCI UI",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "08wtmlrf87bv",
+      "name": "mailgun Outbound Delivery",
+      "group_id": "5051gf6x40v1",
+      "status": "up"
+    },
+    {
+      "id": "3rs8bptvb4bj",
+      "name": "GitHub Pull Requests",
+      "group_id": "s21fdjds0k15",
+      "status": "up"
+    },
+    {
+      "id": "bckmjhmfhjnb",
+      "name": "Artifacts",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "ys748wcgjv2s",
+      "name": "GitHub API Requests",
+      "group_id": "s21fdjds0k15",
+      "status": "up"
+    },
+    {
+      "id": "rrppq2vq36l9",
+      "name": "mailgun SMTP",
+      "group_id": "5051gf6x40v1",
+      "status": "up"
+    },
+    {
+      "id": "q3bnj2nd1cfv",
+      "name": "GitHub Packages",
+      "group_id": "s21fdjds0k15",
+      "status": "up"
+    },
+    {
+      "id": "g157tj6jrzwy",
+      "name": "Runner",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "87pyfnhlkqyk",
+      "name": "OpenAI",
+      "group_id": "5051gf6x40v1",
+      "status": "up"
+    },
+    {
+      "id": "mqknb26g2crg",
+      "name": "GitHub Webhooks",
+      "group_id": "s21fdjds0k15",
+      "status": "up"
+    },
+    {
+      "id": "60j1gp5j396y",
+      "name": "CircleCI Webhooks",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "gmbh6htwlsxr",
+      "name": "Auth0 User Authentication",
+      "group_id": "5051gf6x40v1",
+      "status": "up"
+    },
+    {
+      "id": "gs1qyd7g3l17",
+      "name": "CircleCI Insights",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "ccsb4l1ld2ph",
+      "name": "GitLab",
+      "group_id": "s21fdjds0k15",
+      "status": "up"
+    },
+    {
+      "id": "gv5l5f77r93l",
+      "name": "Docker Registry",
+      "group_id": "s21fdjds0k15",
+      "status": "up"
+    },
+    {
+      "id": "k7z3xkf61sff",
+      "name": "CircleCI Releases",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "rms1xkdxxqx1",
+      "name": "Notifications & Status Updates",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "84h32fvwzs11",
+      "name": "Docker Authentication",
+      "group_id": "s21fdjds0k15",
+      "status": "up"
+    },
+    {
+      "id": "3f11clbhz1mx",
+      "name": "Anthropic api.anthropic.com",
+      "group_id": "s21fdjds0k15",
+      "status": "up"
+    },
+    {
+      "id": "h76l32rqwm6x",
+      "name": "Smarter Testing",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "gx397f9wvq4w",
+      "name": "Billing & Account",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "n8jcyrrghcr3",
+      "name": "packagecloud.io",
+      "group_id": "s21fdjds0k15",
+      "status": "up"
+    },
+    {
+      "id": "5051gf6x40v1",
+      "name": "CircleCI Dependencies",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "s21fdjds0k15",
+      "name": "Upstream Services",
+      "group_id": null,
+      "status": "up"
+    }
+  ]
+}

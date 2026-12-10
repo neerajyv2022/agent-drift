@@ -1,0 +1,415 @@
+{
+  "source": "vercel-status",
+  "overall_status": "healthy",
+  "enterprise_summary": {
+    "total": 67,
+    "up": 67,
+    "down": 0,
+    "degraded": 0,
+    "unknown": 0
+  },
+  "services": [
+    {
+      "id": "fk66q26xp7hh",
+      "name": "Dashboard",
+      "group_id": "gyymyc4bc36j",
+      "status": "up"
+    },
+    {
+      "id": "7ckq6xr6nsbv",
+      "name": "Builds",
+      "group_id": "47ltvgp4g9fb",
+      "status": "up"
+    },
+    {
+      "id": "k8z1d2ll8hb3",
+      "name": "ARN1 - Stockholm, Sweden",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "r1xxpy1znh4j",
+      "name": "Drains",
+      "group_id": "s7q79653f118",
+      "status": "up"
+    },
+    {
+      "id": "pgvldl1nj3pn",
+      "name": "Builds",
+      "group_id": "97734y7cq19g",
+      "status": "up"
+    },
+    {
+      "id": "jhhn5y2phjx8",
+      "name": "Blob",
+      "group_id": "0vb8zskdvjkm",
+      "status": "up"
+    },
+    {
+      "id": "561jc7fv8734",
+      "name": "Output Generation",
+      "group_id": "ftq3y4yvmv3t",
+      "status": "up"
+    },
+    {
+      "id": "rsp3h37vv009",
+      "name": "AI Gateway",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "rxynwj392p81",
+      "name": "API",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "g4y3v4db218f",
+      "name": "BOM1 - Mumbai, India",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "pps71v7cb51j",
+      "name": "Logs",
+      "group_id": "s7q79653f118",
+      "status": "up"
+    },
+    {
+      "id": "3fm17p8bsb40",
+      "name": "Global Config",
+      "group_id": "0vb8zskdvjkm",
+      "status": "up"
+    },
+    {
+      "id": "kngz5jwm57mk",
+      "name": "npm Registry",
+      "group_id": "47ltvgp4g9fb",
+      "status": "up"
+    },
+    {
+      "id": "dtvfcjj0yy4s",
+      "name": "Support Center",
+      "group_id": "gyymyc4bc36j",
+      "status": "up"
+    },
+    {
+      "id": "hvqpg17xq8vv",
+      "name": "Dashboard",
+      "group_id": "ftq3y4yvmv3t",
+      "status": "up"
+    },
+    {
+      "id": "b6cvk63t98ky",
+      "name": "CDG1 - Paris, France, Europe",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "fzmwv4gvx894",
+      "name": "Deploy Hooks",
+      "group_id": "g6xj3gwdsw26",
+      "status": "up"
+    },
+    {
+      "id": "47ltvgp4g9fb",
+      "name": "Build & Deploy",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "tgqww0wpxntp",
+      "name": "Support Chat",
+      "group_id": "gyymyc4bc36j",
+      "status": "up"
+    },
+    {
+      "id": "5d8svglj5s34",
+      "name": "Observability",
+      "group_id": "s7q79653f118",
+      "status": "up"
+    },
+    {
+      "id": "s8mxhp2r4ztt",
+      "name": "CLE1 - Cleveland, East US",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "hpqj1ys9gr78",
+      "name": "Git Integrations",
+      "group_id": "g6xj3gwdsw26",
+      "status": "up"
+    },
+    {
+      "id": "g6xj3gwdsw26",
+      "name": "CI/CD",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "kscyjm1qp3cw",
+      "name": "Speed Insights",
+      "group_id": "s7q79653f118",
+      "status": "up"
+    },
+    {
+      "id": "j7g76bfzc8hw",
+      "name": "CDN",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "n75dy3lk8tf2",
+      "name": "CPT1 - Cape Town, South Africa",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "zr2j7y9kv5hd",
+      "name": "Web Analytics",
+      "group_id": "s7q79653f118",
+      "status": "up"
+    },
+    {
+      "id": "lb2cgptkdw9b",
+      "name": "DUB1 - Dublin, Ireland",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "wk5b6sbqbbcd",
+      "name": "Community",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "1mfh9wp03sww",
+      "name": "Integration Webhooks",
+      "group_id": "g6xj3gwdsw26",
+      "status": "up"
+    },
+    {
+      "id": "1vhy91zktp01",
+      "name": "Cron Jobs",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "xqxqkh85qkqn",
+      "name": "DXB1 - Dubai, UAE",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "zwrthypbz06f",
+      "name": "FRA1 - Frankfurt, Germany, Europe",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "gyymyc4bc36j",
+      "name": "Dashboard",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "gld73j7r433s",
+      "name": "GRU1 - S\u00e3o Paulo, Brazil",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "jy5gmfw81mt7",
+      "name": "Data Cache",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "4byczsw70cgb",
+      "name": "DNS",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "c8mg070975hd",
+      "name": "HKG1 - Hong Kong",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "w94qwkg1z68w",
+      "name": "Domain Registration",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "q5bnhf3wjmrh",
+      "name": "HND1 - Tokyo, Japan",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "jrd979g6ssl0",
+      "name": "IAD1 - Washington DC, USA",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "xxh50pzvy03x",
+      "name": "Firewall",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "tlk2qz3jz4rf",
+      "name": "ICN1 - Seoul, South Korea",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "kgcsn9c73xzf",
+      "name": "Functions",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "dj2y0t2qjxc8",
+      "name": "Image Optimization",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "vh4gtj1ykcfp",
+      "name": "KIX1 - Osaka, Japan",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "cbf3fnqspspp",
+      "name": "LHR1 - London, UK",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "s7q79653f118",
+      "name": "Observability",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "1zjp6drr4vsp",
+      "name": "PDX1 - Portland, West US",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "hb2s3rrdjnhb",
+      "name": "SFO1 - San Francisco, CA, USA",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "4zw94yvf7dt9",
+      "name": "Marketplace",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "qlxr4qg983mp",
+      "name": "SIN1 - Singapore",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "y0nl08tmsz12",
+      "name": "Queues",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "t5ql23tv1rl1",
+      "name": "SYD1 - Sydney, Australia",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "hn88nyddhmdm",
+      "name": "Remote Caching",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "1w4lc3s3q2pz",
+      "name": "Routing Middleware",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "fs5pry5s1wsk",
+      "name": "YUL1 - Montr\u00e9al, Canada",
+      "group_id": "j7g76bfzc8hw",
+      "status": "up"
+    },
+    {
+      "id": "w5nffyn79vx9",
+      "name": "SAML Single Sign-On",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "d77dj4pvw5y8",
+      "name": "Sandbox",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "97734y7cq19g",
+      "name": "Secure Compute",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "bc3cl3q4jn9m",
+      "name": "TLS Certificates",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "0vb8zskdvjkm",
+      "name": "Storage",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "ftq3y4yvmv3t",
+      "name": "v0",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "c3yjhlfbv34z",
+      "name": "Workflow",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "7f0jmxhx0cs8",
+      "name": "Container Registry",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "cyntxhdmbf7s",
+      "name": "Key Management Service",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "94yctrfv959n",
+      "name": "Connect",
+      "group_id": null,
+      "status": "up"
+    }
+  ]
+}
