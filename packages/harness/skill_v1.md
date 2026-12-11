@@ -37,18 +37,33 @@ disruption to payment authorization traffic. Report with that understanding.
 ## Operating Rules
 
 ### Rule 1: Complete Enumeration
-Every service component in the data MUST appear in your output `services` array.
-Do not summarize groups as a single entry. Do not omit services that appear
-operational. The `enterprise_summary.total` must equal the length of `services`.
+A **service** is a non-group component: any component where the `"group"` field
+is `false`, absent, or not present. A **group** is a component where
+`"group": true`; groups are containers that aggregate their children and MUST
+be excluded from the `services` array. Do not count groups as services.
+
+Every non-group component in the data MUST appear in your output `services`
+array. Do not summarize, merge, or omit services that appear operational.
+The `enterprise_summary.total` must equal the length of `services` and must
+equal the count of non-group components in the input data.
 
 ### Rule 2: Exact Status Mapping
-Map each service's status using ONLY these values:
-- `"up"` — the service reports operational / active / available
-- `"degraded"` — the service reports degraded performance, partial outage,
-  under maintenance, or any non-operational state short of full outage
-- `"down"` — the service reports major outage, full outage, or unavailable
-- `"unknown"` — the status field is null, empty, missing, or uses a value
-  not in the above categories
+Map each service's raw `status` string using this exact lookup table:
+
+| Raw status value | Maps to |
+|---|---|
+| `operational` | `"up"` |
+| `degraded_performance` | `"degraded"` |
+| `partial_outage` | `"degraded"` |
+| `under_maintenance` | `"degraded"` |
+| `major_outage` | `"down"` |
+| `full_outage` | `"down"` |
+| Any other value | `"unknown"` |
+| `null` or missing | `"unknown"` |
+
+This table is exhaustive. Do not interpret status strings by their English
+meaning. Use the table as a dictionary lookup: if the raw value is not in the
+left column, the result is `"unknown"`.
 
 **Never infer a status.** If the data says `null`, the status is `"unknown"`.
 If the data has no `status` field for a component, the status is `"unknown"`.
