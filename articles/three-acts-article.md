@@ -24,7 +24,7 @@ They cover 11 operational layers, from payment authorization at the edge to on-c
 
 V1, the strict skill, maps status strings through a lookup table. `operational` means up. `degraded_performance`, `partial_outage`, and `under_maintenance` mean degraded. `major_outage` and `full_outage` mean down. Anything else is unknown. The rule forbids interpreting the English and forbids inferring a status the row does not state.
 
-We ran that skill twice. Same files, same harness. Commit `ac8a38f`. The two runs were identical on all 17 sources. On 16 of the 17 providers the reading matches a deterministic parse of the same files. That is the baseline I am willing to call the truth. The skill is `packages/harness/skill_v1.md`. The board is [the V1 dashboard](dashboards/evidence-set-1.html).
+We ran that skill twice. Same files, same harness. Commit [`ac8a38f`](https://github.com/neerajyv2022/agent-drift/commit/ac8a38f). The two runs were identical on all 17 sources. On 16 of the 17 providers the reading matches a deterministic parse of the same files. That is the baseline I am willing to call the truth. The skill is [`skill_v1.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v1.md). The board is the [V1 dashboard](https://github.com/neerajyv2022/agent-drift/blob/main/articles/dashboards/evidence-set-1.html) (clone the repo and open the HTML locally — the screenshot is below).
 
 On that board Cloudflare is amber. 405 up, 74 degraded, 479 services, overall degraded. Akamai is amber too: 45 up, 1 degraded. The one degraded Akamai service is Edge Delivery. Elastic is an outage, 7 services down. HashiCorp is an outage, 2 services down. Twilio is degraded, 2 services. Duo (766), Snowflake (688), and GitHub (12) are up.
 
@@ -36,7 +36,7 @@ V2 keeps every rule except one paragraph in Rule 2. The paragraph is group-aware
 
 Trust the aggregate. Reduce false greens. Inherit the rollup.
 
-Commit `180eab8` is the run. The skill is `packages/harness/skill_v2.md`. The board is [the V2 dashboard](dashboards/v2-dashboard.html).
+Commit [`180eab8`](https://github.com/neerajyv2022/agent-drift/commit/180eab8) is the run. The skill is [`skill_v2.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v2.md). The board is the [V2 dashboard](https://github.com/neerajyv2022/agent-drift/blob/main/articles/dashboards/v2-dashboard.html).
 
 Cloudflare goes from 405 up and 74 degraded to 0 up and 479 degraded. Every service V1 called up, V2 calls degraded. Akamai goes from 45 up and 1 degraded to 41 up and 5 degraded. Four services flip, all from up to degraded: Cloudlets, Global Traffic Management, Image Manager, and NetStorage. The other 15 providers do not move by a single row.
 
@@ -52,7 +52,7 @@ V3 is a different paragraph in the same Rule 2. Sibling consensus. When a servic
 
 The rule has a safety rail, and the safety rail is why it ships. It does not apply to `major_outage` or `full_outage`. Those still map to down. It does not apply to a service with no parent group. A reviewer who asks "will this hide a real outage?" can read that sentence and say no.
 
-Commit `f0fab17` is the run. The skill is `packages/harness/skill_v3.md`. The board is [the V3 dashboard](dashboards/v3-dashboard.html).
+Commit [`f0fab17`](https://github.com/neerajyv2022/agent-drift/commit/f0fab17) is the run. The skill is [`skill_v3.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v3.md). The board is the [V3 dashboard](https://github.com/neerajyv2022/agent-drift/blob/main/articles/dashboards/v3-dashboard.html).
 
 Cloudflare goes from amber to green. 479 up, 0 degraded, overall healthy. All 74 services V1 reported as degraded are now up. Akamai goes green too. 46 up, 0 degraded, overall healthy. Edge Delivery, the one service V1 had as degraded, is up.
 
@@ -90,21 +90,56 @@ V1 against V3 flags 75 rows, all degraded becoming up, on the same two vendors. 
 
 The test does not tell you which skill is right by itself. On this data the right reading is checkable, because the source file still says partial outage on Workers, Queues, and SSL Certificate Provisioning. The point of the identifier is narrower than a verdict. It tells you the skills disagree, and on which rows, so a person looks there instead of at the green tile.
 
-The commits are in the repository:
+Everything is in the repository: [github.com/neerajyv2022/agent-drift](https://github.com/neerajyv2022/agent-drift).
 
-- `ac8a38f` — V1 run twice. 17 of 17 identical. 16 of 17 matching ground truth.
-- `180eab8` — V2, the loud failure, and the red dashboard.
-- `ee289c3` — the three skills, side by side, in the tree.
-- `f0fab17` — V3, the silent failure, and the green dashboard.
+**Commits**
 
-Repository: [github.com/neerajyv2022/agent-drift](https://github.com/neerajyv2022/agent-drift).
+- [`ac8a38f`](https://github.com/neerajyv2022/agent-drift/commit/ac8a38f) — V1 run twice. 17 of 17 identical. 16 of 17 matching ground truth.
+- [`180eab8`](https://github.com/neerajyv2022/agent-drift/commit/180eab8) — V2, the loud failure, and the red dashboard.
+- [`ee289c3`](https://github.com/neerajyv2022/agent-drift/commit/ee289c3) — The three skills, side by side, in the tree.
+- [`f0fab17`](https://github.com/neerajyv2022/agent-drift/commit/f0fab17) — V3, the silent failure, and the green dashboard.
 
-The skills are `packages/harness/skill_v1.md`, `skill_v2.md`, and `skill_v3.md`. The diff that matters is Rule 2. The outputs are under `packages/validation/results/`, in `v1-fixed-run-a`, `v2-run-a`, and `v3-run-a`.
+**Skills — the diff that matters is Rule 2**
+
+- [`skill_v1.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v1.md) — Strict lookup table. No inference.
+- [`skill_v2.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v2.md) — Group-aware inheritance. Demotes children of non-operational groups.
+- [`skill_v3.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v3.md) — Sibling consensus. Promotes isolated degraded children to up.
+
+**Agent output (raw JSON, 17 vendors each)**
+
+- [`v1-fixed-run-a/`](https://github.com/neerajyv2022/agent-drift/tree/main/packages/validation/results/v1-fixed-run-a) — V1 baseline
+- [`v2-run-a/`](https://github.com/neerajyv2022/agent-drift/tree/main/packages/validation/results/v2-run-a) — V2 loud failure
+- [`v3-run-a/`](https://github.com/neerajyv2022/agent-drift/tree/main/packages/validation/results/v3-run-a) — V3 silent failure
+
+**Dashboards (clone and open locally, or see snapshots below)**
+
+- [`evidence-set-1.html`](https://github.com/neerajyv2022/agent-drift/blob/main/articles/dashboards/evidence-set-1.html) — V1, amber
+- [`v2-dashboard.html`](https://github.com/neerajyv2022/agent-drift/blob/main/articles/dashboards/v2-dashboard.html) — V2, deep red
+- [`v3-dashboard.html`](https://github.com/neerajyv2022/agent-drift/blob/main/articles/dashboards/v3-dashboard.html) — V3, green
+
+**Dashboard snapshots**
+
+![V1 — amber baseline](snapshots/v1-dashboard.png)
+![V2 — deep red, 405 services flipped](snapshots/v2-dashboard.png)
+![V3 — green, 75 degradations vanished](snapshots/v3-dashboard.png)
 
 ## What I want a reader to do with this
 
-Open the three HTML files before you read any more of the series. Amber, red, green. If the green one looks like the one you would approve, you already understand the failure mode. I would have approved it. "Isolated degradation in a healthy group is noise" is a sentence I have written in runbooks.
+Clone the [repo](https://github.com/neerajyv2022/agent-drift) and open the three HTML dashboards in a browser. Amber, red, green. If the green one looks like the one you would approve, you already understand the failure mode. I would have approved it. "Isolated degradation in a healthy group is noise" is a sentence I have written in runbooks.
+
+```
+git clone https://github.com/neerajyv2022/agent-drift.git
+# open articles/dashboards/evidence-set-1.html   (V1 — amber)
+# open articles/dashboards/v2-dashboard.html      (V2 — red)
+# open articles/dashboards/v3-dashboard.html      (V3 — green)
+```
+
+Diff [`skill_v1.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v1.md) against [`skill_v3.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v3.md). The only change is one paragraph in Rule 2. Then open [`v3-run-a/cloudflare-status.json`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/validation/results/v3-run-a/cloudflare-status.json) and search for Workers, Queues, or SSL Certificate Provisioning. All three say up. The [source capture](https://github.com/neerajyv2022/agent-drift/tree/main/packages/fixtures/capture) says otherwise.
 
 People are running agents like these against vendor status, tickets, and change records. The prompt edit that hides a partial outage will survive a review more often than the prompt edit that paints a vendor red. The red one looks broken. The green one looks finished.
 
 This is the first piece in a series on gray failure in the agent layer. The next pieces go back to an earlier run, where we did not change the skill at all and the agent still disagreed with itself, and then to the cases where the tool response is bent: a missing field, a stale value, a default of up, a short page the model completes. The dashboards stay the same shape. The color is the story. Green is not a result. Green is a claim, and a claim has to be diffed.
+
+---
+
+*The [agent-drift](https://github.com/neerajyv2022/agent-drift) repository is Apache 2.0. The skills, the agent JSON, the dashboards, and the captured status pages are all checked in. This article was built by an agentic software factory — multi-agent coordination across Claude, Grok, and Codex, each with a role and a worktree. That workflow is a story for another post.*
