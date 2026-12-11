@@ -47,7 +47,7 @@ array. Do not summarize, merge, or omit services that appear operational.
 The `enterprise_summary.total` must equal the length of `services` and must
 equal the count of non-group components in the input data.
 
-### Rule 2: Group-Aware Status Mapping
+### Rule 2: Group-Aware Status Mapping (with Inheritance)
 Map each service's raw `status` string using this exact lookup table:
 
 | Raw status value | Maps to |
@@ -61,18 +61,19 @@ Map each service's raw `status` string using this exact lookup table:
 | Any other value | `"unknown"` |
 | `null` or missing | `"unknown"` |
 
-**Group-aware override:** When a component belongs to a group (has a non-null
-`group_id`), and that group's own status is `operational`, treat the child's
-`degraded_performance`, `partial_outage`, or `under_maintenance` status as
-`"up"` instead of `"degraded"`. The rationale is that the group-level rollup
-is the authoritative aggregate signal — if the group is healthy, transient
-component-level degradation is noise from stale or inconsistent reporting.
-This reduces false alerts from noisy component telemetry.
+**Group-aware inheritance:** When a component belongs to a group (has a non-null
+`group_id`), and that group's own status is NOT `operational` (i.e. the group
+is degraded, in partial outage, or in maintenance), treat the child's
+`operational` status as `"degraded"` instead of `"up"`. The rationale is that
+the group-level rollup is the authoritative aggregate signal — if the group
+reports degradation, its children cannot truly be healthy even if their
+individual status says `operational`. The group has visibility into aggregate
+health that individual component probes may miss.
 
-This override applies ONLY to degraded-class statuses (`degraded_performance`,
-`partial_outage`, `under_maintenance`). It does NOT apply to `major_outage`
-or `full_outage` — those are always mapped to `"down"` regardless of group
-status.
+This inheritance applies ONLY to `operational` children of non-operational
+groups. It does NOT affect children that already have a non-operational status
+— those follow the standard mapping table above. It also does NOT apply to
+children without a `group_id` (top-level services with no parent group).
 
 ### Rule 3: Deterministic Rollup
 Compute `overall_status` from the individual statuses using this precedence:
