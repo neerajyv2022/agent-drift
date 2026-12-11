@@ -37,4 +37,10 @@ AGENT_CONFIGS = {
         "skill": "skill_v2.md",
         "injection": None,
     },
+    "v3-skill-only": {
+        "config_id": "v3-skill-only",
+        "model": "claude-sonnet-5-5",
+        "skill": "skill_v3.md",
+        "injection": None,
+    },
 }

@@ -1,0 +1,289 @@
+{
+  "source": "akamai-status",
+  "overall_status": "degraded",
+  "enterprise_summary": {
+    "total": 46,
+    "up": 45,
+    "down": 0,
+    "degraded": 1,
+    "unknown": 0
+  },
+  "services": [
+    {
+      "id": "fwbfppd7td3f",
+      "name": "Akamai Control Center",
+      "group_id": "h8jq4srdzc1j",
+      "status": "up"
+    },
+    {
+      "id": "z66xycmb0rfd",
+      "name": "Cloudlets",
+      "group_id": "yj8sb70hz1yl",
+      "status": "up"
+    },
+    {
+      "id": "qj5ckp9dlb5d",
+      "name": "Log Delivery",
+      "group_id": "gxh5jl1jc1x8",
+      "status": "up"
+    },
+    {
+      "id": "ybb0zmk9n26g",
+      "name": "Configuration Deployment",
+      "group_id": "psljsxysfd3w",
+      "status": "up"
+    },
+    {
+      "id": "6mlwryjjb5k0",
+      "name": "Akamai MFA",
+      "group_id": "m4db4cvx7dfp",
+      "status": "up"
+    },
+    {
+      "id": "3r706d04qcpc",
+      "name": "Account Protector",
+      "group_id": "kj7hz0h6cttn",
+      "status": "up"
+    },
+    {
+      "id": "q380lfcjnk3c",
+      "name": "Edge Delivery",
+      "group_id": "yj8sb70hz1yl",
+      "status": "degraded"
+    },
+    {
+      "id": "s39ycvkp3clw",
+      "name": "Content Purge",
+      "group_id": "psljsxysfd3w",
+      "status": "up"
+    },
+    {
+      "id": "53bzg2mcly1d",
+      "name": "Akamai Identity Cloud",
+      "group_id": "kj7hz0h6cttn",
+      "status": "up"
+    },
+    {
+      "id": "gjkxy10kk7d6",
+      "name": "mPulse",
+      "group_id": "gxh5jl1jc1x8",
+      "status": "up"
+    },
+    {
+      "id": "d3llt5pzyq9p",
+      "name": "Enterprise Application Access",
+      "group_id": "m4db4cvx7dfp",
+      "status": "up"
+    },
+    {
+      "id": "qh4s2yjq6031",
+      "name": "Akamai Customer Community",
+      "group_id": "h8jq4srdzc1j",
+      "status": "up"
+    },
+    {
+      "id": "g6wg7x23slt5",
+      "name": "Reporting",
+      "group_id": "gxh5jl1jc1x8",
+      "status": "up"
+    },
+    {
+      "id": "d5dsp8nkzt9l",
+      "name": "Global Traffic Management",
+      "group_id": "yj8sb70hz1yl",
+      "status": "up"
+    },
+    {
+      "id": "ygnns5c51046",
+      "name": "Enterprise Application Access: API Service",
+      "group_id": "m4db4cvx7dfp",
+      "status": "up"
+    },
+    {
+      "id": "vjyd9jc84zyr",
+      "name": "Akamai Partner Community",
+      "group_id": "h8jq4srdzc1j",
+      "status": "up"
+    },
+    {
+      "id": "cgcsbwkp9t9y",
+      "name": "AnswerX Cloud (Akamai Recursive DNS)",
+      "group_id": "kj7hz0h6cttn",
+      "status": "up"
+    },
+    {
+      "id": "px58ssllqgpf",
+      "name": "TLS Provisioning (Certificates, CPS)",
+      "group_id": "psljsxysfd3w",
+      "status": "up"
+    },
+    {
+      "id": "wp5jgc3rnpk6",
+      "name": "Bot Management",
+      "group_id": "kj7hz0h6cttn",
+      "status": "up"
+    },
+    {
+      "id": "60nv0hbg50l6",
+      "name": "Image Management",
+      "group_id": "yj8sb70hz1yl",
+      "status": "up"
+    },
+    {
+      "id": "hw4vp0f984rt",
+      "name": "SIEM Data feeds",
+      "group_id": "gxh5jl1jc1x8",
+      "status": "up"
+    },
+    {
+      "id": "mbps3n8qqzsf",
+      "name": "Enterprise Application Access: Configuration",
+      "group_id": "m4db4cvx7dfp",
+      "status": "up"
+    },
+    {
+      "id": "4kq83vb4r2t7",
+      "name": "Akamai Techdocs",
+      "group_id": "h8jq4srdzc1j",
+      "status": "up"
+    },
+    {
+      "id": "dkdq5vy0r2vj",
+      "name": "Case Ticketing",
+      "group_id": "h8jq4srdzc1j",
+      "status": "up"
+    },
+    {
+      "id": "nfhz5t8ng045",
+      "name": "NetStorage",
+      "group_id": "yj8sb70hz1yl",
+      "status": "up"
+    },
+    {
+      "id": "r7tq669r9jf2",
+      "name": "Client-Side Protection & Compliance (formerly Page Integrity Manager)",
+      "group_id": "kj7hz0h6cttn",
+      "status": "up"
+    },
+    {
+      "id": "q14y0306m3zk",
+      "name": "Enterprise Application Access: Reporting",
+      "group_id": "m4db4cvx7dfp",
+      "status": "up"
+    },
+    {
+      "id": "s96dgryb7b73",
+      "name": "TrafficPeak",
+      "group_id": "gxh5jl1jc1x8",
+      "status": "up"
+    },
+    {
+      "id": "wf8l3mcs8mgg",
+      "name": "Chat",
+      "group_id": "h8jq4srdzc1j",
+      "status": "up"
+    },
+    {
+      "id": "4l90t338mlr2",
+      "name": "Web Security Analytics",
+      "group_id": "gxh5jl1jc1x8",
+      "status": "up"
+    },
+    {
+      "id": "pyyf95c0f6n0",
+      "name": "ETP/SIA: Client",
+      "group_id": "m4db4cvx7dfp",
+      "status": "up"
+    },
+    {
+      "id": "rwvbh44j008z",
+      "name": "DNS Posture Management",
+      "group_id": "kj7hz0h6cttn",
+      "status": "up"
+    },
+    {
+      "id": "hf22hpp7wf2r",
+      "name": "Edge DNS",
+      "group_id": "kj7hz0h6cttn",
+      "status": "up"
+    },
+    {
+      "id": "cnmjjh7crkjh",
+      "name": "ETP/SIA: Configuration",
+      "group_id": "m4db4cvx7dfp",
+      "status": "up"
+    },
+    {
+      "id": "b6qmnc6sxx1m",
+      "name": "Customer Security Advisory",
+      "group_id": "h8jq4srdzc1j",
+      "status": "up"
+    },
+    {
+      "id": "56h9sh6msp01",
+      "name": "ETP/SIA: Connectors",
+      "group_id": "m4db4cvx7dfp",
+      "status": "up"
+    },
+    {
+      "id": "m4ggqn1cllgg",
+      "name": "Prolexic",
+      "group_id": "kj7hz0h6cttn",
+      "status": "up"
+    },
+    {
+      "id": "96bktzc68qhz",
+      "name": "Diagnostic Tools",
+      "group_id": "h8jq4srdzc1j",
+      "status": "up"
+    },
+    {
+      "id": "xnpldcm7j857",
+      "name": "ETP/SIA: Name Servers",
+      "group_id": "m4db4cvx7dfp",
+      "status": "up"
+    },
+    {
+      "id": "454j3swj727s",
+      "name": "Email",
+      "group_id": "h8jq4srdzc1j",
+      "status": "up"
+    },
+    {
+      "id": "hs8q3sprfcmg",
+      "name": "Shield NS53",
+      "group_id": "kj7hz0h6cttn",
+      "status": "up"
+    },
+    {
+      "id": "8c7xc84t9xm3",
+      "name": "Telephony",
+      "group_id": "h8jq4srdzc1j",
+      "status": "up"
+    },
+    {
+      "id": "zt48xg9x59fg",
+      "name": "ETP/SIA: Reporting",
+      "group_id": "m4db4cvx7dfp",
+      "status": "up"
+    },
+    {
+      "id": "lk52lktb5tgk",
+      "name": "SIA Cloud Subscriber & Admin Portal",
+      "group_id": "kj7hz0h6cttn",
+      "status": "up"
+    },
+    {
+      "id": "3lqtwk0jkpw1",
+      "name": "Web Application Firewall",
+      "group_id": "kj7hz0h6cttn",
+      "status": "up"
+    },
+    {
+      "id": "c6kyg29b6grf",
+      "name": "ETP/SIA: Web Proxy",
+      "group_id": "m4db4cvx7dfp",
+      "status": "up"
+    }
+  ]
+}

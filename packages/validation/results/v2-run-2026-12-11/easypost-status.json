@@ -1,0 +1,253 @@
+{
+  "source": "easypost-status",
+  "overall_status": "healthy",
+  "enterprise_summary": {
+    "total": 40,
+    "up": 40,
+    "down": 0,
+    "degraded": 0,
+    "unknown": 0
+  },
+  "services": [
+    {
+      "id": "tj2csm0wr43g",
+      "name": "Webhooks",
+      "group_id": "ysyh73ptcymy",
+      "status": "up"
+    },
+    {
+      "id": "sb3j2s9l3ws0",
+      "name": "Asendia USA",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "qcmdxmx4djy7",
+      "name": "USPS Postage Purchases",
+      "group_id": "4pcqf2b1x2ql",
+      "status": "up"
+    },
+    {
+      "id": "83592hjnv8g6",
+      "name": "EasyPost Enterprise",
+      "group_id": "4c5fn5y7drjt",
+      "status": "up"
+    },
+    {
+      "id": "hj673gyk4bdv",
+      "name": "API",
+      "group_id": "ysyh73ptcymy",
+      "status": "up"
+    },
+    {
+      "id": "v0xnt0gd7c73",
+      "name": "Website",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "vxf94v6g3vc3",
+      "name": "Australia Post",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "4g4mk3z0fk6l",
+      "name": "FSMS",
+      "group_id": "4c5fn5y7drjt",
+      "status": "up"
+    },
+    {
+      "id": "h0q1zsgk6kyx",
+      "name": "Stripe API",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "dfb0dvp0sbvl",
+      "name": "Tracking",
+      "group_id": "ysyh73ptcymy",
+      "status": "up"
+    },
+    {
+      "id": "jk0yjysh7401",
+      "name": "Canada Post",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "fvgnhyf5b6px",
+      "name": "ConnectShip",
+      "group_id": "4c5fn5y7drjt",
+      "status": "up"
+    },
+    {
+      "id": "8c0czxz3hnzg",
+      "name": "Address Verification",
+      "group_id": "ysyh73ptcymy",
+      "status": "up"
+    },
+    {
+      "id": "ft8byg1kjjfv",
+      "name": "DHL eCommerce Solutions",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "cdl5x0rfzyym",
+      "name": "DHL Express",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "hr5gz6pbxbnc",
+      "name": "FedEx",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "cy0b7dpzltnp",
+      "name": "FedEx SmartPost",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "2j742k3jhb7b",
+      "name": "Globegistics",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "h2qzj4t6kvfc",
+      "name": "Ontrac",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "9ywx22bbbyh2",
+      "name": "OSM Worldwide",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "gw4yxwx13mgy",
+      "name": "UPS",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "f6l0qk8vgxn2",
+      "name": "UPSDAP",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "7nbrx2fmk16y",
+      "name": "UPS SurePost",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "k87df208gp5m",
+      "name": "UPS Mail Innovations",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "rsl29clsp4h6",
+      "name": "USPS (EasyPost)",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "qtg0yr57tcvr",
+      "name": "LSO",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "2ybqd96f5q2j",
+      "name": "Royal Mail",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "527w8pwrv4wl",
+      "name": "Purolator",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "p32g3jc0j297",
+      "name": "DPD UK",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "dm50tvqvwj13",
+      "name": "CDL Last Mile",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "d7n04d6yk14n",
+      "name": "Amazon Shipping",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "p20vp9t4wln8",
+      "name": "Gori",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "p6vzpr5yzlwp",
+      "name": "Jitsu",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "6c2rgpld24jk",
+      "name": "Roadie",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "2yf1fp1x4q38",
+      "name": "UniUni",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "0khxjh1dymt9",
+      "name": "Veho",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "4yj8y3b0x43v",
+      "name": "Columbus Last Mile",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "yjzpvb7pb1lr",
+      "name": "DAI Post",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "31d15xkf65yg",
+      "name": "eHub",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    },
+    {
+      "id": "c1xbrs1tg9vd",
+      "name": "USPS APIs",
+      "group_id": "x3g03m4md1t8",
+      "status": "up"
+    }
+  ]
+}

@@ -1,0 +1,1387 @@
+{
+  "source": "twilio-status",
+  "overall_status": "degraded",
+  "enterprise_summary": {
+    "total": 229,
+    "up": 228,
+    "down": 0,
+    "degraded": 1,
+    "unknown": 0
+  },
+  "services": [
+    {
+      "id": "f7f727f39kx3",
+      "name": "Origination",
+      "group_id": "845g2nnr0ls9",
+      "status": "up"
+    },
+    {
+      "id": "g4hs7h64k9fv",
+      "name": "Console",
+      "group_id": "5myw7f7x6ylm",
+      "status": "up"
+    },
+    {
+      "id": "mq9q3ytpkyfz",
+      "name": "Authy 2FA",
+      "group_id": "vz5v126ykmgd",
+      "status": "up"
+    },
+    {
+      "id": "g2dt752kwqs0",
+      "name": "PSTN",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "7c6yv3vctfqv",
+      "name": "Studio",
+      "group_id": "m8p285mfbblr",
+      "status": "up"
+    },
+    {
+      "id": "7d8w22hqrh6s",
+      "name": "SMS Long Code, North America",
+      "group_id": "9bs2tb1dnqhl",
+      "status": "up"
+    },
+    {
+      "id": "ys1jhy2ys04z",
+      "name": "Group Rooms",
+      "group_id": "31pkbykrvbwr",
+      "status": "up"
+    },
+    {
+      "id": "llgdln3dcs6p",
+      "name": "SMS, Europe",
+      "group_id": "qdpnvtsvp2kp",
+      "status": "up"
+    },
+    {
+      "id": "50pr269zqrwj",
+      "name": "Voice, APAC",
+      "group_id": "nlc5d22hpy7z",
+      "status": "up"
+    },
+    {
+      "id": "6ns22g89f6g9",
+      "name": "Voice, Middle East & Africa",
+      "group_id": "0d2nn09nwf3w",
+      "status": "degraded"
+    },
+    {
+      "id": "qj606bzkg4s8",
+      "name": "SMS Long Code, North America",
+      "group_id": "9qlxz48fv41r",
+      "status": "up"
+    },
+    {
+      "id": "2n998q57dwnf",
+      "name": "Zipwhip Provisioner Dashboard and API",
+      "group_id": "jfsfh3vy777l",
+      "status": "up"
+    },
+    {
+      "id": "hq07c8303pt1",
+      "name": "Origination",
+      "group_id": "x057p5d30tr6",
+      "status": "up"
+    },
+    {
+      "id": "zw99v7rdwjf6",
+      "name": "Origination",
+      "group_id": "gcnr1ny4kgbb",
+      "status": "up"
+    },
+    {
+      "id": "db8wmg130zcm",
+      "name": "PSTN",
+      "group_id": "51lh6wvpntpq",
+      "status": "up"
+    },
+    {
+      "id": "hzh0mwy93r9z",
+      "name": "PSTN",
+      "group_id": "1rcr7zgktjnh",
+      "status": "up"
+    },
+    {
+      "id": "8j15n81jrlbn",
+      "name": "Conversation Orchestrator",
+      "group_id": "2y4fzn228f04",
+      "status": "up"
+    },
+    {
+      "id": "7pyswrs5pfd6",
+      "name": "Mailsend: Comms API",
+      "group_id": "q3ghybgcfggv",
+      "status": "up"
+    },
+    {
+      "id": "4yft4fgnwyfh",
+      "name": "API v3",
+      "group_id": "87xnt5pfw06t",
+      "status": "up"
+    },
+    {
+      "id": "5tr5cbm0hs54",
+      "name": "Flex Agent Copilot",
+      "group_id": "p750yl3t5mwk",
+      "status": "up"
+    },
+    {
+      "id": "j90qn3mm73g2",
+      "name": "API v3",
+      "group_id": "5v9vnytrgwfd",
+      "status": "up"
+    },
+    {
+      "id": "6dtcmwfv8wp2",
+      "name": "Event Webhooks",
+      "group_id": "5mtp0k8wtr9k",
+      "status": "up"
+    },
+    {
+      "id": "16z1b39kltrr",
+      "name": "Studio",
+      "group_id": "ycj8zdsncq4j",
+      "status": "up"
+    },
+    {
+      "id": "1wg39dfwy3rv",
+      "name": "SMS",
+      "group_id": "l0bs94pvkwnq",
+      "status": "up"
+    },
+    {
+      "id": "w7nxj548smhd",
+      "name": "SIP Interface",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "q015c7mrst1s",
+      "name": "Peer-to-Peer Rooms",
+      "group_id": "31pkbykrvbwr",
+      "status": "up"
+    },
+    {
+      "id": "b3tl520cz8tc",
+      "name": "Functions",
+      "group_id": "m8p285mfbblr",
+      "status": "up"
+    },
+    {
+      "id": "whldrk77jnm4",
+      "name": "Verify",
+      "group_id": "vz5v126ykmgd",
+      "status": "up"
+    },
+    {
+      "id": "8vdlvw3dsq8h",
+      "name": "MMS Long Code, North America",
+      "group_id": "9bs2tb1dnqhl",
+      "status": "up"
+    },
+    {
+      "id": "8qjql0kqnd33",
+      "name": "SMS, APAC",
+      "group_id": "nlc5d22hpy7z",
+      "status": "up"
+    },
+    {
+      "id": "bnzggd37p61w",
+      "name": "Voice, Europe",
+      "group_id": "qdpnvtsvp2kp",
+      "status": "up"
+    },
+    {
+      "id": "zxhmy448yyn3",
+      "name": "Event Streams",
+      "group_id": "5myw7f7x6ylm",
+      "status": "up"
+    },
+    {
+      "id": "9z5gsqyjs4rl",
+      "name": "SMS, Middle East & Africa",
+      "group_id": "0d2nn09nwf3w",
+      "status": "up"
+    },
+    {
+      "id": "mn1wpm35k4s4",
+      "name": "Termination",
+      "group_id": "845g2nnr0ls9",
+      "status": "up"
+    },
+    {
+      "id": "vw9w2zyv9nk5",
+      "name": "Flex Agent Desktop",
+      "group_id": "p750yl3t5mwk",
+      "status": "up"
+    },
+    {
+      "id": "llqd4rmn8k8y",
+      "name": "MMS Long Code, North America",
+      "group_id": "9qlxz48fv41r",
+      "status": "up"
+    },
+    {
+      "id": "fq1snk8q5ybp",
+      "name": "Zipwhip Support Ticketing",
+      "group_id": "jfsfh3vy777l",
+      "status": "up"
+    },
+    {
+      "id": "7543zz3gkd1w",
+      "name": "Termination",
+      "group_id": "x057p5d30tr6",
+      "status": "up"
+    },
+    {
+      "id": "prh5xth8b524",
+      "name": "Termination",
+      "group_id": "gcnr1ny4kgbb",
+      "status": "up"
+    },
+    {
+      "id": "f2jt1m2lnqc2",
+      "name": "SIP Interface",
+      "group_id": "51lh6wvpntpq",
+      "status": "up"
+    },
+    {
+      "id": "1700gf9qlhmh",
+      "name": "SIP Interface",
+      "group_id": "1rcr7zgktjnh",
+      "status": "up"
+    },
+    {
+      "id": "xqxxnl8rsmlc",
+      "name": "Conversation Intelligence",
+      "group_id": "2y4fzn228f04",
+      "status": "up"
+    },
+    {
+      "id": "n0182p0ccyxz",
+      "name": "Logs",
+      "group_id": "q3ghybgcfggv",
+      "status": "up"
+    },
+    {
+      "id": "dh4v9m99t24n",
+      "name": "SMTP",
+      "group_id": "87xnt5pfw06t",
+      "status": "up"
+    },
+    {
+      "id": "7vctcn0bhhn2",
+      "name": "Event Webhooks",
+      "group_id": "qk6h2h9xyt0f",
+      "status": "up"
+    },
+    {
+      "id": "f6r5nn5kqbb2",
+      "name": "SMTP",
+      "group_id": "5v9vnytrgwfd",
+      "status": "up"
+    },
+    {
+      "id": "bpdyf2f0p9yk",
+      "name": "Parse API",
+      "group_id": "5mtp0k8wtr9k",
+      "status": "up"
+    },
+    {
+      "id": "q7t7967yxmc3",
+      "name": "Programmable Messaging",
+      "group_id": "l0bs94pvkwnq",
+      "status": "up"
+    },
+    {
+      "id": "s0flx6tr0wlx",
+      "name": "Functions",
+      "group_id": "ycj8zdsncq4j",
+      "status": "up"
+    },
+    {
+      "id": "39mb8cmw8y2v",
+      "name": "SMS Short Code, North America",
+      "group_id": "9bs2tb1dnqhl",
+      "status": "up"
+    },
+    {
+      "id": "6ltxq62mkxd0",
+      "name": "Debugger & Alarms",
+      "group_id": "5myw7f7x6ylm",
+      "status": "up"
+    },
+    {
+      "id": "x6drb5vw27bs",
+      "name": "Client Web",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "q4d7rj555ljl",
+      "name": "Flex Application Platform",
+      "group_id": "p750yl3t5mwk",
+      "status": "up"
+    },
+    {
+      "id": "txt6v4g6pv74",
+      "name": "Authy App",
+      "group_id": "vz5v126ykmgd",
+      "status": "up"
+    },
+    {
+      "id": "ld8ss4pqqskp",
+      "name": "Assets",
+      "group_id": "m8p285mfbblr",
+      "status": "up"
+    },
+    {
+      "id": "vd76z27sk12v",
+      "name": "Recordings",
+      "group_id": "31pkbykrvbwr",
+      "status": "up"
+    },
+    {
+      "id": "qphgn531prd5",
+      "name": "Conversation Intelligence (classic)",
+      "group_id": "2y4fzn228f04",
+      "status": "up"
+    },
+    {
+      "id": "2nd0jdj36wpq",
+      "name": "MMS, APAC",
+      "group_id": "nlc5d22hpy7z",
+      "status": "up"
+    },
+    {
+      "id": "k7rg1rqk2nwk",
+      "name": "SMS Toll-Free, North America",
+      "group_id": "9qlxz48fv41r",
+      "status": "up"
+    },
+    {
+      "id": "wsqmv0q6zrz5",
+      "name": "Toll-Free Verification Portal",
+      "group_id": "jfsfh3vy777l",
+      "status": "up"
+    },
+    {
+      "id": "lt39ggc88lpj",
+      "name": "Client Web",
+      "group_id": "51lh6wvpntpq",
+      "status": "up"
+    },
+    {
+      "id": "44qvnc64kvr4",
+      "name": "Client Web",
+      "group_id": "1rcr7zgktjnh",
+      "status": "up"
+    },
+    {
+      "id": "s4jspb6twnwk",
+      "name": "API v2",
+      "group_id": "87xnt5pfw06t",
+      "status": "up"
+    },
+    {
+      "id": "0t27c60k1ql2",
+      "name": "Parse API",
+      "group_id": "qk6h2h9xyt0f",
+      "status": "up"
+    },
+    {
+      "id": "qhhgb8cl0ztk",
+      "name": "Dedicated IP Address",
+      "group_id": "q3ghybgcfggv",
+      "status": "up"
+    },
+    {
+      "id": "n7q44ww5mc3g",
+      "name": "API v2",
+      "group_id": "5v9vnytrgwfd",
+      "status": "up"
+    },
+    {
+      "id": "r0cxm3lfpx19",
+      "name": "Programmable Messaging API",
+      "group_id": "l0bs94pvkwnq",
+      "status": "up"
+    },
+    {
+      "id": "00kjpftybv2w",
+      "name": "Assets",
+      "group_id": "ycj8zdsncq4j",
+      "status": "up"
+    },
+    {
+      "id": "xk8z50jy8hcs",
+      "name": "Lookup",
+      "group_id": "vz5v126ykmgd",
+      "status": "up"
+    },
+    {
+      "id": "jw9dh2mf4392",
+      "name": "Billing",
+      "group_id": "t26k1dqws96h",
+      "status": "up"
+    },
+    {
+      "id": "6f5zbh4rqx3m",
+      "name": "Client Mobile",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "b81y83zrvglj",
+      "name": "Documentation",
+      "group_id": "5myw7f7x6ylm",
+      "status": "up"
+    },
+    {
+      "id": "vyjjd8kdb7vq",
+      "name": "TwiML Bins",
+      "group_id": "m8p285mfbblr",
+      "status": "up"
+    },
+    {
+      "id": "h0fl7prwfhvm",
+      "name": "MMS Short Code, North America",
+      "group_id": "9bs2tb1dnqhl",
+      "status": "up"
+    },
+    {
+      "id": "lv1md8v28lhr",
+      "name": "Flex Insights",
+      "group_id": "p750yl3t5mwk",
+      "status": "up"
+    },
+    {
+      "id": "0xfc03jgk5g4",
+      "name": "Compositions",
+      "group_id": "31pkbykrvbwr",
+      "status": "up"
+    },
+    {
+      "id": "5cv0b6y86d2f",
+      "name": "MMS Toll-Free, North America",
+      "group_id": "9qlxz48fv41r",
+      "status": "up"
+    },
+    {
+      "id": "ycjkfktz828s",
+      "name": "Client Mobile",
+      "group_id": "51lh6wvpntpq",
+      "status": "up"
+    },
+    {
+      "id": "pl7dbt6st8v2",
+      "name": "Client Mobile",
+      "group_id": "1rcr7zgktjnh",
+      "status": "up"
+    },
+    {
+      "id": "68slck3djwv7",
+      "name": "Conversation Memory",
+      "group_id": "2y4fzn228f04",
+      "status": "up"
+    },
+    {
+      "id": "7lf0rpgzmq76",
+      "name": "Messaging Services",
+      "group_id": "l0bs94pvkwnq",
+      "status": "up"
+    },
+    {
+      "id": "4rv9xfxmdjg9",
+      "name": "REST API",
+      "group_id": "5myw7f7x6ylm",
+      "status": "up"
+    },
+    {
+      "id": "l2p2s96tdsf4",
+      "name": "Conference",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "jncbcddlmbhn",
+      "name": "Network Traversal Service",
+      "group_id": "31pkbykrvbwr",
+      "status": "up"
+    },
+    {
+      "id": "qf1ppcsw1jvh",
+      "name": "Sync",
+      "group_id": "m8p285mfbblr",
+      "status": "up"
+    },
+    {
+      "id": "32f2bm54nkvv",
+      "name": "SMS Toll-Free, North America",
+      "group_id": "9bs2tb1dnqhl",
+      "status": "up"
+    },
+    {
+      "id": "fhrcxjv8wcjs",
+      "name": "Flex Queue Stats",
+      "group_id": "p750yl3t5mwk",
+      "status": "up"
+    },
+    {
+      "id": "2lchkffbp2k9",
+      "name": "Conference",
+      "group_id": "51lh6wvpntpq",
+      "status": "up"
+    },
+    {
+      "id": "vjcnzg66l66t",
+      "name": "Conference",
+      "group_id": "1rcr7zgktjnh",
+      "status": "up"
+    },
+    {
+      "id": "m8vfg5ddymxk",
+      "name": "Enterprise Knowledge",
+      "group_id": "2y4fzn228f04",
+      "status": "up"
+    },
+    {
+      "id": "r600kqz30v2s",
+      "name": "Verify Events",
+      "group_id": "vz5v126ykmgd",
+      "status": "up"
+    },
+    {
+      "id": "djcd2nwdwl2t",
+      "name": "Messaging Insights",
+      "group_id": "l0bs94pvkwnq",
+      "status": "up"
+    },
+    {
+      "id": "frxynt0ffp5w",
+      "name": "Recording",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "by1b8ylwwgs6",
+      "name": "Go Rooms",
+      "group_id": "31pkbykrvbwr",
+      "status": "up"
+    },
+    {
+      "id": "tvjwfvczkf46",
+      "name": "MMS Toll-Free, North America",
+      "group_id": "9bs2tb1dnqhl",
+      "status": "up"
+    },
+    {
+      "id": "y0thq9hlt5m8",
+      "name": "Bulk Export",
+      "group_id": "5myw7f7x6ylm",
+      "status": "up"
+    },
+    {
+      "id": "yk293200bcps",
+      "name": "Flex Teams View",
+      "group_id": "p750yl3t5mwk",
+      "status": "up"
+    },
+    {
+      "id": "69t29fzy6yjb",
+      "name": "Recording",
+      "group_id": "51lh6wvpntpq",
+      "status": "up"
+    },
+    {
+      "id": "t7rg8fd47zcv",
+      "name": "Recording",
+      "group_id": "1rcr7zgktjnh",
+      "status": "up"
+    },
+    {
+      "id": "tfdww2zxylgd",
+      "name": "Queue",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "2v3v92mz2m4h",
+      "name": "Voice, North America",
+      "group_id": "9bs2tb1dnqhl",
+      "status": "up"
+    },
+    {
+      "id": "mw3ktpy92305",
+      "name": "Flex Admin Console",
+      "group_id": "p750yl3t5mwk",
+      "status": "up"
+    },
+    {
+      "id": "45nc391hhv9v",
+      "name": "Video Insights",
+      "group_id": "31pkbykrvbwr",
+      "status": "up"
+    },
+    {
+      "id": "w8wf9kts7p5h",
+      "name": "Queue",
+      "group_id": "51lh6wvpntpq",
+      "status": "up"
+    },
+    {
+      "id": "qr0kvtnbjpxm",
+      "name": "Queue",
+      "group_id": "1rcr7zgktjnh",
+      "status": "up"
+    },
+    {
+      "id": "dv0j99s68yxn",
+      "name": "Text-to-Speech",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "fbtv2g9t3z25",
+      "name": "Voice, Latin America",
+      "group_id": "9bs2tb1dnqhl",
+      "status": "up"
+    },
+    {
+      "id": "vxjqr22fbl36",
+      "name": "Flex Routing",
+      "group_id": "p750yl3t5mwk",
+      "status": "up"
+    },
+    {
+      "id": "m9x3h7rjxckb",
+      "name": "Text-to-Speech",
+      "group_id": "51lh6wvpntpq",
+      "status": "up"
+    },
+    {
+      "id": "blg1bznjg73v",
+      "name": "Text-to-Speech",
+      "group_id": "1rcr7zgktjnh",
+      "status": "up"
+    },
+    {
+      "id": "2vfx22h9nhbk",
+      "name": "Realtime Transcriptions",
+      "group_id": "31pkbykrvbwr",
+      "status": "up"
+    },
+    {
+      "id": "86c0cvzk43pv",
+      "name": "Recording Transcriptions",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "42zx9w2kmtvf",
+      "name": "SMS, Latin America",
+      "group_id": "9bs2tb1dnqhl",
+      "status": "up"
+    },
+    {
+      "id": "7ypw8tsmyr78",
+      "name": "Flex Conversations",
+      "group_id": "p750yl3t5mwk",
+      "status": "up"
+    },
+    {
+      "id": "vxzcyt0zk4m8",
+      "name": "Recording Transcriptions",
+      "group_id": "51lh6wvpntpq",
+      "status": "up"
+    },
+    {
+      "id": "97v3wlsvnn50",
+      "name": "Recording Transcriptions",
+      "group_id": "1rcr7zgktjnh",
+      "status": "up"
+    },
+    {
+      "id": "b9z92qjr2p04",
+      "name": "TASKROUTER US East",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "xnzrm2zg4qbv",
+      "name": "TwiML",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "xv01vfp8wvs4",
+      "name": "Customer Support Center",
+      "group_id": "t26k1dqws96h",
+      "status": "up"
+    },
+    {
+      "id": "lzm53c2kjxkh",
+      "name": "Flex Programmable Chat",
+      "group_id": "p750yl3t5mwk",
+      "status": "up"
+    },
+    {
+      "id": "mjdj8ggz03v3",
+      "name": "TwiML",
+      "group_id": "51lh6wvpntpq",
+      "status": "up"
+    },
+    {
+      "id": "vxpx4whmf0zt",
+      "name": "TwiML",
+      "group_id": "1rcr7zgktjnh",
+      "status": "up"
+    },
+    {
+      "id": "d1j2nx64rpq3",
+      "name": "MMS",
+      "group_id": "s2k3h0mkqnth",
+      "status": "up"
+    },
+    {
+      "id": "yf5px6tdl6yt",
+      "name": "Voice Insights",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "m5b6twz4h52d",
+      "name": "Other",
+      "group_id": "t26k1dqws96h",
+      "status": "up"
+    },
+    {
+      "id": "h056tfqk3q97",
+      "name": "Flex Programmable Voice",
+      "group_id": "p750yl3t5mwk",
+      "status": "up"
+    },
+    {
+      "id": "96h6xvxmcjhv",
+      "name": "Voice Insights",
+      "group_id": "51lh6wvpntpq",
+      "status": "up"
+    },
+    {
+      "id": "k4rgq3b8f3pw",
+      "name": "Voice Insights",
+      "group_id": "1rcr7zgktjnh",
+      "status": "up"
+    },
+    {
+      "id": "jbx8snmvxqzk",
+      "name": "TASKROUTER Ireland",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "yvvy3vlp4djf",
+      "name": "SMS",
+      "group_id": "s2k3h0mkqnth",
+      "status": "up"
+    },
+    {
+      "id": "361mb56zmf8z",
+      "name": "Speech Recognition (Gather Speech)",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "kvyjw7lg97l1",
+      "name": "Account Insights",
+      "group_id": "t26k1dqws96h",
+      "status": "up"
+    },
+    {
+      "id": "b1n7jklp0rv4",
+      "name": "Proxy",
+      "group_id": "p750yl3t5mwk",
+      "status": "up"
+    },
+    {
+      "id": "lbb242csk6j2",
+      "name": "Speech Recognition (Gather Speech)",
+      "group_id": "51lh6wvpntpq",
+      "status": "up"
+    },
+    {
+      "id": "333kb66wbbx3",
+      "name": "Speech Recognition (Gather Speech)",
+      "group_id": "1rcr7zgktjnh",
+      "status": "up"
+    },
+    {
+      "id": "pf1lb8dq2g3b",
+      "name": "SMPP",
+      "group_id": "s2k3h0mkqnth",
+      "status": "up"
+    },
+    {
+      "id": "gk7b1lwzf93x",
+      "name": "Trust Hub",
+      "group_id": "t26k1dqws96h",
+      "status": "up"
+    },
+    {
+      "id": "z6wf7g459vzh",
+      "name": "Flex Plugins",
+      "group_id": "p750yl3t5mwk",
+      "status": "up"
+    },
+    {
+      "id": "1rcq4fprxs8j",
+      "name": "Realtime Transcriptions",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "bm4q6yzd5bck",
+      "name": "Realtime Transcriptions",
+      "group_id": "51lh6wvpntpq",
+      "status": "up"
+    },
+    {
+      "id": "djtw45lb0dbz",
+      "name": "Realtime Transcriptions",
+      "group_id": "1rcr7zgktjnh",
+      "status": "up"
+    },
+    {
+      "id": "1gkv0mxhzsjv",
+      "name": "WhatsApp Messaging",
+      "group_id": "s2k3h0mkqnth",
+      "status": "up"
+    },
+    {
+      "id": "v95b6qqhp58v",
+      "name": "Flex Billing",
+      "group_id": "p750yl3t5mwk",
+      "status": "up"
+    },
+    {
+      "id": "3mryzdr7rssr",
+      "name": "Organization",
+      "group_id": "t26k1dqws96h",
+      "status": "up"
+    },
+    {
+      "id": "k3tm09vm32ty",
+      "name": "Pay",
+      "group_id": "51lh6wvpntpq",
+      "status": "up"
+    },
+    {
+      "id": "6fgp3jgmyd3n",
+      "name": "Pay",
+      "group_id": "1rcr7zgktjnh",
+      "status": "up"
+    },
+    {
+      "id": "hjfntfyhnn4l",
+      "name": "INTERCONNECT",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "5bv1plmydbzf",
+      "name": "Notify",
+      "group_id": "s2k3h0mkqnth",
+      "status": "up"
+    },
+    {
+      "id": "622gcfj89fsh",
+      "name": "Pay",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "f0p0rtg9019x",
+      "name": "Media Streams",
+      "group_id": "51lh6wvpntpq",
+      "status": "up"
+    },
+    {
+      "id": "5jszkdfr1rv7",
+      "name": "Media Streams",
+      "group_id": "1rcr7zgktjnh",
+      "status": "up"
+    },
+    {
+      "id": "pv5w18vrltfl",
+      "name": "PHONE NUMBERS",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "2vs63pk0qq23",
+      "name": "Conversations",
+      "group_id": "s2k3h0mkqnth",
+      "status": "up"
+    },
+    {
+      "id": "sxwbmz83d77t",
+      "name": "Media Streams",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "myqfclzxr685",
+      "name": "ConversationRelay",
+      "group_id": "51lh6wvpntpq",
+      "status": "up"
+    },
+    {
+      "id": "c19xd5rl3ryl",
+      "name": "ConversationRelay",
+      "group_id": "1rcr7zgktjnh",
+      "status": "up"
+    },
+    {
+      "id": "rk4qzxxbwj7t",
+      "name": "PROGRAMMABLE CHAT US East",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "dgkv7yc7sqdg",
+      "name": "Messaging Insights",
+      "group_id": "s2k3h0mkqnth",
+      "status": "up"
+    },
+    {
+      "id": "trrz5ztt7pl8",
+      "name": "Verify Silent Network Auth",
+      "group_id": "j8hlnyphbbs0",
+      "status": "up"
+    },
+    {
+      "id": "s91kksd3hqjp",
+      "name": "Dialogflow",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "ldpbqc660lk2",
+      "name": "Voice REST API",
+      "group_id": "51lh6wvpntpq",
+      "status": "up"
+    },
+    {
+      "id": "whdt8w1wqpnw",
+      "name": "Voice REST API",
+      "group_id": "1rcr7zgktjnh",
+      "status": "up"
+    },
+    {
+      "id": "fsxs9n9yf4m7",
+      "name": "Lookup Identity Match",
+      "group_id": "j8hlnyphbbs0",
+      "status": "up"
+    },
+    {
+      "id": "6cn0g627h62p",
+      "name": "Messaging Services",
+      "group_id": "s2k3h0mkqnth",
+      "status": "up"
+    },
+    {
+      "id": "jdtgrvyw6w5z",
+      "name": "ConversationRelay",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "54ft7xt1tqmm",
+      "name": "PROXY US East",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "t4bxfcg2ppvb",
+      "name": "Lookup Line Type Intelligence [Legacy API]",
+      "group_id": "j8hlnyphbbs0",
+      "status": "up"
+    },
+    {
+      "id": "3p1q1qbw970c",
+      "name": "Content API",
+      "group_id": "s2k3h0mkqnth",
+      "status": "up"
+    },
+    {
+      "id": "mwcz6hw53t7c",
+      "name": "Voice REST API",
+      "group_id": "j3s4w3gnsj08",
+      "status": "up"
+    },
+    {
+      "id": "cfy5cxrly95b",
+      "name": "Lookup Line Type Intelligence [Twilio API]",
+      "group_id": "j8hlnyphbbs0",
+      "status": "up"
+    },
+    {
+      "id": "brty2vw4qv6v",
+      "name": "Toll-free verification",
+      "group_id": "s2k3h0mkqnth",
+      "status": "up"
+    },
+    {
+      "id": "q0hp6vfr4vvh",
+      "name": "Lookup SIM Swap",
+      "group_id": "j8hlnyphbbs0",
+      "status": "up"
+    },
+    {
+      "id": "t32hnkr2q793",
+      "name": "RCS Messaging",
+      "group_id": "s2k3h0mkqnth",
+      "status": "up"
+    },
+    {
+      "id": "qt4vzyg2g7b4",
+      "name": "Legacy Identity MatchAndAttributes",
+      "group_id": "j8hlnyphbbs0",
+      "status": "up"
+    },
+    {
+      "id": "x3z86l06nvl7",
+      "name": "Programmable Messaging API",
+      "group_id": "s2k3h0mkqnth",
+      "status": "up"
+    },
+    {
+      "id": "y0hyz9ck5jht",
+      "name": "Intelligent Alerts",
+      "group_id": "s2k3h0mkqnth",
+      "status": "up"
+    },
+    {
+      "id": "48ytpcq9mbrd",
+      "name": "FRONTLINE US East",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "kj97j77088bh",
+      "name": "SENDER ID US East",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "vp66l5zb77p5",
+      "name": "MARKETING CAMPAIGNS US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "snqtfv1416t3",
+      "name": "MARKETING CAMPAIGNS EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "sqwjyy7x2sc6",
+      "name": "API US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "szq17gz9tclp",
+      "name": "API EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "bdnyxg9w62zm",
+      "name": "WEBSITE US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "p30q6t4v5db2",
+      "name": "WEBSITE EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "mn4033fd3lft",
+      "name": "STATISTICS US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "8kj0xm5v4nf5",
+      "name": "STATISTICS EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "r769mtd3rkhv",
+      "name": "EMAIL ACTIVITY US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "y9rd4k5h5nnl",
+      "name": "EMAIL ACTIVITY EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "txbr9hz1lqgh",
+      "name": "PARTNERS US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "pjtcvsw5mchy",
+      "name": "PARTNERS EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "v8vgjrr4qwxs",
+      "name": "BILLING US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "31nvc64vl8tl",
+      "name": "BILLING EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "qk973259tk75",
+      "name": "LEGACY MARKETING CAMPAIGNS US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "hh67zs88bb8r",
+      "name": "LEGACY MARKETING CAMPAIGNS EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "tfbrxdxp9nwz",
+      "name": "DATA INGESTION (TRACKING) API US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "w2wsxvt4f1dq",
+      "name": "DATA INGESTION (TRACKING) API EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "nkzvdqkljgxv",
+      "name": "DATA PROCESSING PIPELINE US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "vxx130rp52qv",
+      "name": "DATA PROCESSING PIPELINE EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "p1mfhrt47jnv",
+      "name": "WEB INTERFACE US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "cqyzd2n1k5x5",
+      "name": "WEB INTERFACE EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "44vryhtsygs1",
+      "name": "ANALYTICS.JS CDN US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "py1wlkp31qh4",
+      "name": "ANALYTICS.JS CDN EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "bgs1grjqs58d",
+      "name": "STREAMING DESTINATIONS US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "j8pt10gg2718",
+      "name": "STREAMING DESTINATIONS EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "4ktjm5tgh6tb",
+      "name": "CLOUD SOURCES US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "ny82h8l8zgj7",
+      "name": "CLOUD SOURCES EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "g629thvwwy61",
+      "name": "WAREHOUSE DESTINATIONS US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "237tr5n3z2qx",
+      "name": "WAREHOUSE DESTINATIONS EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "x0fzqjft7rdj",
+      "name": "ENGAGE US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "hkq0r7f03y8x",
+      "name": "ENGAGE EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "4h82byfybn2h",
+      "name": "PROFILES SYNC US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "mm9x21g1gpmc",
+      "name": "PROFILES SYNC EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "b0px29nxrhkm",
+      "name": "JOURNEYS US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "wqkzxdmxy03k",
+      "name": "JOURNEYS EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "754tkxstdcqn",
+      "name": "LIBRARIES US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "byrm7n99ckgf",
+      "name": "LIBRARIES EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "y8vcm6r2v49m",
+      "name": "PUBLIC API US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "yz1xjcvdz3th",
+      "name": "PUBLIC API EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "zq35gs8xtt75",
+      "name": "BLOBSTORE DESTINATIONS US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "fh3nw0ggrt6c",
+      "name": "BLOBSTORE DESTINATIONS EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "2bk2hvpk698k",
+      "name": "REVERSE ETL US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "xzv9bhtm5lj9",
+      "name": "REVERSE ETL EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "r6r0jqvrswt2",
+      "name": "DATA LAKES US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "bxkr9xdrk5ds",
+      "name": "DATA DELETIONS US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "h2mryv37b77y",
+      "name": "DATA DELETIONS EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "d0yvcz78vnfz",
+      "name": "LINKED EVENTS US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "85cwj6pdc1f5",
+      "name": "LINKED EVENTS EU",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "5jshpnfnvr88",
+      "name": "LINKED AUDIENCES US",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "1k94p821632m",
+      "name": "LINKED AUDIENCES EU",
+      "group_id": null,
+      "status": "up"
+    }
+  ]
+}
