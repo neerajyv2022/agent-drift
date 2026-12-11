@@ -61,3 +61,13 @@ f2e8ed9  Run-to-run drift proof: same agent, same skill, same data, different ou
 3f587b4  I-05/I-06 identifier results: 15/17 sources show real agent drift
 9e3f249  V1 agent run: 17 sources, 2026-12-10 capture, real LLM output
 ```
+
+### Dashboard correction (Neeraj, 2026-12-11)
+
+**Neeraj:** Why did we not use all 17 sources in the dashboard? The dashboard should not be a meta one on how the agent performs. The dashboard would simply be the state of these 17 services and sub-services.
+
+**Key principle:** The dashboard IS the operational monitoring view. It shows vendor status, services, sub-services — what an IT ops team actually looks at. NOT a comparison of agent runs or drift analysis charts.
+
+The drift story emerges when you open V1 dashboard next to V2 dashboard — same layout, same vendors, different numbers. The viewer notices the differences themselves. That's infinitely more powerful than explaining it with charts-about-charts.
+
+This means: one dashboard template, multiple data sources (V1, V2, etc.). Same schema, different inferences. The dashboard is the product. The drift is what you see when you compare two of them.

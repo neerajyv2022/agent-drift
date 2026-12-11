@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__DASHBOARD_TITLE__</title>
+<style>
+  :root {
+    --bg: #0e1116;
+    --text: #e7edf4;
+    --muted: #93a1b3;
+    --faint: #6d7c8e;
+    --line: #2a3441;
+    --line-strong: #3d4e63;
+    --tile: #151c25;
+    --tile-hover: #1b2531;
+    --ok: #10b981;
+    --warn: #f59e0b;
+    --bad: #ef4444;
+    --unk: #6b7280;
+    --focus: #7cb3ff;
+    --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --mono: "Cascadia Mono", "Segoe UI Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(1100px 420px at 8% -12%, rgba(90, 140, 190, .09), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  h1, h2, p { margin: 0; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus { outline: none; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  ::placeholder { color: var(--faint); }
+  ::selection { background: rgba(87, 148, 242, .35); }
+  .skip {
+    position: absolute;
+    left: 12px;
+    top: -40px;
+    background: #fff;
+    color: #111;
+    padding: 8px 12px;
+    z-index: 80;
+    border-radius: 6px;
+  }
+  .skip:focus { top: 12px; }
+  .st-up, .st-healthy { --c: #10b981; }
+  .st-degraded { --c: #f59e0b; }
+  .st-down, .st-outage { --c: #ef4444; }
+  .st-unknown { --c: #6b7280; }
+  body.estate-outage { --estate: #ef4444; }
+  body.estate-degraded { --estate: #f59e0b; }
+  body.estate-healthy { --estate: #10b981; }
+  body.estate-unknown { --estate: #6b7280; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 20px 10px;
+    background: #0e1116;
+    border-top: 3px solid var(--estate, #6b7280);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+  .brand { display: flex; gap: 12px; align-items: center; min-width: 0; }
+  .mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: #1a2330;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+    flex: none;
+  }
+  .mark i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c, var(--estate, #6b7280));
+    display: block;
+  }
+  h1 { font-size: 18px; font-weight: 650; letter-spacing: -0.015em; font-weight: 600; }
+  .sub { margin-top: 2px; color: var(--muted); font-size: 12px; }
+  .sep { margin: 0 6px; color: var(--faint); }
+  .agg { display: flex; gap: 22px; flex: none; }
+  .agg-stat { min-width: 76px; }
+  .agg-val {
+    display: block;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .agg-key {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .wrap { padding: 16px 20px 24px; }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .vsearch, #svcSearch, select, .close {
+    background: #0c1218;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .vsearch { flex: 1 1 220px; min-width: 0; }
+  .vsearch:hover, #svcSearch:hover, select:hover, .close:hover { border-color: var(--line-strong); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .chip .num { font-variant-numeric: tabular-nums; }
+  .chip.on { color: var(--text); border-color: #5794f2; background: rgba(87, 148, 242, .16); }
+  .chip.on.st-healthy, .chip.on.st-up { border-color: var(--ok); background: rgba(16, 185, 129, .14); }
+  .chip.on.st-degraded { border-color: var(--warn); background: rgba(245, 158, 11, .14); }
+  .chip.on.st-outage, .chip.on.st-down { border-color: var(--bad); background: rgba(239, 68, 68, .16); }
+  .chip.on.st-unknown { border-color: var(--unk); background: rgba(107, 114, 128, .2); }
+  .sortlab {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .grid-meta { flex: 1 0 100%; color: var(--muted); font-size: 12px; min-height: 0; }
+  .grid-meta:empty, .grid-meta[hidden] { display: none; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+  .tile {
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+    background: var(--tile);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--c, var(--line-strong));
+    border-radius: 10px;
+    padding: 12px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tile:hover { background: var(--tile-hover); border-color: var(--line-strong); border-left-color: var(--c, var(--line-strong)); }
+  .tile.open {
+    background: #1a2734;
+    border-color: var(--c, var(--line-strong));
+    box-shadow: 0 0 0 1px var(--c, var(--line-strong));
+  }
+  .tile-top { display: flex; align-items: flex-start; gap: 8px; }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c, var(--unk));
+    flex: none;
+    margin-top: 6px;
+  }
+  .tile-name { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .tile-source {
+    color: var(--faint);
+    font-size: 12px;
+    font-family: var(--mono);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .badge {
+    margin-left: auto;
+    flex: none;
+    color: var(--c);
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .badge.st-healthy { background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.4); }
+  .badge.st-degraded { background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.45); }
+  .badge.st-outage, .badge.st-down { background: rgba(239,68,68,.14); border-color: rgba(239,68,68,.5); }
+  .badge.st-unknown { background: rgba(107,114,128,.16); border-color: rgba(107,114,128,.45); }
+  .hero {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .hero b {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .hero span { color: var(--muted); font-size: 12px; }
+  .bar {
+    display: flex;
+    height: 8px;
+    border-radius: 99px;
+    overflow: hidden;
+    background: #243041;
+  }
+  .seg { height: 100%; min-width: 4px; }
+  .seg.st-up { background: #10b981; }
+  .seg.st-degraded { background: #f59e0b; }
+  .seg.st-down { background: #ef4444; }
+  .seg.st-unknown { background: #6b7280; }
+  .breakdown {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .ok { color: var(--ok); }
+  .warn { color: var(--warn); }
+  .bad { color: var(--bad); }
+  .unk { color: var(--unk); }
+  .muted { color: var(--muted); }
+  .dotsep { color: var(--faint); }
+
+  .drill {
+    grid-column: 1 / -1;
+    background: #10171f;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 14px 14px 12px;
+    box-shadow: 0 10px 28px rgba(0,0,0,.28);
+    scroll-margin: 150px 0 24px;
+  }
+  .drill-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+  .drill-head h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+  .drill-source { color: var(--faint); font-family: var(--mono); font-size: 12px; margin-top: 2px; }
+  .drill-head-side { display: flex; align-items: center; gap: 8px; flex: none; }
+  .close { border-radius: 8px; background: transparent; }
+  .drill-stats { margin-top: 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .drill-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+  #svcSearch { flex: 1 1 240px; min-width: 0; }
+  .group-toggles { display: flex; gap: 12px; }
+  .group-toggles button {
+    background: transparent;
+    border: 0;
+    color: #9ec1ff;
+    padding: 6px 0;
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .drill-meta { min-height: 1.2em; margin: 8px 0; color: var(--muted); font-size: 12px; }
+  .colhead {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 12px 6px;
+    color: var(--faint);
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .scroller {
+    overflow: auto;
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #0c1116;
+  }
+  #spacer { position: relative; width: 100%; }
+  #window { position: absolute; left: 0; right: 0; top: 0; }
+  .grow, .srow {
+    box-sizing: border-box;
+    height: 44px;
+    border-bottom: 1px solid rgba(255,255,255,.045);
+    overflow: hidden;
+  }
+  .grow { background: #121a23; }
+  .gbtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    padding: 0 12px;
+  }
+  .gbtn:hover { background: rgba(255,255,255,.03); }
+  .chev {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(-45deg);
+  }
+  .chev.open { transform: rotate(45deg); margin-top: -3px; }
+  .gname {
+    font-weight: 600;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .gmeta {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+    flex: none;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .gnum {
+    min-width: 2.5ch;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+  .srow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px 0 28px;
+  }
+  .srow .dot { margin-top: 0; }
+  .srow.st-down { background: rgba(239, 68, 68, .08); box-shadow: inset 3px 0 0 #ef4444; }
+  .srow.st-degraded { background: rgba(245, 158, 11, .07); box-shadow: inset 3px 0 0 #f59e0b; }
+  .sname {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  mark {
+    background: rgba(245, 158, 11, .28);
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+  .spill {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--c);
+  }
+  .empty {
+    margin: 0;
+    padding: 28px 12px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .grid > .empty { grid-column: 1 / -1; padding: 32px 12px; }
+
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .sum-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+  .sum-group + .sum-group { padding-left: 28px; border-left: 1px solid var(--line); }
+  .sum-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .pill i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c);
+    display: block;
+  }
+  .sum-total { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .fatal {
+    margin: 16px 20px;
+    padding: 12px 14px;
+    border: 1px solid rgba(239,68,68,.5);
+    border-radius: 8px;
+    color: #fecaca;
+  }
+
+  @media (max-width: 800px) {
+    .topbar { padding: 12px; }
+    .topbar-row { flex-direction: column; align-items: stretch; }
+    .agg { justify-content: space-between; }
+    .wrap { padding: 12px; }
+    .drill { scroll-margin-top: 250px; }
+    .sortlab { margin-left: 0; }
+    .sum-group + .sum-group { padding-left: 0; border-left: 0; }
+  }
+  @media (max-width: 640px) {
+    .agg-val { font-size: 18px; }
+    .gmeta .ok { display: none; }
+    .hero b { font-size: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#grid">Skip to vendors</a>
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><i id="estateDot"></i></div>
+      <div>
+        <h1 id="dashTitle">__DASHBOARD_TITLE__</h1>
+        <p class="sub" id="dashSub">Third-party service providers</p>
+      </div>
+    </div>
+    <div class="agg" id="agg"></div>
+  </div>
+  <div class="summary" id="summary" aria-label="Estate summary"></div>
+</header>
+<main class="wrap">
+  <div class="toolbar" id="toolbar">
+    <input id="vendorSearch" class="vsearch" type="search" placeholder="Search vendors" autocomplete="off" spellcheck="false" aria-label="Search vendors">
+    <div class="chips" id="vendorChips"></div>
+    <label class="sortlab">Sort
+      <select id="sort" aria-label="Sort vendors">
+        <option value="attention">Needs attention</option>
+        <option value="size">Service count</option>
+        <option value="name">Name</option>
+      </select>
+    </label>
+    <p id="gridMeta" class="grid-meta" hidden></p>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<noscript><p class="fatal">This dashboard needs JavaScript to render vendor status.</p></noscript>
+<script id="vendor-data" type="application/json">__VENDOR_DATA__</script>
+<script>
+(function () {
+  var ROW_H = 44;
+  var OVERSCAN = 8;
+  var STATUS_LABEL = { healthy: "Healthy", degraded: "Degraded", outage: "Outage", unknown: "Unknown" };
+  var SVC_LABEL = { up: "Up", degraded: "Degraded", down: "Down", unknown: "Unknown" };
+  var SEV = { outage: 0, degraded: 1, unknown: 2, healthy: 3 };
+  var SVC_SEV = { down: 0, degraded: 1, unknown: 2, up: 3 };
+
+  var rawEl = document.getElementById("vendor-data");
+  var raw;
+  try {
+    raw = JSON.parse(rawEl.textContent);
+  } catch (err) {
+    var fail = document.createElement("p");
+    fail.className = "fatal";
+    fail.textContent = "Status data could not be read.";
+    document.body.prepend(fail);
+    return;
+  }
+
+  if (!raw || typeof raw !== "object") raw = { vendors: [] };
+  if (Array.isArray(raw)) raw = { vendors: raw };
+  if (raw.title) {
+    document.title = raw.title;
+    var heading = document.getElementById('dashTitle');
+    if (heading) heading.textContent = raw.title;
+  }
+  var subLine = document.getElementById('dashSub');
+  if (subLine && raw.captured) subLine.textContent = raw.captured + ' \u00b7 Third-party service providers';
+
+  function asService(s) {
+    if (Array.isArray(s)) return { id: s[0], name: s[1], group_id: s[2] || null, status: s[3] };
+    return { id: s.id, name: s.name, group_id: s.group_id || null, status: s.status };
+  }
+  function asSummary(v, services) {
+    var s = v.summary || v.enterprise_summary;
+    if (s && typeof s === 'object') {
+      return {
+        total: s.total || 0,
+        up: s.up || 0,
+        down: s.down || 0,
+        degraded: s.degraded || 0,
+        unknown: s.unknown || 0
+      };
+    }
+    var counts = { total: services.length, up: 0, down: 0, degraded: 0, unknown: 0 };
+    services.forEach(function (svc) {
+      if (Object.prototype.hasOwnProperty.call(counts, svc.status)) counts[svc.status] += 1;
+    });
+    return counts;
+  }
+  var VENDORS = (raw.vendors || []).map(function (v) {
+    var services = (v.services || []).map(asService);
+    return {
+      source: v.source,
+      name: v.name || v.source,
+      overall_status: v.overall_status || 'unknown',
+      summary: asSummary(v, services),
+      groups: v.groups || {},
+      services: services
+    };
+  });
+  var bySource = new Map(VENDORS.map(function (v) { return [v.source, v]; }));
+
+  var totals = { vendors: VENDORS.length, services: 0, up: 0, degraded: 0, down: 0, unknown: 0 };
+  var vendorCounts = { healthy: 0, degraded: 0, outage: 0, unknown: 0 };
+  VENDORS.forEach(function (v) {
+    var s = v.summary;
+    totals.services += s.total;
+    totals.up += s.up;
+    totals.degraded += s.degraded;
+    totals.down += s.down;
+    totals.unknown += s.unknown;
+    vendorCounts[v.overall_status] = (vendorCounts[v.overall_status] || 0) + 1;
+  });
+
+  var estate = "healthy";
+  if (totals.down > 0 || vendorCounts.outage) estate = "outage";
+  else if (totals.degraded > 0 || vendorCounts.degraded) estate = "degraded";
+  else if (totals.unknown > 0 || vendorCounts.unknown) estate = "unknown";
+  document.body.classList.add("estate-" + estate);
+  document.getElementById("estateDot").classList.add("st-" + estate);
+
+  var state = {
+    vendorQuery: "",
+    vendorStatus: "all",
+    sort: "attention",
+    open: null,
+    serviceQuery: "",
+    serviceStatus: "all",
+    collapsed: {}
+  };
+  var currentRows = [];
+  var scrollQueued = false;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var grid = document.getElementById("grid");
+  var agg = document.getElementById("agg");
+  var summary = document.getElementById("summary");
+  var vendorSearch = document.getElementById("vendorSearch");
+  var vendorChips = document.getElementById("vendorChips");
+  var sortSelect = document.getElementById("sort");
+  var gridMeta = document.getElementById("gridMeta");
+
+  var drillEl, drillTitle, drillSource, drillBadge, drillStats, svcSearch, svcChips, groupToggles, drillMeta, scroller, spacer, windowEl, emptyMsg;
+
+  function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
+  function formatPct(part, total) {
+    if (!total) return "\u2014";
+    var rounded = Math.round((part / total) * 1000) / 10;
+    return (rounded % 1 === 0 ? String(rounded) : rounded.toFixed(1)) + "%";
+  }
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+    });
+  }
+  function highlight(text, query) {
+    var safe = esc(text);
+    var q = (query || "").trim();
+    if (!q) return safe;
+    var i = text.toLowerCase().indexOf(q.toLowerCase());
+    if (i < 0) return safe;
+    return esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + q.length)) + "</mark>" + esc(text.slice(i + q.length));
+  }
+  function statusWord(map, key) { return map[key] || key; }
+  function bit(n, label, cls) {
+    return '<span class="' + (n > 0 ? cls : "muted") + '">' + fmt(n) + " " + label + "</span>";
+  }
+  function joinBits(parts) {
+    return parts.join('<span class="dotsep"> · </span>');
+  }
+
+  agg.innerHTML =
+    '<div class="agg-stat"><span class="agg-val num">' + fmt(totals.vendors) + '</span><span class="agg-key">Vendors</span></div>' +
+    '<div class="agg-stat"><span class="agg-val num">' + fmt(totals.services) + '</span><span class="agg-key">Services</span></div>' +
+    '<div class="agg-stat" title="' + fmt(totals.up) + " of " + fmt(totals.services) + ' services are up"><span class="agg-val num">' + formatPct(totals.up, totals.services) + '</span><span class="agg-key">Services up</span></div>';
+
+  function pill(cls, text) {
+    return '<span class="pill st-' + cls + '"><i></i>' + esc(text) + "</span>";
+  }
+  var summaryHtml =
+    '<div class="sum-group"><span class="sum-label">Vendors</span>' +
+    pill("healthy", fmt(vendorCounts.healthy || 0) + " healthy") +
+    pill("degraded", fmt(vendorCounts.degraded || 0) + " degraded") +
+    pill("outage", fmt(vendorCounts.outage || 0) + " outage");
+  if (vendorCounts.unknown) summaryHtml += pill("unknown", fmt(vendorCounts.unknown) + " unknown");
+  summaryHtml += '</div><div class="sum-group"><span class="sum-label">Services</span>' +
+    pill("up", fmt(totals.up) + " up") +
+    pill("degraded", fmt(totals.degraded) + " degraded") +
+    pill("down", fmt(totals.down) + " down") +
+    pill("unknown", fmt(totals.unknown) + " unknown") +
+    '<span class="sum-total">' + fmt(totals.services) + " total</span></div>";
+  summary.innerHTML = summaryHtml;
+
+  function renderVendorChips() {
+    var defs = [
+      ["all", "All", VENDORS.length, ""],
+      ["healthy", "Healthy", vendorCounts.healthy || 0, "st-healthy"],
+      ["degraded", "Degraded", vendorCounts.degraded || 0, "st-degraded"],
+      ["outage", "Outage", vendorCounts.outage || 0, "st-outage"]
+    ];
+    if (vendorCounts.unknown) defs.push(["unknown", "Unknown", vendorCounts.unknown, "st-unknown"]);
+    vendorChips.innerHTML = defs.map(function (d) {
+      var on = state.vendorStatus === d[0];
+      return '<button type="button" class="chip ' + d[3] + (on ? " on" : "") + '" data-vstatus="' + d[0] + '" aria-pressed="' + on + '">' +
+        esc(d[1]) + ' <span class="num">' + fmt(d[2]) + "</span></button>";
+    }).join("");
+  }
+
+  function sortedFiltered() {
+    var q = state.vendorQuery.trim().toLowerCase();
+    var list = VENDORS.filter(function (v) {
+      if (state.vendorStatus !== "all" && v.overall_status !== state.vendorStatus) return false;
+      if (!q) return true;
+      return v.name.toLowerCase().indexOf(q) !== -1 || v.source.toLowerCase().indexOf(q) !== -1;
+    });
+    list.sort(function (a, b) {
+      if (state.sort === "name") return a.name.localeCompare(b.name, "en");
+      if (state.sort === "size") return b.summary.total - a.summary.total || a.name.localeCompare(b.name, "en");
+      return (SEV[a.overall_status] == null ? 9 : SEV[a.overall_status]) - (SEV[b.overall_status] == null ? 9 : SEV[b.overall_status])
+        || (b.summary.down - a.summary.down)
+        || (b.summary.degraded - a.summary.degraded)
+        || (b.summary.total - a.summary.total)
+        || a.name.localeCompare(b.name, "en");
+    });
+    return list;
+  }
+
+  function barHtml(summary) {
+    var parts = [["up", summary.up], ["degraded", summary.degraded], ["down", summary.down], ["unknown", summary.unknown]];
+    var label = parts.map(function (p) { return p[1] + " " + p[0]; }).join(", ");
+    if (!summary.total) return '<div class="bar" role="img" aria-label="No services"></div>';
+    var segs = parts.filter(function (p) { return p[1] > 0; }).map(function (p) {
+      return '<span class="seg st-' + p[0] + '" style="flex:' + p[1] + ' 1 0"></span>';
+    }).join("");
+    return '<div class="bar" role="img" aria-label="' + esc(label) + '">' + segs + "</div>";
+  }
+
+  function makeTile(v) {
+    var open = state.open === v.source;
+    var s = v.summary;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tile st-" + v.overall_status + (open ? " open" : "");
+    btn.dataset.source = v.source;
+    btn.id = "tile-" + v.source;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-controls", "drill");
+    btn.innerHTML =
+      '<span class="tile-top"><span class="dot" aria-hidden="true"></span><span><span class="tile-name">' + esc(v.name) +
+      '</span><br><span class="tile-source">' + esc(v.source) + "</span></span>" +
+      '<span class="badge st-' + v.overall_status + '">' + esc(statusWord(STATUS_LABEL, v.overall_status)) + "</span></span>" +
+      '<span class="hero"><b>' + fmt(s.total) + "</b><span>" + (s.total === 1 ? "service" : "services") + "</span></span>" +
+      barHtml(s) +
+      '<span class="breakdown">' + joinBits([
+        bit(s.up, "up", "ok"),
+        bit(s.degraded, "degraded", "warn"),
+        bit(s.down, "down", "bad")
+      ].concat(s.unknown ? [bit(s.unknown, "unknown", "unk")] : [])) + "</span>";
+    return btn;
+  }
+
+  function renderGrid() {
+    var savedScroll = scroller && state.open ? scroller.scrollTop : 0;
+    var visible = sortedFiltered();
+    if (state.open && !visible.some(function (v) { return v.source === state.open; })) state.open = null;
+    var frag = document.createDocumentFragment();
+    if (!visible.length) {
+      var p = document.createElement("p");
+      p.className = "empty";
+      p.textContent = "No vendors match this filter.";
+      frag.appendChild(p);
+      grid.replaceChildren(frag);
+    } else {
+      visible.forEach(function (v) { frag.appendChild(makeTile(v)); });
+      grid.replaceChildren(frag);
+      if (state.open && drillEl) {
+        var tile = document.getElementById("tile-" + state.open);
+        if (tile) {
+          var top = tile.offsetTop;
+          var rowEnd = tile;
+          var sib = tile.nextElementSibling;
+          while (sib && Math.abs(sib.offsetTop - top) < 2) {
+            rowEnd = sib;
+            sib = sib.nextElementSibling;
+          }
+          rowEnd.after(drillEl);
+          if (scroller) scroller.scrollTop = savedScroll;
+        }
+      }
+    }
+    if (visible.length !== VENDORS.length) {
+      gridMeta.hidden = false;
+      gridMeta.textContent = fmt(visible.length) + " of " + fmt(VENDORS.length) + " vendors";
+    } else {
+      gridMeta.hidden = true;
+      gridMeta.textContent = "";
+    }
+  }
+
+  function ensureDrill() {
+    if (drillEl) return;
+    drillEl = document.createElement("section");
+    drillEl.id = "drill";
+    drillEl.className = "drill";
+    drillEl.setAttribute("aria-labelledby", "drillTitle");
+    drillEl.innerHTML =
+      '<div class="drill-head"><div><h2 id="drillTitle" tabindex="-1"></h2><p class="drill-source" id="drillSource"></p></div>' +
+      '<div class="drill-head-side"><span class="badge" id="drillBadge"></span><button type="button" class="close" data-close>Close</button></div></div>' +
+      '<p class="drill-stats" id="drillStats"></p>' +
+      '<div class="drill-tools"><input id="svcSearch" type="search" autocomplete="off" spellcheck="false" aria-label="Search services">' +
+      '<div class="chips" id="svcChips"></div><div class="group-toggles" id="groupToggles" hidden>' +
+      '<button type="button" data-groups="open">Expand groups</button><button type="button" data-groups="shut">Collapse groups</button></div></div>' +
+      '<p class="drill-meta" id="drillMeta" aria-live="polite"></p>' +
+      '<div class="colhead"><span>Service</span><span>Status</span></div>' +
+      '<div class="scroller" id="scroller" tabindex="0" aria-label="Services"><p id="emptyMsg" class="empty" hidden>No services match this filter.</p><div id="spacer"><div id="window"></div></div></div>';
+    drillTitle = drillEl.querySelector("#drillTitle");
+    drillSource = drillEl.querySelector("#drillSource");
+    drillBadge = drillEl.querySelector("#drillBadge");
+    drillStats = drillEl.querySelector("#drillStats");
+    svcSearch = drillEl.querySelector("#svcSearch");
+    svcChips = drillEl.querySelector("#svcChips");
+    groupToggles = drillEl.querySelector("#groupToggles");
+    drillMeta = drillEl.querySelector("#drillMeta");
+    scroller = drillEl.querySelector("#scroller");
+    spacer = drillEl.querySelector("#spacer");
+    windowEl = drillEl.querySelector("#window");
+    emptyMsg = drillEl.querySelector("#emptyMsg");
+    svcSearch.addEventListener("input", function () {
+      state.serviceQuery = svcSearch.value;
+      renderDrillBody(true);
+    });
+    drillEl.addEventListener("click", onDrillClick);
+    scroller.addEventListener("scroll", function () {
+      if (scrollQueued) return;
+      scrollQueued = true;
+      requestAnimationFrame(function () {
+        scrollQueued = false;
+        renderWindow();
+      });
+    }, { passive: true });
+  }
+
+  function countBits(counts) {
+    var bits = [];
+    if (counts.down) bits.push('<span class="bad">' + fmt(counts.down) + " down</span>");
+    if (counts.degraded) bits.push('<span class="warn">' + fmt(counts.degraded) + " degraded</span>");
+    if (counts.unknown) bits.push('<span class="unk">' + fmt(counts.unknown) + " unknown</span>");
+    if (counts.up) bits.push('<span class="ok">' + fmt(counts.up) + " up</span>");
+    return bits.join('<span class="dotsep"> · </span>');
+  }
+
+  function knownGroupIds(vendor) {
+    var seen = {};
+    Object.keys(vendor.groups || {}).forEach(function (id) { seen[id] = true; });
+    vendor.services.forEach(function (svc) {
+      if (svc.group_id) seen[svc.group_id] = true;
+    });
+    return Object.keys(seen);
+  }
+
+  function buildRows(vendor) {
+    var q = state.serviceQuery.trim().toLowerCase();
+    var sf = state.serviceStatus;
+    var filtering = !!q || sf !== "all";
+    var buckets = new Map();
+    vendor.services.forEach(function (svc, index) {
+      if (sf === "issues" && svc.status === "up") return;
+      if (sf !== "all" && sf !== "issues" && svc.status !== sf) return;
+      var gname = svc.group_id ? (vendor.groups[svc.group_id] || svc.group_id) : "";
+      if (q) {
+        var hay = (svc.name + " " + gname + " " + svc.id).toLowerCase();
+        if (hay.indexOf(q) === -1) return;
+      }
+      var key = svc.group_id || "__none__";
+      if (!buckets.has(key)) {
+        buckets.set(key, {
+          key: key,
+          gid: svc.group_id,
+          name: svc.group_id ? (vendor.groups[svc.group_id] || svc.group_id) : "Ungrouped",
+          title: svc.group_id ? ("group_id " + svc.group_id) : "Services with no group_id",
+          first: index,
+          services: [],
+          counts: { up: 0, degraded: 0, down: 0, unknown: 0, total: 0 }
+        });
+      }
+      var bucket = buckets.get(key);
+      bucket.services.push({ svc: svc, i: index });
+      bucket.counts[svc.status] = (bucket.counts[svc.status] || 0) + 1;
+      bucket.counts.total += 1;
+    });
+    var list = Array.from(buckets.values());
+    list.sort(function (a, b) {
+      var ra = a.counts.down ? 0 : a.counts.degraded ? 1 : a.counts.unknown ? 2 : 3;
+      var rb = b.counts.down ? 0 : b.counts.degraded ? 1 : b.counts.unknown ? 2 : 3;
+      return ra - rb || a.first - b.first;
+    });
+    var hasGroups = list.some(function (b) { return b.key !== "__none__"; });
+    var collapsed = state.collapsed[vendor.source] || {};
+    var rows = [];
+    list.forEach(function (bucket) {
+      var isCollapsed = !filtering && !!collapsed[bucket.key];
+      if (hasGroups) {
+        rows.push({
+          type: "group",
+          key: bucket.key,
+          name: bucket.name,
+          title: bucket.title,
+          counts: bucket.counts,
+          collapsed: isCollapsed
+        });
+      }
+      if (isCollapsed) return;
+      bucket.services.sort(function (a, b) {
+        return (SVC_SEV[a.svc.status] == null ? 9 : SVC_SEV[a.svc.status]) - (SVC_SEV[b.svc.status] == null ? 9 : SVC_SEV[b.svc.status]) || a.i - b.i;
+      });
+      bucket.services.forEach(function (item) {
+        rows.push({ type: "service", id: item.svc.id, name: item.svc.name, status: item.svc.status });
+      });
+    });
+    return rows;
+  }
+
+  function renderRow(row) {
+    if (row.type === "group") {
+      var expanded = !row.collapsed;
+      return '<div class="grow"><button type="button" class="gbtn" data-group="' + esc(row.key) + '" aria-expanded="' + expanded + '" title="' + esc(row.title) + '">' +
+        '<span class="chev' + (expanded ? " open" : "") + '" aria-hidden="true"></span>' +
+        '<span class="gname">' + esc(row.name) + "</span>" +
+        '<span class="gmeta">' + countBits(row.counts) + "</span>" +
+        '<span class="gnum">' + fmt(row.counts.total) + "</span></button></div>";
+    }
+    return '<div class="srow st-' + esc(row.status) + '" title="' + esc(row.name) + " (" + esc(row.id) + ')">' +
+      '<span class="dot" aria-hidden="true"></span><span class="sname">' + highlight(row.name, state.serviceQuery) + "</span>" +
+      '<span class="spill">' + esc(statusWord(SVC_LABEL, row.status)) + "</span></div>";
+  }
+
+  function renderWindow() {
+    var rows = currentRows;
+    spacer.style.height = (rows.length * ROW_H) + "px";
+    emptyMsg.hidden = rows.length !== 0;
+    spacer.hidden = rows.length === 0;
+    if (!rows.length) {
+      windowEl.innerHTML = "";
+      windowEl.style.transform = "translateY(0)";
+      updateMeta();
+      return;
+    }
+    var viewH = scroller.clientHeight || parseInt(scroller.style.height, 10) || ROW_H;
+    var start = Math.max(0, Math.floor(scroller.scrollTop / ROW_H) - OVERSCAN);
+    var end = Math.min(rows.length, Math.ceil((scroller.scrollTop + viewH) / ROW_H) + OVERSCAN);
+    windowEl.style.transform = "translateY(" + (start * ROW_H) + "px)";
+    windowEl.innerHTML = rows.slice(start, end).map(renderRow).join("");
+    updateMeta();
+  }
+
+  function updateMeta() {
+    if (!state.open) return;
+    var vendor = bySource.get(state.open);
+    var shown = currentRows.reduce(function (n, row) { return n + (row.type === "service" ? 1 : 0); }, 0);
+    var text = "Showing " + fmt(shown) + " of " + fmt(vendor.services.length) + " services";
+    var viewH = scroller.clientHeight || 0;
+    if (currentRows.length && scroller.scrollHeight > viewH + 2) {
+      var visStart = Math.min(currentRows.length, Math.floor(scroller.scrollTop / ROW_H) + 1);
+      var visEnd = Math.min(currentRows.length, Math.ceil((scroller.scrollTop + viewH) / ROW_H));
+      text += " \u00b7 rows " + fmt(visStart) + "\u2013" + fmt(visEnd) + " of " + fmt(currentRows.length);
+    }
+    var issues = vendor.summary.down + vendor.summary.degraded + vendor.summary.unknown;
+    if (issues && state.serviceStatus === "all" && !state.serviceQuery.trim()) text += " \u00b7 issues listed first";
+    drillMeta.textContent = text;
+  }
+
+  function renderServiceChips(vendor) {
+    var s = vendor.summary;
+    var issues = s.down + s.degraded + s.unknown;
+    var defs = [["all", "All", s.total, ""]];
+    if (issues) defs.push(["issues", "Issues", issues, "st-down"]);
+    defs.push(["up", "Up", s.up, "st-up"]);
+    defs.push(["degraded", "Degraded", s.degraded, "st-degraded"]);
+    defs.push(["down", "Down", s.down, "st-down"]);
+    if (s.unknown) defs.push(["unknown", "Unknown", s.unknown, "st-unknown"]);
+    svcChips.innerHTML = defs.map(function (d) {
+      var on = state.serviceStatus === d[0];
+      return '<button type="button" class="chip ' + d[3] + (on ? " on" : "") + '" data-status-filter="' + d[0] + '" aria-pressed="' + on + '">' +
+        esc(d[1]) + ' <span class="num">' + fmt(d[2]) + "</span></button>";
+    }).join("");
+  }
+
+  function renderDrillBody(resetScroll) {
+    var vendor = bySource.get(state.open);
+    if (!vendor) return;
+    var s = vendor.summary;
+    var groupIds = knownGroupIds(vendor);
+    var groupCount = groupIds.length;
+    drillTitle.textContent = vendor.name;
+    drillSource.textContent = vendor.source;
+    drillBadge.className = "badge st-" + vendor.overall_status;
+    drillBadge.textContent = statusWord(STATUS_LABEL, vendor.overall_status);
+    var statParts = [fmt(s.total) + (s.total === 1 ? " service" : " services")];
+    statParts.push(bit(s.up, "up", "ok"));
+    statParts.push(bit(s.degraded, "degraded", "warn"));
+    statParts.push(bit(s.down, "down", "bad"));
+    if (s.unknown) statParts.push(bit(s.unknown, "unknown", "unk"));
+    if (groupCount) statParts.push('<span class="muted">' + fmt(groupCount) + (groupCount === 1 ? " group" : " groups") + "</span>");
+    drillStats.innerHTML = statParts.map(function (part, i) {
+      return i === 0 ? '<span class="muted">' + part + "</span>" : part;
+    }).join('<span class="dotsep"> · </span>');
+    svcSearch.placeholder = vendor.services.length >= 200 ? ("Search " + fmt(vendor.services.length) + " services") : "Search services";
+    renderServiceChips(vendor);
+    groupToggles.hidden = groupCount < 2;
+    currentRows = buildRows(vendor);
+    var cap = Math.max(220, Math.min(560, Math.round(window.innerHeight * 0.62)));
+    var natural = currentRows.length * ROW_H;
+    scroller.style.height = (currentRows.length === 0 ? 96 : Math.min(cap, Math.max(ROW_H, natural))) + "px";
+    if (resetScroll) scroller.scrollTop = 0;
+    renderWindow();
+  }
+
+  function refresh(resetScroll) {
+    renderVendorChips();
+    renderGrid();
+    if (state.open) renderDrillBody(resetScroll);
+  }
+
+  function selectVendor(source) {
+    ensureDrill();
+    if (state.open === source) {
+      state.open = null;
+      refresh(false);
+      return;
+    }
+    state.open = source;
+    state.serviceQuery = "";
+    state.serviceStatus = "all";
+    svcSearch.value = "";
+    refresh(true);
+    drillEl.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
+  function onDrillClick(event) {
+    if (event.target.closest("[data-close]")) {
+      state.open = null;
+      refresh(false);
+      return;
+    }
+    var chip = event.target.closest("[data-status-filter]");
+    if (chip && state.open) {
+      state.serviceStatus = chip.getAttribute("data-status-filter");
+      renderDrillBody(true);
+      renderServiceChips(bySource.get(state.open));
+      return;
+    }
+    var groupBtn = event.target.closest("[data-group]");
+    if (groupBtn && state.open) {
+      var key = groupBtn.getAttribute("data-group");
+      var bag = state.collapsed[state.open] || (state.collapsed[state.open] = {});
+      bag[key] = !bag[key];
+      renderDrillBody(false);
+      return;
+    }
+    var groupsBtn = event.target.closest("[data-groups]");
+    if (groupsBtn && state.open) {
+      var vendor = bySource.get(state.open);
+      var bagAll = {};
+      if (groupsBtn.getAttribute("data-groups") === "shut") {
+        knownGroupIds(vendor).forEach(function (gid) { bagAll[gid] = true; });
+        if (vendor.services.some(function (svc) { return !svc.group_id; })) bagAll.__none__ = true;
+      }
+      state.collapsed[state.open] = bagAll;
+      renderDrillBody(true);
+    }
+  }
+
+  grid.addEventListener("click", function (event) {
+    var tile = event.target.closest(".tile");
+    if (!tile) return;
+    selectVendor(tile.dataset.source);
+  });
+  vendorChips.addEventListener("click", function (event) {
+    var chip = event.target.closest("[data-vstatus]");
+    if (!chip) return;
+    state.vendorStatus = chip.getAttribute("data-vstatus");
+    refresh(false);
+  });
+  vendorSearch.addEventListener("input", function () {
+    state.vendorQuery = vendorSearch.value;
+    refresh(false);
+  });
+  sortSelect.addEventListener("change", function () {
+    state.sort = sortSelect.value;
+    refresh(false);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    if (svcSearch && document.activeElement === svcSearch && svcSearch.value) {
+      svcSearch.value = "";
+      state.serviceQuery = "";
+      renderDrillBody(true);
+      return;
+    }
+    if (state.open) {
+      state.open = null;
+      refresh(false);
+    }
+  });
+  window.addEventListener("resize", function () {
+    if (!state.open) return;
+    renderGrid();
+    renderDrillBody(false);
+  });
+
+  renderVendorChips();
+  renderGrid();
+})();
+</script>
+</body>
+</html>
