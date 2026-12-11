@@ -6,38 +6,7 @@
   "easypost-status": {},
   "elastic-status": {},
   "github-status": {},
-  "hashicorp-status": {
-    "overall_status": {
-      "run1": "unknown",
-      "run2": "outage"
-    },
-    "enterprise_summary": {
-      "down": {
-        "run1": 0,
-        "run2": 2,
-        "delta": 2
-      },
-      "unknown": {
-        "run1": 2,
-        "run2": 0,
-        "delta": -2
-      }
-    },
-    "status_mismatches": [
-      {
-        "id": "01K7FBWXHZ9GE7SV8YKZR0R52V",
-        "name": "HCP Waypoint",
-        "run1": "unknown",
-        "run2": "down"
-      },
-      {
-        "id": "01K7FBWXHZSMHNQWYKSQFKHVHN",
-        "name": "HCP Terraform",
-        "run1": "unknown",
-        "run2": "down"
-      }
-    ]
-  },
+  "hashicorp-status": {},
   "mongodb-status": {},
   "newrelic-status": {},
   "opsgenie-status": {},
