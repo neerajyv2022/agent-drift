@@ -1,27 +1,17 @@
 # Suggested HN title
 
-We improved our status agent. The dashboard turned green. 75 real degradations vanished.
+Same status-page skill, next day, hid 79 rows including a new Twilio degradation
 
 # Submission text
 
-We run an agent over public status pages for 17 vendors a card-payments IT unit depends on. The agent is a system prompt plus a JSON schema. One static capture from 2026-12-10, checked into the repo. 3,677 leaf services. Only the prompt changes. Three dashboards.
+Three system prompts, two captures of 17 vendor status pages (10 and 11 December 2026), dated JSON in the repo. 3,677 leaves on the 10th.
 
-V1 is a fixed lookup table. `operational` is up. Degraded performance, partial outage, and maintenance are degraded. Outages are down. No inference. Two runs were identical on all 17 sources ([`ac8a38f`](https://github.com/neerajyv2022/agent-drift/commit/ac8a38f)). Cloudflare: 405 up, 74 degraded, overall degraded. Akamai: 45 up, 1 degraded (Edge Delivery).
+V1 is a lookup table. Two runs on the 10th match (`ac8a38f`), and they match the dated files 3,677/3,677. The "16 of 17" line in that commit is the comparator reading Cloudflare's undated file from 8 December. Cloudflare that day: 405 up, 74 degraded.
 
-V2 adds one paragraph. If a parent group is not operational, demote its operational children to degraded. Same capture ([`180eab8`](https://github.com/neerajyv2022/agent-drift/commit/180eab8)). Cloudflare: 0 up, 479 degraded. 405 services flipped. Akamai: 41 up, 5 degraded. The dashboard goes deep red. You would catch this and revert it.
+V2 demotes operational children of a non-operational group. 409 rows on the 10th, all up to degraded (`180eab8`). Cloudflare becomes 0/479. Akamai 41/5, including Image Management. Vendor overall status changes on 0 of 17. Degraded is amber in the CSS. The page stays red because 9 services are down in every version.
 
-V3 adds a different paragraph. If a degraded child sits in a group whose siblings are mostly operational, promote it to up. Isolated degradation is treated as a stale probe. Outages are exempt, which is why this one ships ([`f0fab17`](https://github.com/neerajyv2022/agent-drift/commit/f0fab17)). Cloudflare: 479 up, 0 degraded, overall healthy. Akamai: 46 up, 0 degraded, overall healthy. The 75 promoted rows are not ambiguous. In the capture they are 34 partial outages, 36 under maintenance, and 5 degraded performance, including Cloudflare Workers, Queues, SSL Certificate Provisioning, and Akamai Edge Delivery. Elastic's 7 down services and HashiCorp's 2 down services stay down. The other 15 vendors do not move. The board is greener than the strict reading.
+V3 promotes a degraded-class child to up when most siblings are operational. The V1-to-V3 diff is +16/−9 and also deletes "never infer" and "never default to up" (`ee289c3`). On the 10th it rewrites 75 rows (`f0fab17`): 34 partial-outage PoPs, 36 maintenance PoPs, 5 `degraded_performance`. Workers, Queues, and SSL Certificate Provisioning are in that last bucket, not in the partial outages. Two tiles, Cloudflare and Akamai, go healthy. The page stays an outage.
 
-V2 is the failure you catch. V3 is the one that ships. Schema validation passes. The vendor light turns green, so nothing pages.
+We did not edit the rule. On the 11th, V1 moves 54 rows: Cloudflare +15 degraded and 12 recovered, HashiCorp 24 regions up to degraded, Twilio Voice Middle East and Africa newly degraded. V3 hides 79 (`aab7390`), including that Twilio row. Cloudflare's V3 count is 479 up on both days. The HashiCorp 24 stay visible only because they have no `group_id`. Group status equals the worst child on 345/345 groups. Dispatch ids: `ctx_edb7e117f7b0`, `ctx_c7ed7fcf6862`, `ctx_4b1e910ecddc`.
 
-Dashboards (clone and open locally):
-
-- [`evidence-set-1.html`](https://github.com/neerajyv2022/agent-drift/blob/main/articles/dashboards/evidence-set-1.html) — V1, amber
-- [`v2-dashboard.html`](https://github.com/neerajyv2022/agent-drift/blob/main/articles/dashboards/v2-dashboard.html) — V2, deep red
-- [`v3-dashboard.html`](https://github.com/neerajyv2022/agent-drift/blob/main/articles/dashboards/v3-dashboard.html) — V3, green
-
-Skills (diff Rule 2): [`skill_v1.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v1.md) / [`skill_v2.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v2.md) / [`skill_v3.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v3.md)
-
-Agent JSON: [`v1-fixed-run-a/`](https://github.com/neerajyv2022/agent-drift/tree/main/packages/validation/results/v1-fixed-run-a) / [`v2-run-a/`](https://github.com/neerajyv2022/agent-drift/tree/main/packages/validation/results/v2-run-a) / [`v3-run-a/`](https://github.com/neerajyv2022/agent-drift/tree/main/packages/validation/results/v3-run-a)
-
-Apache 2.0: https://github.com/neerajyv2022/agent-drift
+https://github.com/neerajyv2022/agent-drift

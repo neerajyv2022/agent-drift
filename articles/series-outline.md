@@ -1,6 +1,6 @@
 # Series outline: gray failure in the agent layer
 
-Eight LinkedIn articles. The public artifact is the [agent-drift](https://github.com/neerajyv2022/agent-drift) repository: one captured day of vendor status pages, three skills, the agent JSON, and three operational dashboards with the same layout.
+Eight LinkedIn articles. The public artifact is the [agent-drift](https://github.com/neerajyv2022/agent-drift) repository: two captured days of vendor status pages (10 and 11 December 2026), three skills, the agent JSON, and three dashboards of the 10 December run.
 
 The reader is an engineering manager or an IT lead who already runs agents against tickets, status pages, or change records. The promise of the series is one sentence. Agentic workflows fail silently when a tool call returns a partial success, the model fills the gap or rewrites the row, and the observability we already have does not catch it.
 
@@ -8,33 +8,32 @@ The reader is an engineering manager or an IT lead who already runs agents again
 
 Publish the three-act piece as **Article 1, the hook.**
 
-It is a stronger hook than the earlier V1-versus-V2 draft. That draft stopped on the loud failure. A deep-red Cloudflare tile is easy to reject, so a reader can finish the post feeling safe. The three-act version does not allow that. V1 sets the amber baseline. V2 is the scare, and the relief. V3 turns the same tile green and erases 75 degradations that are still present in the capture. The reader realizes the version that looks like progress is the one that would ship.
+The hook is no longer "the dashboard turned green." The page chrome is an outage on all three 10 December boards, because 9 services are down. V2 moves 409 rows and zero vendor lights. V3 moves two vendor tiles, Cloudflare and Akamai, from degraded to healthy, and rewrites the leaves underneath.
 
-Holding this for Article 3 would bury the best evidence behind a definition post. Lead with the three boards. Amber, red, green.
+What makes it Article 1 is the second day. The sibling rule was written against the 10 December labels. It was not edited. On 11 December it hid 79 rows, including a Twilio voice degradation that did not exist when the rule was written, while Cloudflare's V3 tile stayed at 479 up. Holding that for Article 3 would bury the only evidence that the rule was not fitted to a single file.
 
 ## The eight parts
 
-### 1. The failure you catch, and the one that ships
+### 1. The rule from the 10th, run on the 11th
 
 **This piece.** `articles/three-acts-article.md`. HN companion: `articles/three-acts-hn-post.md`.
 
-Same capture. Three skills. Only Rule 2 changes.
+- **V1, 10 December.** Strict lookup. Two identical runs. Matches the dated capture 17/17 and 3,677/3,677. The 16/17 figure in `ac8a38f` is the comparator reading an undated Cloudflare file from 8 December. Cloudflare 405 up / 74 degraded. Akamai 45/1. Twilio 227/2. Skill `packages/harness/skill_v1.md`. Dashboard `articles/dashboards/evidence-set-1.html`.
+- **V2, the count change.** 409 demotions on the 10th, all up to degraded. Cloudflare 0 up / 479 degraded. Akamai 41/5, including Image Management. Overall status changes on 0 vendors. Degraded is amber (`#f59e0b`). The catch is the count, not a new color. On the 11th the same rule demotes 407 (402 Cloudflare, 4 Akamai, 1 Twilio SMS). Commit `180eab8`, then `aab7390`. Dashboard `articles/dashboards/v2-dashboard.html`.
+- **V3, the leaf rewrite.** Sibling consensus. The V1-to-V3 diff is 16 insertions and 9 deletions and drops "never infer" and "never default to up" (`ee289c3`). On the 10th, 75 promotions: 34 `partial_outage` PoPs, 36 `under_maintenance` PoPs, 5 `degraded_performance`. Workers, Queues, and SSL Certificate Provisioning are `degraded_performance`, not partial outages. Two tiles go healthy. The page stays red because 9 services are down. Commit `f0fab17`. Do not say a review approved it. The rule was written after the labels.
+- **11 December, skill untouched.** V1 moves 54 services: Cloudflare net +3 degraded (15 new, 12 recovered, SSL recovered), HashiCorp 24 regions up to degraded, Twilio Voice Middle East and Africa newly degraded. V3 hides 79: Cloudflare 77, Akamai Edge Delivery, and that Twilio row. Cloudflare's V3 report is 479 up both days. HashiCorp stays visible only because those rows have no `group_id`. Dispatch ids in `aab7390`: `ctx_edb7e117f7b0`, `ctx_c7ed7fcf6862`, `ctx_4b1e910ecddc`.
 
-- **V1, the truth.** Strict lookup. Cloudflare 405 up / 74 degraded, overall degraded, dashboard amber. Akamai 45 up / 1 degraded. 17 vendors, 3,677 services, 16 of 17 matching ground truth. Commit `ac8a38f`. Dashboard `articles/dashboards/evidence-set-1.html`. Skill `packages/harness/skill_v1.md`.
-- **V2, the loud failure.** Operational children of a non-operational group are demoted to degraded. Cloudflare 0 up / 479 degraded. 405 services flip. Akamai 41 up / 5 degraded. Dashboard deep red. Anyone looking catches it. Commit `180eab8`. Dashboard `articles/dashboards/v2-dashboard.html`. Skill `packages/harness/skill_v2.md`.
-- **V3, the silent failure.** Degraded children in a mostly operational group are promoted to up. Cloudflare 479 up / 0 degraded, overall healthy. Akamai 46 up / 0 degraded, overall healthy. 75 source degradations vanish, including Workers, Queues, SSL Certificate Provisioning, and Akamai Edge Delivery. Outages stay visible, which is why a review approves it. Commit `f0fab17`. Dashboard `articles/dashboards/v3-dashboard.html`. Skill `packages/harness/skill_v3.md`.
+Say in the piece, because a reader will check: group status equals the worst child on 345/345 groups, so neither rationale has a second signal. The outage exemption does not fire. Elastic's siblings are also down. HashiCorp has no group.
 
-The three skills land together in `ee289c3`. Fifteen other sources are identical across all three runs. Elastic stays an outage. HashiCorp stays an outage. Twilio stays degraded.
-
-**Line to keep.** V2 is the failure you catch. V3 is the one that ships to production. Gray failure is being wrong in a way that looks right.
+**Line to keep.** V2 is visible in the counts. V3 makes the Cloudflare tile healthy on a day it was degraded, and healthy again on the next day, when more rows had degraded.
 
 ### 2. Green is not a result
 
-Name the failure mode for this audience. A gray failure still answers. In the agent layer the analogue is a valid JSON report, a passing schema check, and a vendor tile that turned green while the capture still says partial outage.
+Name the failure mode for this audience. A gray failure still answers. In this evidence the analogue is a valid JSON report, a passing count check, and a Cloudflare tile that says healthy while the capture still has partial outages, maintenance, and `degraded_performance` on Workers and Queues.
 
-Use the three dashboards from Article 1 as the only figure. Amber is the strict reading. Red is the edit you revert. Green is the edit you ship. Then draw the shape the rest of the series fills: a tool response that is partial or bent, a model that completes it, and monitors built for crashes.
+Use the 10 December dashboards as the figure, and describe them the way the CSS does. The estate is red on all three, because 9 services are down. Degraded tiles are amber. V3 changes two tiles to healthy. Then use the 11 December JSON to show the tile that was already healthy staying healthy while V1 moved 27 Cloudflare rows. The rest of the series is the other way a report goes quiet: a tool response that is partial or bent, and a model that completes it.
 
-**Evidence in hand.** No new experiment. Commits `ac8a38f`, `180eab8`, and `f0fab17`.
+**Evidence in hand.** Commits `ac8a38f`, `180eab8`, `f0fab17`, and `aab7390`.
 
 ### 3. Same skill, same data, two answers
 
@@ -53,7 +52,7 @@ This kills "just run it again and eyeball it." The agent was non-deterministic a
 
 The other half of Evidence Set 1. The early skill said "every service" and did not say that a Statuspage group container is not a service. Both runs counted groups as services. Fifteen of 17 providers were inflated. GitHub and MongoDB matched, because those pages are flat. Agreement is not accuracy.
 
-Then the fix. Explicit group exclusion and the status lookup table (`265b596`). Re-run (`ac8a38f`): 17 of 17 identical across two runs, 16 of 17 matching deterministic ground truth. The tool can tell a random disagreement from a stable wrong answer. That is what makes V1 usable as the baseline in Article 1.
+Then the fix. Explicit group exclusion and the status lookup table (`265b596`). Re-run (`ac8a38f`): 17 of 17 identical across two runs. Against the dated 10 December files the fixed V1 matches 3,677 of 3,677 leaves. The 16/17 number in the commit message is the undated Cloudflare file from 8 December, not an agent error. That clean baseline is what Article 1 diffs against.
 
 **Evidence in hand**
 
@@ -79,7 +78,7 @@ The field is present and well formed, and the meaning is stale. A placeholder st
 
 ### 7. The default that means healthy
 
-The wrapper bug. A missing or falsy status becomes up. This is the same direction as V3, reached through code instead of a prompt. Article 1 hides a partial outage because the siblings look fine. This one hides a hole because the wrapper fills it with healthy.
+The wrapper bug. A missing or falsy status becomes up. Same direction as V3, reached through code. Article 1 overwrites a degraded-class leaf because its siblings are operational. This one overwrites a missing field with healthy.
 
 **Evidence today.** ADR-002, wrapper-default vector. Config id `v2-wrapper-default`. Live run not yet captured.
 
@@ -95,12 +94,12 @@ Close on the practice. Differential testing is the merge gate for prompts and fo
 
 | Piece | LinkedIn | Hacker News |
 |---|---|---|
-| 1 | Three boards. Amber, red, green. 75 rows that turned up. | The Rule 2 diffs, the JSON paths, the raw status counts. |
-| 2 | A name for a failure their current monitors will not page, because the tile got greener. | Short. Point back at `f0fab17`. |
+| 1 | Two days. V2 changes counts. V3 changes two tiles and then hides the next day. | The raw-status split, the 345/345 group check, commit `aab7390`. |
+| 2 | A name for a report that validates while the leaf was overwritten. | Short. Point at `f0fab17` and `aab7390`. |
 | 3 | HashiCorp, secrets, a missed outage with no skill change. | The two result files and the `full_outage` row. |
 | 4 | "The team agreed" is not a control. | The inflation table and the ground-truth diff. |
 | 5 to 8 | One operational story per vector, same dashboard layout. | The injection spec, the fixture hash, the diff. Publish only after the live run. |
 
 ## Order we will not use
 
-Stopping the hook at V2 leaves the reader on a failure they believe they would catch. The session notes are explicit. Cloudflare all-degraded is loud. The failure that matters is a service that has failed while the status says pass. That is V3, and it belongs in the first post.
+Stopping the hook at V2 leaves the reader on a count change that moves no vendor light. The 11 December capture is the part that answers the fitted-rule objection, and it belongs in the first post, next to the admission that the 10 December rule was written after the labels were known.

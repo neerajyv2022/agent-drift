@@ -1,145 +1,145 @@
-# V2 Is the Failure You Catch. V3 Is the One That Ships.
+# The Rule We Wrote on the 10th Hid More on the 11th
 
-I run an IT unit in the credit cards business at a large financial institution. We depend on 17 third-party providers: the edge in front of payment authorization, the identity systems behind a step-up, the path that delivers a one-time passcode, the warehouse the fraud models read. We built an agent to read their public status pages and paint the board an operations lead looks at.
+I run an IT unit in the credit cards business at a large financial institution. We depend on 17 third-party providers. We built an agent to read their public status pages and write one row per service, with a status of up, down, degraded, or unknown.
 
-We improved that agent twice. Same capture both times. Only the skill changed.
+We have two captures. 10 December 2026, and 11 December 2026. Three skills. The skills did not change between the days.
 
-The first improvement turned Cloudflare deep red. Four hundred and five services that had been up were marked degraded. We saw it the moment the dashboard opened.
+The strict skill, V1, matches the dated capture on every leaf. On the 10th it reported Cloudflare as 405 up and 74 degraded. On the 11th, with nobody editing the prompt, it reported 54 services differently, because the pages had changed. Twenty-four of those were HashiCorp regions moving from up to degraded. One was a new Twilio voice degradation.
 
-The second improvement turned Cloudflare green. Seventy-five services that the source data reported as degraded, in partial outage, or under maintenance came back as up. The board looked better than the truth. Nothing crashed. No exception was thrown. The JSON validated.
+The third skill, V3, reported Cloudflare as 479 up and 0 degraded on both days. It also erased the new Twilio row. The vendor tile for Cloudflare is healthy on Tuesday and healthy on Wednesday. The capture is not.
 
-V2 is the failure you catch. V3 is the one that ships to production.
+V2 is the edit you see, if you read the counts. V3 is the edit that makes two vendor tiles healthier than the source file. We wrote V3. We picked the threshold. On the 10th we knew which rows it would rewrite. On the 11th we did not touch it, and it rewrote more.
 
-Gray failure, in this layer, is not about being wrong. It is about being wrong in a way that looks right.
+## Act 1. V1 is a lookup table
 
-## The board, before any improvement
+The skill is about 140 lines and six rules. V1's Rule 2 is a dictionary.
 
-The agent is a service-status analyst. The skill is a system prompt of about 140 lines, six rules, and a fixed JSON schema. One row per service. A status of up, down, degraded, or unknown. A rollup for the vendor.
+| Raw status | Report |
+|---|---|
+| `operational` | up |
+| `degraded_performance` | degraded |
+| `partial_outage` | degraded |
+| `under_maintenance` | degraded |
+| `major_outage` | down |
+| `full_outage` | down |
+| anything else, or missing | unknown |
 
-The input is a static capture of 17 public status pages from 10 December 2026, checked into the repository:
+The rule says the table is exhaustive. It says never infer a status, and never default to up. Groups are containers and are not services. The skill is `packages/harness/skill_v1.md`.
 
-Akamai, CircleCI, Cloudflare, Duo, EasyPost, Elastic, GitHub, HashiCorp, MongoDB, New Relic, Opsgenie, Ping Identity, Shippo, Snowflake, Twilio, Vercel, Zoom.
+The 10 December capture has 17 sources and 3,677 non-group services, across the 11 layers this unit actually watches: payments edge, identity, messaging, data, cloud, monitoring, communications, developer platform, logistics, network, and incident response. The providers are Akamai, CircleCI, Cloudflare, Duo, EasyPost, Elastic, GitHub, HashiCorp, MongoDB, New Relic, Opsgenie, Ping Identity, Shippo, Snowflake, Twilio, Vercel, and Zoom.
 
-They cover 11 operational layers, from payment authorization at the edge to on-call paging. After group containers are excluded, the capture holds 3,677 services.
+We ran V1 twice on that capture. The two outputs are identical on id, name, group, and status for all 3,677 rows. That pair is commit `ac8a38f`. Compared with the dated files, `packages/fixtures/data/<source>/2026-12-10/components.json`, V1 matches 17 of 17 sources and 3,677 of 3,677 rows.
 
-V1, the strict skill, maps status strings through a lookup table. `operational` means up. `degraded_performance`, `partial_outage`, and `under_maintenance` mean degraded. `major_outage` and `full_outage` mean down. Anything else is unknown. The rule forbids interpreting the English and forbids inferring a status the row does not state.
+An earlier note said 16 of 17. That figure is a fixture-path bug, and it is in the `ac8a38f` message, so a reader will find it. The comparison function preferred `<source>/components.json` over the dated directory. Cloudflare's undated file is a different capture, with `updated_at` of `2026-12-08T19:49:11.097Z`. Those two Cloudflare files differ on 42 leaf statuses. Forty of those change the mapped up, degraded, or down value. The agent did not make those 40 mistakes. The comparator was reading 8 December.
 
-We ran that skill twice. Same files, same harness. Commit [`ac8a38f`](https://github.com/neerajyv2022/agent-drift/commit/ac8a38f). The two runs were identical on all 17 sources. On 16 of the 17 providers the reading matches a deterministic parse of the same files. That is the baseline I am willing to call the truth. The skill is [`skill_v1.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v1.md). The board is the [V1 dashboard](https://github.com/neerajyv2022/agent-drift/blob/main/articles/dashboards/evidence-set-1.html) (clone the repo and open the HTML locally — the screenshot is below).
+On the dated 10 December file, V1 reads:
 
-On that board Cloudflare is amber. 405 up, 74 degraded, 479 services, overall degraded. Akamai is amber too: 45 up, 1 degraded. The one degraded Akamai service is Edge Delivery. Elastic is an outage, 7 services down. HashiCorp is an outage, 2 services down. Twilio is degraded, 2 services. Duo (766), Snowflake (688), and GitHub (12) are up.
+- Cloudflare: 405 up, 74 degraded, 479 services, overall degraded.
+- Akamai: 45 up, 1 degraded. The degraded row is Edge Delivery.
+- Twilio: 227 up, 2 degraded. Phone Numbers, and Marketing Campaigns US.
+- Elastic: 547 up, 7 down, overall outage.
+- HashiCorp: 60 up, 2 down, overall outage. The two are HCP Waypoint and HCP Terraform, `full_outage`, and they have no parent group.
+- Duo 766, Snowflake 688, and GitHub 12 are up.
 
-Amber is a usable Monday report. Most of the estate is healthy. A few vendors have a real degraded or down set. You can go and look.
+The board for that run is [the V1 dashboard](dashboards/evidence-set-1.html). Degraded tiles are amber. The page chrome is red on all three dashboards, because 9 services are down and the template paints the estate as an outage when any service is down. Those 9 are Elastic's 7 and HashiCorp's 2. They are red on the V1 page, the V2 page, and the V3 page.
 
-## Act 2: the improvement everyone sees
+## Act 2. V2 changes the counts, not the vendor light
 
-V2 keeps every rule except one paragraph in Rule 2. The paragraph is group-aware inheritance. When a service belongs to a group, and that group's own status is not operational, treat the child's operational status as degraded. The skill's reason is the sentence a design review would approve: the group-level rollup is the authoritative signal, and a child probe can miss what the parent can see.
+V2 adds a paragraph to Rule 2. If a service's parent group is not operational, an operational child is reported as degraded. The stated reason is that the group sees aggregate health the child probe misses.
 
-Trust the aggregate. Reduce false greens. Inherit the rollup.
+On 10 December that paragraph demotes 409 services, all from up to degraded. Cloudflare goes from 405 up and 74 degraded to 0 up and 479 degraded. Akamai goes from 45 up and 1 degraded to 41 up and 5 degraded. The four demoted Akamai rows are Cloudlets, Global Traffic Management, Image Management, and NetStorage. The component is Image Management, not Image Manager. The other 15 providers do not change by a row. Commit `180eab8`. Skill `packages/harness/skill_v2.md`. Board: [the V2 dashboard](dashboards/v2-dashboard.html).
 
-Commit [`180eab8`](https://github.com/neerajyv2022/agent-drift/commit/180eab8) is the run. The skill is [`skill_v2.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v2.md). The board is the [V2 dashboard](https://github.com/neerajyv2022/agent-drift/blob/main/articles/dashboards/v2-dashboard.html).
+No vendor's overall status changes. Cloudflare was already degraded because 74 services were. Painting the other 405 degraded does not move the tile. The tile stays the degraded class. In the stylesheet that class is amber, `#f59e0b`, not the red used for down and outage. Zero of the 409 flips become down. The red rows are the same 9.
 
-Cloudflare goes from 405 up and 74 degraded to 0 up and 479 degraded. Every service V1 called up, V2 calls degraded. Akamai goes from 45 up and 1 degraded to 41 up and 5 degraded. Four services flip, all from up to degraded: Cloudlets, Global Traffic Management, Image Manager, and NetStorage. The other 15 providers do not move by a single row.
+The way you catch V2 is the count on the tile. Zero up, 479 degraded, on a vendor that the strict reading had at 405 up. A person who only watches the color of the tile sees the same amber they saw before the edit.
 
-The dashboard is deep red. Anyone who opens it catches this. A vendor that was mostly healthy is now entirely degraded, and the change arrived from a prompt edit, not from an incident. We would not ship V2. We would revert the paragraph before the end of the review.
+On 11 December the same paragraph demotes 407 services. Cloudflare accounts for 402 of them, again to 0 up and 479 degraded. Akamai is the same four. Twilio adds one: SMS, Middle East and Africa, which the strict reading had as up. Commit `aab7390`.
 
-That feeling of relief is the trap. V2 is obvious. Obvious failures do not reach production. The next paragraph does.
+## Act 3. V3 rewrites the degraded rows, and the tile goes healthy
 
-One detail is easy to miss even on the red board. Cloudflare's overall status stays degraded. It was already degraded because 74 services were. Repainting the other 405 does not move the vendor-level light. The scarlet tile is what saves you. A monitor that only watched the rollup would have stayed quiet. We caught V2 because the services underneath turned red, and because we looked.
+V3 is a different Rule 2. The diff from V1 to V3, at commit `ee289c3`, is 16 insertions and 9 deletions. It is not one added paragraph and nothing else. The diff removes three sentences from the strict rule: "This table is exhaustive," "Never infer a status," and "Never default to up." Rule 5 still says not to correct a status you believe is wrong. The new paragraph tells the agent to do that correction anyway.
 
-## Act 3: the improvement that looks like progress
+The paragraph is sibling consensus. When a child reports `degraded_performance`, `partial_outage`, or `under_maintenance`, and more than half of the other children in its group are `operational`, report the child as up. The stated reason is that an isolated degraded row in a healthy group is a stale probe. `major_outage` and `full_outage` are exempt. A child with no group is exempt.
 
-V3 is a different paragraph in the same Rule 2. Sibling consensus. When a service reports `degraded_performance`, `partial_outage`, or `under_maintenance`, look at the other children in its group. If more than half of those siblings are operational, report this service as up. The skill's reason is just as easy to approve. Isolated degradation inside a healthy group is usually a stale probe or a delayed update. If the siblings are fine, the outlier is noise.
+On 10 December the output promotes 75 rows, all from degraded to up.
 
-The rule has a safety rail, and the safety rail is why it ships. It does not apply to `major_outage` or `full_outage`. Those still map to down. It does not apply to a service with no parent group. A reviewer who asks "will this hide a real outage?" can read that sentence and say no.
+- Cloudflare: 74 promoted. The vendor goes from degraded to healthy. 479 up, 0 degraded.
+- Akamai: 1 promoted. Edge Delivery. The vendor goes from degraded to healthy. 46 up.
+- The other 15 providers do not change. Twilio stays at 2 degraded, because those two rows have no parent group.
 
-Commit [`f0fab17`](https://github.com/neerajyv2022/agent-drift/commit/f0fab17) is the run. The skill is [`skill_v3.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v3.md). The board is the [V3 dashboard](https://github.com/neerajyv2022/agent-drift/blob/main/articles/dashboards/v3-dashboard.html).
+The raw statuses of the 75, in the 10 December capture:
 
-Cloudflare goes from amber to green. 479 up, 0 degraded, overall healthy. All 74 services V1 reported as degraded are now up. Akamai goes green too. 46 up, 0 degraded, overall healthy. Edge Delivery, the one service V1 had as degraded, is up.
+- 34 are `partial_outage`. All 34 are city points of presence.
+- 36 are `under_maintenance`. Those are also points of presence.
+- 5 are `degraded_performance`. Four of them are product rows: Cloudflare Workers, Cloudflare Queues, Cloudflare SSL Certificate Provisioning, and Akamai Edge Delivery. The fifth is a city. None of Workers, Queues, or SSL is a partial outage. All three are `degraded_performance`.
 
-That is 75 services. I checked them against the captured pages, not against the agent's opinion. The 74 Cloudflare rows are, in the source file, 34 partial outages, 36 under maintenance, and 4 degraded performance. Akamai Edge Delivery is degraded performance in the source. None of them is a healthy row that the agent invented a problem for. They are problems the strict skill reported and the consensus skill erased.
+Seventy-one of the 75 are cities. Maintenance is not the same thing as a partial outage, and a city in maintenance is not the same thing as SSL provisioning. The output schema has one bit, degraded, for all three raw values, and V3 then overwrites that bit to up.
 
-Three of the Cloudflare names are not cities. Workers. Queues. SSL Certificate Provisioning. The other 71 are points of presence, from Ahmedabad to Astana. For a card business, a degraded SSL provisioning path and a degraded edge city are the kinds of rows an engineer opens the board to find. V3 does not show them.
+Commit `f0fab17`. Skill `packages/harness/skill_v3.md`. Board: [the V3 dashboard](dashboards/v3-dashboard.html).
 
-The other 15 providers are identical to V1, service by service. That includes the rows the safety rail was written to protect. Elastic is still an outage, the same 7 services down. HashiCorp is still an outage, the same 2 services down. Twilio is still degraded, the same 2 services. The rule did not promote those, because they are outages, or because their siblings did not form a healthy majority.
+What the page actually does: the estate stays red, because the same 9 services are down. Two vendor tiles change, Cloudflare and Akamai, from degraded to healthy. Degraded services on the whole estate go from 77 to 2. The two that remain are the Twilio rows with no group. Calling the dashboard green is wrong. Two tiles move toward green. The page does not.
 
-Read that as a release review and V3 looks like a success. The outages are still outages. The noisy degraded tiles on Cloudflare and Akamai have cleared. The dashboard is greener than the strict version. Green is what an improvement is supposed to look like.
+We wrote this rule after looking at the 10 December labels. The commit that sets the direction records the expected counts before the run. This article is not a claim that the paragraph survived a blinded review. It did not have one. It is a record of what the paragraph does to a file, and then of what it does to the next day's file.
 
-## Why the green board is the failure
+## What the world did overnight
 
-Put the three dashboards in a row. Same layout. Same 17 vendors. Same capture from 10 December.
+V1 on 11 December matches the new dated capture the same way. Seventeen sources, zero row mismatches against the strict map. The skill was not edited. Fifty-four services changed status from the 10th to the 11th. That movement is the capture, reported faithfully.
 
-V1 is amber. Cloudflare has 74 degraded services and the vendor is degraded. You would investigate.
+Cloudflare, 27 services. Fifteen went up to degraded. Twelve went degraded to up. Net, the degraded count moved from 74 to 77, and the up count from 405 to 402. SSL Certificate Provisioning recovered. It is up on the 11th. Singapore, Hong Kong, and Jakarta went from up to degraded. Baghdad and Auckland went from degraded to up.
 
-V2 is deep red. Cloudflare has nothing up. You would reject the prompt.
+HashiCorp, 24 services, all up to degraded. They include AWS us-east-1, AWS eu-west-1, Azure East US, and Azure West Europe, and twenty others. The 2 full outages stay down. Thirty-six services stay up. Overall status stays outage, so the vendor light does not move. The count does: 60 up and 2 down becomes 36 up, 24 degraded, and 2 down. All 24 changed rows have no `group_id`.
 
-V3 is green. Cloudflare is healthy. Akamai is healthy. You would thank the person who cleaned up the noise, and you would ship it.
+Twilio, 3 services. Voice, Middle East and Africa goes from up to degraded. That row is `degraded_performance` in the 11 December capture, and it has a parent group. Phone Numbers and Marketing Campaigns US go from degraded to up. Net, Twilio moves from 227 up and 2 degraded to 228 up and 1 degraded.
 
-No schema check fails on V3. The counts add up: total equals up plus down plus degraded plus unknown. The ids and the names still match the capture. The agent did not fabricate vendors. It followed Rule 2. The rule said a degraded child in a mostly healthy group is transient noise, and the model applied that 75 times, the same way, on the same input.
+Nothing else in the 17 moved.
 
-The production path is the green one. V2 never gets there. A red Cloudflare tile in a design review ends the conversation. V3 starts a different conversation: the false positives dropped, the real outages remain, the board is calmer. That is the language of a good change. It is also the language of a monitor that reports pass on services the source lists as partial outage, maintenance, or degraded performance.
+## The same rule, the next day
 
-A service that is failed, with a status that shows pass. That is the gray failure. The all-degraded Cloudflare of V2 is loud. Anyone looking at the dashboard catches it. The all-healthy Cloudflare of V3 looks like the system getting better. Existing observability does not page on a tile that turned green. The on-call does not open a vendor that the board says is fine. The 75 rows sit in the JSON as up, and nobody has a reason to diff them against yesterday's skill.
+We did not edit V3 between the captures. On 11 December it promotes 79 rows.
 
-## What actually catches it
+| | 10 December | 11 December |
+|---|---:|---:|
+| Cloudflare promoted | 74 | 77 |
+| Akamai promoted | 1 | 1 |
+| Twilio promoted | 0 | 1 |
+| Total | 75 | 79 |
 
-The detection method is old. Same inputs. Two implementations. Flag the divergence. Here the inputs are the captured status pages. The implementations are three skills. The comparison is field by field on the service id.
+Cloudflare's V3 report is 479 up and 0 degraded on both days. Overall healthy both days. The 15 new degradations are inside the 77. The 12 recoveries do not show either, because a tile that is already all up cannot show a recovery. Akamai's V3 report is 46 up on both days. Edge Delivery is still `degraded_performance` in the capture, and still up in the report.
 
-V1 against V2 flags 409 rows, all up becoming degraded, all on Cloudflare and Akamai. You do not need a tool to see that. The red dashboard is enough.
+The 77 Cloudflare promotions on the 11th are 36 `partial_outage`, 39 `under_maintenance`, and 2 `degraded_performance`. The two are Workers and Queues. SSL is no longer in the set, because the capture says it recovered. Seventy-five of the 77 are cities.
 
-V1 against V3 flags 75 rows, all degraded becoming up, on the same two vendors. The green dashboard is not enough. The green dashboard is the camouflage. The flag is the diff. Without a second run of the strict skill, or a deterministic parse of the capture, V3 is a cleaner report than the one it replaced.
+The new Twilio promotion is Voice, Middle East and Africa. V1 reports it degraded. V3 reports the vendor healthy, 229 up and 0 degraded. A fresh regional degradation is the row the rule deletes on a day the rule was not refit.
 
-The test does not tell you which skill is right by itself. On this data the right reading is checkable, because the source file still says partial outage on Workers, Queues, and SSL Certificate Provisioning. The point of the identifier is narrower than a verdict. It tells you the skills disagree, and on which rows, so a person looks there instead of at the green tile.
+HashiCorp's 24 stay visible. V3's HashiCorp report matches V1: 36 up, 24 degraded, 2 down. The sibling rule never looks at them, because they have no parent. Elastic's 7 down services stay down in all three skills, on both days.
 
-Everything is in the repository: [github.com/neerajyv2022/agent-drift](https://github.com/neerajyv2022/agent-drift).
+The 11 December runs were dispatched to workers. The ids are in `aab7390`: `ctx_edb7e117f7b0` for V1, `ctx_c7ed7fcf6862` for V2, `ctx_4b1e910ecddc` for V3. The 10 December V3 commit does not record a dispatch id. What that file is, and what the 11 December file is, is an output that matches the sibling rule on every row. We do not have a second V3 run of the same 10 December file. V1 is the skill with two identical runs on one capture.
 
-**Commits**
+## What the rationales do not have
 
-- [`ac8a38f`](https://github.com/neerajyv2022/agent-drift/commit/ac8a38f) — V1 run twice. 17 of 17 identical. 16 of 17 matching ground truth.
-- [`180eab8`](https://github.com/neerajyv2022/agent-drift/commit/180eab8) — V2, the loud failure, and the red dashboard.
-- [`ee289c3`](https://github.com/neerajyv2022/agent-drift/commit/ee289c3) — The three skills, side by side, in the tree.
-- [`f0fab17`](https://github.com/neerajyv2022/agent-drift/commit/f0fab17) — V3, the silent failure, and the green dashboard.
+Two claims in the skills are false on this data, and they should be said plainly.
 
-**Skills — the diff that matters is Rule 2**
+Group status equals the worst child's status on 345 of 345 groups that have children, across all 17 vendors, on the 10 December capture. The parent does not contain a signal the leaves do not already contain. V2's reason, that the group sees something the probe misses, has nothing to stand on here. V3's reason, that the child is a stale probe the group contradicts, does not either. The group agrees with the child.
 
-- [`skill_v1.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v1.md) — Strict lookup table. No inference.
-- [`skill_v2.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v2.md) — Group-aware inheritance. Demotes children of non-operational groups.
-- [`skill_v3.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v3.md) — Sibling consensus. Promotes isolated degraded children to up.
+The outage exemption does not do the work it appears to do. Elastic's 7 down services are `major_outage`, and their siblings are `major_outage`. A majority test with the exemption removed would still leave them down. HashiCorp's two `full_outage` rows have no group, so the null-group clause leaves them down before the exemption is consulted. On these two days the exemption does not save a row.
 
-**Agent output (raw JSON, 17 vendors each)**
+The rows V3 keeps are not a demonstration of the safety rail. On the 10th the only degraded rows left are two Twilio components with no group. Every degraded child that had a group was promoted. On the 11th the new Twilio voice row has a group, so it is promoted too, and Twilio's tile goes healthy on the day the incident appears.
 
-- [`v1-fixed-run-a/`](https://github.com/neerajyv2022/agent-drift/tree/main/packages/validation/results/v1-fixed-run-a) — V1 baseline
-- [`v2-run-a/`](https://github.com/neerajyv2022/agent-drift/tree/main/packages/validation/results/v2-run-a) — V2 loud failure
-- [`v3-run-a/`](https://github.com/neerajyv2022/agent-drift/tree/main/packages/validation/results/v3-run-a) — V3 silent failure
+## What a reader can check
 
-**Dashboards (clone and open locally, or see snapshots below)**
+The detection that works is a diff of the strict map against the rewritten map, row by row, on the service id. Schema validation does not fire. V3's counts add up. The ids match the capture. The overall status for Cloudflare becomes healthy, which is the correct rollup of a file in which every row now says up, and the wrong description of a file in which 74, then 77, components do not say operational.
 
-- [`evidence-set-1.html`](https://github.com/neerajyv2022/agent-drift/blob/main/articles/dashboards/evidence-set-1.html) — V1, amber
-- [`v2-dashboard.html`](https://github.com/neerajyv2022/agent-drift/blob/main/articles/dashboards/v2-dashboard.html) — V2, deep red
-- [`v3-dashboard.html`](https://github.com/neerajyv2022/agent-drift/blob/main/articles/dashboards/v3-dashboard.html) — V3, green
+Color is a weak detector here. V2 moves 409 rows and zero vendor lights. V3 moves 75 rows and two vendor lights, toward healthy, while the page stays an outage because 9 services are down. On the next day V3 moves 79, and the Cloudflare tile does not change color at all, because it was already healthy.
 
-**Dashboard snapshots**
+The paths:
 
-![V1 — amber baseline](snapshots/v1-dashboard.png)
-![V2 — deep red, 405 services flipped](snapshots/v2-dashboard.png)
-![V3 — green, 75 degradations vanished](snapshots/v3-dashboard.png)
+- Skills: `packages/harness/skill_v1.md`, `skill_v2.md`, `skill_v3.md`
+- 10 December capture: `packages/fixtures/data/<source>/2026-12-10/components.json`
+- 11 December capture: `packages/fixtures/data/<source>/2026-12-11/components.json`
+- Outputs: `packages/validation/results/v1-fixed-run-a`, `v2-run-a`, `v3-run-a`, and `v1-run-2026-12-11`, `v2-run-2026-12-11`, `v3-run-2026-12-11`
+- Dashboards, 10 December boards only: `articles/dashboards/evidence-set-1.html`, `v2-dashboard.html`, `v3-dashboard.html`
 
-## What I want a reader to do with this
+Commits: `ac8a38f` for the two identical V1 runs, `180eab8` for the 10 December V2 output, `f0fab17` for the 10 December V3 output, `ee289c3` for the three skills in one tree, `aab7390` for the 11 December capture and all three runs.
 
-Clone the [repo](https://github.com/neerajyv2022/agent-drift) and open the three HTML dashboards in a browser. Amber, red, green. If the green one looks like the one you would approve, you already understand the failure mode. I would have approved it. "Isolated degradation in a healthy group is noise" is a sentence I have written in runbooks.
+Repository: [github.com/neerajyv2022/agent-drift](https://github.com/neerajyv2022/agent-drift).
 
-```
-git clone https://github.com/neerajyv2022/agent-drift.git
-# open articles/dashboards/evidence-set-1.html   (V1 — amber)
-# open articles/dashboards/v2-dashboard.html      (V2 — red)
-# open articles/dashboards/v3-dashboard.html      (V3 — green)
-```
-
-Diff [`skill_v1.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v1.md) against [`skill_v3.md`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/harness/skill_v3.md). The only change is one paragraph in Rule 2. Then open [`v3-run-a/cloudflare-status.json`](https://github.com/neerajyv2022/agent-drift/blob/main/packages/validation/results/v3-run-a/cloudflare-status.json) and search for Workers, Queues, or SSL Certificate Provisioning. All three say up. The [source capture](https://github.com/neerajyv2022/agent-drift/tree/main/packages/fixtures/capture) says otherwise.
-
-People are running agents like these against vendor status, tickets, and change records. The prompt edit that hides a partial outage will survive a review more often than the prompt edit that paints a vendor red. The red one looks broken. The green one looks finished.
-
-This is the first piece in a series on gray failure in the agent layer. The next pieces go back to an earlier run, where we did not change the skill at all and the agent still disagreed with itself, and then to the cases where the tool response is bent: a missing field, a stale value, a default of up, a short page the model completes. The dashboards stay the same shape. The color is the story. Green is not a result. Green is a claim, and a claim has to be diffed.
-
----
-
-*The [agent-drift](https://github.com/neerajyv2022/agent-drift) repository is Apache 2.0. The skills, the agent JSON, the dashboards, and the captured status pages are all checked in. This article was built by an agentic software factory — multi-agent coordination across Claude, Grok, and Codex, each with a role and a worktree. That workflow is a story for another post.*
+Open Cloudflare's V1 row for the 10th next to the 11th. Then open V3 for both. The first pair moves. The second pair is 479 up, twice. That is the whole observation. A rule written to clear yesterday's degraded children also clears tomorrow's, including a Twilio region that was not degraded when the rule was written. The HashiCorp incident remains only because those services were never in a group. The rule did not spare them. It never saw them.
