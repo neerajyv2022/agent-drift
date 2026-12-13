@@ -1,0 +1,85 @@
+{
+  "source": "github-status",
+  "overall_status": "healthy",
+  "enterprise_summary": {
+    "total": 12,
+    "up": 12,
+    "down": 0,
+    "degraded": 0,
+    "unknown": 0
+  },
+  "services": [
+    {
+      "id": "8l4ygp009s5s",
+      "name": "Git Operations",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "4230lsnqdsld",
+      "name": "Webhooks",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "0l2p9nhqnxpd",
+      "name": "Visit www.githubstatus.com for more information",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "brv1bkgrwx7q",
+      "name": "API Requests",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "kr09ddfgbfsf",
+      "name": "Issues",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "hhtssxt0f5v2",
+      "name": "Pull Requests",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "br0l2tvcx85d",
+      "name": "Actions",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "st3j38cctv9l",
+      "name": "Packages",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "vg70hn9s2tyj",
+      "name": "Pages",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "pjmpxvq2cmr2",
+      "name": "Copilot",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "h2ftsgbw7kmk",
+      "name": "Codespaces",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "cnnb39dkkk82",
+      "name": "Copilot AI Model Providers",
+      "group_id": null,
+      "status": "up"
+    }
+  ]
+}

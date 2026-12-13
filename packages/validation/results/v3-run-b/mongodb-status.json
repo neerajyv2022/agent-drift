@@ -1,0 +1,73 @@
+{
+  "source": "mongodb-status",
+  "overall_status": "healthy",
+  "enterprise_summary": {
+    "total": 10,
+    "up": 10,
+    "down": 0,
+    "degraded": 0,
+    "unknown": 0
+  },
+  "services": [
+    {
+      "id": "98lbmdz85yp0",
+      "name": "MongoDB Cloud",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "kb8k7qml7npt",
+      "name": "MongoDB Support Portal",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "crrq7qqlqfsh",
+      "name": "MongoDB Atlas App Services and Device Sync",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "lh7m7lhnf3rj",
+      "name": "MongoDB Atlas Data Federation and Online Archive",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "c17x9n8yy8pz",
+      "name": "MongoDB Atlas Search",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "7wbvh4zlbmmh",
+      "name": "MongoDB Charts",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "prk6bb5j7h4l",
+      "name": "MongoDB Atlas Stream Processing",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "q57ng8brt2td",
+      "name": "MongoDB Atlas for Government",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "qm4sbrwb7nys",
+      "name": "VoyageAI Embedding and Reranking Models",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "5cxkw83wnplp",
+      "name": "MongoDB Atlas Agent Engine",
+      "group_id": null,
+      "status": "up"
+    }
+  ]
+}

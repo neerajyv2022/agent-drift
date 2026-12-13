@@ -1,0 +1,415 @@
+{
+  "source": "shippo-status",
+  "overall_status": "healthy",
+  "enterprise_summary": {
+    "total": 67,
+    "up": 67,
+    "down": 0,
+    "degraded": 0,
+    "unknown": 0
+  },
+  "services": [
+    {
+      "id": "3g4g6ytr9jk4",
+      "name": "USPS",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "clcsqjmw5z8b",
+      "name": "Shippo REST API",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "rfk4bfrblr90",
+      "name": "UPS",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "n6kb7yjw3t3r",
+      "name": "Shippo Web Dashboard",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "ls8sgr50k9nj",
+      "name": "FedEx",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "wkg2c6hwx4x5",
+      "name": "Shippo Platform API",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "ynbzdvtvd1gt",
+      "name": "Airterra",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "b5pfk4ctydc1",
+      "name": "APC Postal",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "t727y9mzq6jg",
+      "name": "APG",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "d4r1yc2m89s4",
+      "name": "Aramex",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "czrfl5ncvmqw",
+      "name": "Asendia US",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "fk7nhdwy73yw",
+      "name": "Australia Post",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "0mw147tmk9sb",
+      "name": "Axlehire",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "9db6qw6932bj",
+      "name": "Better Trucks",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "pg63d3b3538l",
+      "name": "Canada Post",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "jsdkh460qyg9",
+      "name": "CDL",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "3bsg7q52czzv",
+      "name": "Chronopost",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "4ppqvxwqx67g",
+      "name": "Colissimo",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "fgz2fkmm1hm3",
+      "name": "Correos",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "wq0tm85fkftd",
+      "name": "CouriersPlease",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "50z2d8bcmtj3",
+      "name": "Deutsche Post",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "1lq1s0781x95",
+      "name": "DHL eCommerce",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "thdffh6c2583",
+      "name": "DHL Express",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "6pc54b2m6p7b",
+      "name": "DHL Germany",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "tqtngxmz2npr",
+      "name": "DPD DE",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "1n4cfm9xnmyh",
+      "name": "DPD UK",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "x174y3plh1g9",
+      "name": "ePost Global",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "0mzny4hh0bh9",
+      "name": "EVRi",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "6fj157nh2f3g",
+      "name": "Globegistics",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "h09r41kc5wqp",
+      "name": "GLS",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "lpb5yph263nq",
+      "name": "La Poste",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "nhnvy1jftshc",
+      "name": "Lasership",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "k2qxv75b0m6s",
+      "name": "LSO",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "0bt8rn37d5m0",
+      "name": "Mondial Relay",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "pw7gbn5pcv42",
+      "name": "OnTrac",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "lnthcp4jxsf7",
+      "name": "OrangeDS",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "2d2b5vthvstp",
+      "name": "Passport",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "nfkl66pv9fvy",
+      "name": "Pitney Bowes",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "wsscncc32tz1",
+      "name": "Poste Italiane",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "btxf7yqk2w1m",
+      "name": "Purolator",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "7s5nh56233d7",
+      "name": "Royal Mail (InterSoft)",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "2ybhtj92fvt1",
+      "name": "Royal Mail (Storefeeder)",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "bv0f1t60sl5g",
+      "name": "Sendle",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "ll0jn92s5f6t",
+      "name": "Swyft",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "gj1q8sbb08mq",
+      "name": "UDS",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "vkntccvz71c9",
+      "name": "Veho",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "thm76drnxg82",
+      "name": "DHL Benelux",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "cct520cntnmw",
+      "name": "Estafeta",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "rlfw1czxv3vb",
+      "name": "New Zealand Post",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "qz0l5sqx4zx7",
+      "name": "Parcel",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "dtkqy81wjf29",
+      "name": "Parcelforce",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "k3n1fdsgp68b",
+      "name": "Posti",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "tyh2t0x9dfm9",
+      "name": "landmark_global",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "5khh3h1gx2jc",
+      "name": "Ecms_express",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "crq5wjkrz1jv",
+      "name": "Hunter_express",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "15kqlk1d7frl",
+      "name": "Austrian Post Express",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "nk9577n3lwnn",
+      "name": "Estafeta",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "l79jj5l2qtht",
+      "name": "Shippit",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "7sd622p9j9mt",
+      "name": "Uni Uni",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "bccbvcmnqsyt",
+      "name": "Canpar courier",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "vnfytjjf4pxj",
+      "name": "UK mail",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "sxdjc66l2hh4",
+      "name": "Parcll",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "xppg660nv6ly",
+      "name": "ABF Freight",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "p1h160hcpkfv",
+      "name": "Whistl",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "ztxfss6m9yyt",
+      "name": "RL carriers",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "6d6207rft45v",
+      "name": "XPO",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    },
+    {
+      "id": "1hvw9jn2c22w",
+      "name": "DPD Germany",
+      "group_id": "5255w8n8mp8y",
+      "status": "up"
+    }
+  ]
+}

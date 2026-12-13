@@ -1,0 +1,3337 @@
+{
+  "source": "elastic-status",
+  "overall_status": "outage",
+  "enterprise_summary": {
+    "total": 554,
+    "up": 547,
+    "down": 7,
+    "degraded": 0,
+    "unknown": 0
+  },
+  "services": [
+    {
+      "id": "v5bh8yfskfjh",
+      "name": "AWS EC2 Health: us-east-1",
+      "group_id": "26lmjtwxgkk6",
+      "status": "up"
+    },
+    {
+      "id": "tgs80b5mpbh3",
+      "name": "AWS EC2 Health: sa-east-1",
+      "group_id": "w56yq2p5z3gm",
+      "status": "up"
+    },
+    {
+      "id": "t92vx89858w5",
+      "name": "AWS EC2 Health: us-west-1",
+      "group_id": "z20zlfbt11k5",
+      "status": "up"
+    },
+    {
+      "id": "npx6wckcrlpj",
+      "name": "AWS EC2 Health: eu-west-1",
+      "group_id": "jytl0h21fycc",
+      "status": "up"
+    },
+    {
+      "id": "z7m39zbd39fb",
+      "name": "AWS EC2 Health: ap-southeast-1",
+      "group_id": "dl8pdyf9hpc3",
+      "status": "up"
+    },
+    {
+      "id": "v24chjcb5z6p",
+      "name": "AWS EC2 Health: ap-southeast-2",
+      "group_id": "mfzcpgk5jk63",
+      "status": "up"
+    },
+    {
+      "id": "29vb2pzryc8d",
+      "name": "AWS EC2 Health: us-west-2",
+      "group_id": "4v71fnycqb40",
+      "status": "up"
+    },
+    {
+      "id": "d6n2qqwddqxz",
+      "name": "AWS EC2 Health: eu-central-1",
+      "group_id": "521kq7sx14g0",
+      "status": "up"
+    },
+    {
+      "id": "tbkf76k8frwh",
+      "name": "AWS EC2 Health: eu-west-2",
+      "group_id": "ln2xlkrf38zk",
+      "status": "up"
+    },
+    {
+      "id": "0zy1nv5565vx",
+      "name": "Cloud console",
+      "group_id": "hl0xnsyvk5ml",
+      "status": "up"
+    },
+    {
+      "id": "0h4cy78l34j4",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP europe-west3",
+      "group_id": "1dj42gfgxjl2",
+      "status": "up"
+    },
+    {
+      "id": "kyjygvx9b2dw",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP europe-west1",
+      "group_id": "kgwy73zypxc5",
+      "status": "up"
+    },
+    {
+      "id": "fg428zmbx7b3",
+      "name": "Elasticsearch connectivity: GCP us-east4",
+      "group_id": "zt6nsn2hb3bb",
+      "status": "up"
+    },
+    {
+      "id": "t0jd93nxz9v4",
+      "name": "Kibana connectivity: GCP australia-southeast1",
+      "group_id": "bny8ljsgc5g7",
+      "status": "up"
+    },
+    {
+      "id": "t7ktlnzqbygv",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP europe-west2",
+      "group_id": "gpqn5cgf2bcx",
+      "status": "up"
+    },
+    {
+      "id": "z66127mx5jgh",
+      "name": "Elasticsearch connectivity: Azure azure-southeastasia",
+      "group_id": "18w75m750982",
+      "status": "up"
+    },
+    {
+      "id": "w6j5srwl23m9",
+      "name": "Azure Infrastructure health: azure-westeurope",
+      "group_id": "jqp8rd87qg3r",
+      "status": "up"
+    },
+    {
+      "id": "yl1vyj8rsbjz",
+      "name": "Elasticsearch connectivity: Azure azure-westus2",
+      "group_id": "3b7nkqg8ts6w",
+      "status": "up"
+    },
+    {
+      "id": "0zbj8c1vl68g",
+      "name": "Elasticsearch connectivity: GCP northamerica-northeast1",
+      "group_id": "3jfsgdcm37wt",
+      "status": "up"
+    },
+    {
+      "id": "wn93fb537434",
+      "name": "GCP Infrastructure health: asia-south1",
+      "group_id": "f8y8gkk4b5hp",
+      "status": "up"
+    },
+    {
+      "id": "z43h7lnygkt9",
+      "name": "APM connectivity: GCP southamerica-east1",
+      "group_id": "8bz7ck0ddyyz",
+      "status": "up"
+    },
+    {
+      "id": "mscwrv32hd13",
+      "name": "APM connectivity: GCP us-east1",
+      "group_id": "h2l73ks4x733",
+      "status": "up"
+    },
+    {
+      "id": "wy8ggd8dfrf3",
+      "name": "GCP Infrastructure health: asia-southeast1",
+      "group_id": "41ss5m88rpb1",
+      "status": "up"
+    },
+    {
+      "id": "pjxpbcg4dp1k",
+      "name": "GCP Infrastructure health: europe-west4",
+      "group_id": "48rftmtb05xj",
+      "status": "up"
+    },
+    {
+      "id": "3bpm05pjd2ry",
+      "name": "AWS EC2 Health: us-east-2",
+      "group_id": "08rggr481pzg",
+      "status": "up"
+    },
+    {
+      "id": "s3dxxpwpyyr5",
+      "name": "AWS EC2 Health: ca-central-1",
+      "group_id": "t388kp18fmbc",
+      "status": "up"
+    },
+    {
+      "id": "s68my7wknjnd",
+      "name": "EC2 Health: AWS eu-west-3",
+      "group_id": "91nhznd6y26z",
+      "status": "up"
+    },
+    {
+      "id": "cdljfyyl01n4",
+      "name": "EC2 Health: AWS ap-northeast-2",
+      "group_id": "wyw3g4wg2fyl",
+      "status": "up"
+    },
+    {
+      "id": "kxwdtspcr089",
+      "name": "Azure Infrastructure health: azure-centralus",
+      "group_id": "rncnvd1yb6kb",
+      "status": "up"
+    },
+    {
+      "id": "hdt5flx0ysc2",
+      "name": "AWS EC2 Health: ap-south-1",
+      "group_id": "3x774tkjqy2q",
+      "status": "up"
+    },
+    {
+      "id": "858pmfgvnzf9",
+      "name": "Elasticsearch connectivity: Azure azure-australiaeast",
+      "group_id": "pcmd1xlf0y9h",
+      "status": "up"
+    },
+    {
+      "id": "zyghbqp6w06n",
+      "name": "AWS s3-ap-east-1",
+      "group_id": "rfghy568t0w5",
+      "status": "up"
+    },
+    {
+      "id": "z1mnbfdyv2x2",
+      "name": "APM connectivity: Azure azure-northeurope",
+      "group_id": "11ptzg92kfdb",
+      "status": "up"
+    },
+    {
+      "id": "jll4wzsz95t9",
+      "name": "AWS EC2 Health: me-south-1",
+      "group_id": "k2f3mbxddm2t",
+      "status": "down"
+    },
+    {
+      "id": "jlvfm9y688cy",
+      "name": "AWS EC2 Health: af-south-1",
+      "group_id": "p4djt4v4xs3p",
+      "status": "up"
+    },
+    {
+      "id": "2hwgwjs8d6s4",
+      "name": "AWS EC2 Health: eu-south-1",
+      "group_id": "px1x3pn1m41y",
+      "status": "up"
+    },
+    {
+      "id": "nbsm2j38xrwf",
+      "name": "Azure Infrastructure health: azure-canadacentral",
+      "group_id": "0d3hyh1c46rj",
+      "status": "up"
+    },
+    {
+      "id": "tcbd7fk950vv",
+      "name": "Kibana connectivity: Azure azure-centralindia",
+      "group_id": "fp9hhtx5zq53",
+      "status": "up"
+    },
+    {
+      "id": "bx16pl5v3jm7",
+      "name": "Asia/Pacific - Australia East",
+      "group_id": "pcc6z9tr8hs4",
+      "status": "up"
+    },
+    {
+      "id": "y3sfhp7mf3z9",
+      "name": "AWS EC2 Health: eu-central-2",
+      "group_id": "w403vhxg3ts8",
+      "status": "up"
+    },
+    {
+      "id": "tvx1fwrwqg00",
+      "name": "AWS EC2 Health: eu-north-1",
+      "group_id": "513887r2w0tx",
+      "status": "up"
+    },
+    {
+      "id": "zwr6rgv90z7f",
+      "name": "AWS Infrastructure Health",
+      "group_id": "q4q02pnkgjs7",
+      "status": "up"
+    },
+    {
+      "id": "65k4vb1ngqtr",
+      "name": "AWS Infrastructure Health",
+      "group_id": "pvt8562mhjh4",
+      "status": "up"
+    },
+    {
+      "id": "gd9nn6k4f4qw",
+      "name": "AWS Infrastructure Health",
+      "group_id": "24t9fv9x8tnc",
+      "status": "up"
+    },
+    {
+      "id": "lvfxqy7jg9r2",
+      "name": "AWS Infrastructure Health",
+      "group_id": "py6njrdstwv8",
+      "status": "up"
+    },
+    {
+      "id": "l7v8495q267x",
+      "name": "Azure Infrastructure Health",
+      "group_id": "03t8hg2g8h6h",
+      "status": "up"
+    },
+    {
+      "id": "m3871cyfpjsn",
+      "name": "GCP Infrastructure Health",
+      "group_id": "8wnmdkxb97q8",
+      "status": "up"
+    },
+    {
+      "id": "y5nnxldh4yh3",
+      "name": "GCP Infrastructure Health",
+      "group_id": "n6gbvlvymnsp",
+      "status": "up"
+    },
+    {
+      "id": "173jzr10q6r5",
+      "name": "GCP Infrastructure Health",
+      "group_id": "nl02qhcn3g0v",
+      "status": "up"
+    },
+    {
+      "id": "3cj3wpzr5r1q",
+      "name": "AWS Infrastructure Health",
+      "group_id": "y1r34m9s44fc",
+      "status": "up"
+    },
+    {
+      "id": "xly3ytspfjyv",
+      "name": "AWS Infrastructure Health",
+      "group_id": "b9bhnk643qms",
+      "status": "up"
+    },
+    {
+      "id": "z60c6s2vpqhy",
+      "name": "Cloud Connect Health",
+      "group_id": "sw1pmld8bp0g",
+      "status": "up"
+    },
+    {
+      "id": "11xb278ffply",
+      "name": "Azure Infrastructure Health",
+      "group_id": "spcvkjn367y4",
+      "status": "up"
+    },
+    {
+      "id": "1qqyskgw2tpk",
+      "name": "Azure Infrastructure Health",
+      "group_id": "j9hbbqmcd07n",
+      "status": "up"
+    },
+    {
+      "id": "npfglr7xxkc5",
+      "name": "Azure Infrastructure Health",
+      "group_id": "89j7x56j3kl2",
+      "status": "up"
+    },
+    {
+      "id": "kscwrl9tfz5b",
+      "name": "GCP Infrastructure Health",
+      "group_id": "kvkm0cy7mwlh",
+      "status": "up"
+    },
+    {
+      "id": "1cj69m4nhqkx",
+      "name": "GCP Infrastructure health: us-west1",
+      "group_id": "8msqd4g6b03y",
+      "status": "up"
+    },
+    {
+      "id": "w91q66j5jw2t",
+      "name": "GCP Infrastructure health: us-east4",
+      "group_id": "140ttbr26mc9",
+      "status": "up"
+    },
+    {
+      "id": "mskk2q5rrrdm",
+      "name": "AWS Infrastructure Health",
+      "group_id": "clk9m327zhvn",
+      "status": "up"
+    },
+    {
+      "id": "6tg297b6glkh",
+      "name": "AWS Infrastructure Health",
+      "group_id": "x0s8gythhpsk",
+      "status": "up"
+    },
+    {
+      "id": "459lzhcmzbkr",
+      "name": "GCP Infrastructure Health",
+      "group_id": "q099xmjjrl4j",
+      "status": "up"
+    },
+    {
+      "id": "22wwrqhw8wrp",
+      "name": "GCP Infrastructure Health",
+      "group_id": "w32r2ygqr3fw",
+      "status": "up"
+    },
+    {
+      "id": "9qf24gccfvp0",
+      "name": "GCP Infrastructure Health",
+      "group_id": "nm44tpwhrd0h",
+      "status": "up"
+    },
+    {
+      "id": "qvl1tgnztqg2",
+      "name": "GCP Infrastructure Health",
+      "group_id": "fqxd4m2x0yhj",
+      "status": "up"
+    },
+    {
+      "id": "7f519zt84cl3",
+      "name": "Azure Infrastructure Health",
+      "group_id": "2zd8kpl9ntl7",
+      "status": "up"
+    },
+    {
+      "id": "w55lb7mqshy5",
+      "name": "AWS Infrastructure Health",
+      "group_id": "kz9q2w7xnq5f",
+      "status": "up"
+    },
+    {
+      "id": "xhf5883p4c0n",
+      "name": "AWS Infrastructure Health",
+      "group_id": "gpvx6gpl3pjj",
+      "status": "up"
+    },
+    {
+      "id": "9956hql7s7n4",
+      "name": "Azure Infrastructure Health",
+      "group_id": "x2qnbsjqyshl",
+      "status": "up"
+    },
+    {
+      "id": "cnchkt6xq6cc",
+      "name": "Azure Infrastructure Health",
+      "group_id": "h0fpys47wrdm",
+      "status": "up"
+    },
+    {
+      "id": "r865m045lwgq",
+      "name": "GCP Infrastructure Health",
+      "group_id": "2zcczqm5gpdn",
+      "status": "up"
+    },
+    {
+      "id": "76y0lkl9h9m0",
+      "name": "GCP Infrastructure Health",
+      "group_id": "skbrj6dcnh7q",
+      "status": "up"
+    },
+    {
+      "id": "cy0n063vh8g4",
+      "name": "Azure Infrastructure Health",
+      "group_id": "7y45rpvybfvl",
+      "status": "up"
+    },
+    {
+      "id": "4zfzfckw3hsl",
+      "name": "Kibana Availability",
+      "group_id": "jgdjrmzztqym",
+      "status": "up"
+    },
+    {
+      "id": "c1jsdzb3d5q7",
+      "name": "Snapshot Storage Infrastructure (S3): ap-southeast-1",
+      "group_id": "dl8pdyf9hpc3",
+      "status": "up"
+    },
+    {
+      "id": "c6c5p7dnwgyy",
+      "name": "Snapshot Storage Infrastructure (S3): sa-east-1",
+      "group_id": "w56yq2p5z3gm",
+      "status": "up"
+    },
+    {
+      "id": "py92n41ndd7v",
+      "name": "Snapshot Storage Infrastructure (S3): us-west-1",
+      "group_id": "z20zlfbt11k5",
+      "status": "up"
+    },
+    {
+      "id": "x91jy1jqs2qs",
+      "name": "Snapshot Storage Infrastructure (S3): ap-southeast-2",
+      "group_id": "mfzcpgk5jk63",
+      "status": "up"
+    },
+    {
+      "id": "7bvz3tb9pzpg",
+      "name": "Snapshot Storage Infrastructure (S3): eu-west-1",
+      "group_id": "jytl0h21fycc",
+      "status": "up"
+    },
+    {
+      "id": "fxsxpr96p4br",
+      "name": "Snapshot Storage Infrastructure (S3): us-east-1",
+      "group_id": "26lmjtwxgkk6",
+      "status": "up"
+    },
+    {
+      "id": "1z1qmfm6p7j7",
+      "name": "Snapshot Storage Infrastructure (S3): eu-central-1",
+      "group_id": "521kq7sx14g0",
+      "status": "up"
+    },
+    {
+      "id": "12kt47j5c43n",
+      "name": "Snapshot Storage Infrastructure (S3): eu-west-2",
+      "group_id": "ln2xlkrf38zk",
+      "status": "up"
+    },
+    {
+      "id": "380tvjdvsn2y",
+      "name": "Email notifications",
+      "group_id": "hl0xnsyvk5ml",
+      "status": "up"
+    },
+    {
+      "id": "b4g7128llrf4",
+      "name": "Kibana connectivity: GCP asia-northeast1",
+      "group_id": "vhz72mjnzrw1",
+      "status": "up"
+    },
+    {
+      "id": "033myssz9mnr",
+      "name": "CSP Infrastructure Health: GCP us-west1",
+      "group_id": "19cwgcpx10wg",
+      "status": "up"
+    },
+    {
+      "id": "3nbjv1b8ymx8",
+      "name": "APM connectivity: GCP us-east4",
+      "group_id": "zt6nsn2hb3bb",
+      "status": "up"
+    },
+    {
+      "id": "v5fckpx8zs3v",
+      "name": "Elasticsearch connectivity: GCP australia-southeast1",
+      "group_id": "bny8ljsgc5g7",
+      "status": "up"
+    },
+    {
+      "id": "ftm5wkyx65rl",
+      "name": "Elasticsearch connectivity: Azure azure-eastus2",
+      "group_id": "3gm2hz8rd9jz",
+      "status": "up"
+    },
+    {
+      "id": "9s5jzjp6x8kx",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): Azure azure-southeastasia",
+      "group_id": "18w75m750982",
+      "status": "up"
+    },
+    {
+      "id": "86fg47yff4k6",
+      "name": "Kibana connectivity: Azure azure-westus2",
+      "group_id": "3b7nkqg8ts6w",
+      "status": "up"
+    },
+    {
+      "id": "52hrryhvnn2s",
+      "name": "Elasticsearch connectivity: Azure azure-japaneast",
+      "group_id": "97mdt63fhb5y",
+      "status": "up"
+    },
+    {
+      "id": "290jk3xjkrm3",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP southamerica-east1",
+      "group_id": "8bz7ck0ddyyz",
+      "status": "up"
+    },
+    {
+      "id": "vw4jpqbyz2k1",
+      "name": "Elasticsearch connectivity: GCP europe-north1",
+      "group_id": "51ssnvn9c7xp",
+      "status": "up"
+    },
+    {
+      "id": "z1tj2lk5jtmg",
+      "name": "Snapshot Storage Infrastructure (S3): us-east-2",
+      "group_id": "08rggr481pzg",
+      "status": "up"
+    },
+    {
+      "id": "kyvjw3hcshp9",
+      "name": "Snapshot Storage Infrastructure (S3): ca-central-1",
+      "group_id": "t388kp18fmbc",
+      "status": "up"
+    },
+    {
+      "id": "xg2fs2tvltsn",
+      "name": "Snapshot Storage Infrastructure (S3): AWS eu-west-3",
+      "group_id": "91nhznd6y26z",
+      "status": "up"
+    },
+    {
+      "id": "v93v48w945st",
+      "name": "Snapshot Storage Infrastructure (S3): AWS ap-northeast-2",
+      "group_id": "wyw3g4wg2fyl",
+      "status": "up"
+    },
+    {
+      "id": "0j5mgw1038yd",
+      "name": "Snapshot Storage Infrastructure (S3):  ap-south-1",
+      "group_id": "3x774tkjqy2q",
+      "status": "up"
+    },
+    {
+      "id": "8tt9w216cnl0",
+      "name": "APM connectivity: Azure azure-australiaeast",
+      "group_id": "pcmd1xlf0y9h",
+      "status": "up"
+    },
+    {
+      "id": "g21skck55w6r",
+      "name": "AWS ec2-ap-east-1",
+      "group_id": "rfghy568t0w5",
+      "status": "up"
+    },
+    {
+      "id": "0z419cytn3fp",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): Azure azure-southcentralus",
+      "group_id": "99lnf5ts8nmg",
+      "status": "up"
+    },
+    {
+      "id": "5sstpx9fymxh",
+      "name": "Kibana connectivity: GCP asia-northeast3",
+      "group_id": "f98mb8flhr56",
+      "status": "up"
+    },
+    {
+      "id": "9jwfw459n78n",
+      "name": "Snapshot Storage Infrastructure (S3): af-south-1",
+      "group_id": "p4djt4v4xs3p",
+      "status": "up"
+    },
+    {
+      "id": "xv3m3515sg56",
+      "name": "Snapshot Storage Infrastructure (S3): me-south-1",
+      "group_id": "k2f3mbxddm2t",
+      "status": "down"
+    },
+    {
+      "id": "xfpd8qk0yz2w",
+      "name": "Snapshot Storage Infrastructure (S3): eu-south-1",
+      "group_id": "px1x3pn1m41y",
+      "status": "up"
+    },
+    {
+      "id": "11dp279144mx",
+      "name": "Asia/Pacific - India",
+      "group_id": "pcc6z9tr8hs4",
+      "status": "up"
+    },
+    {
+      "id": "fk93w606x9h7",
+      "name": "Snapshot Storage Infrastructure (S3): eu-central-2",
+      "group_id": "w403vhxg3ts8",
+      "status": "up"
+    },
+    {
+      "id": "qxr00twbxts7",
+      "name": "GCP Infrastructure health: me-west1",
+      "group_id": "0ckb9j2nm1rh",
+      "status": "up"
+    },
+    {
+      "id": "ry5swzxjbdhl",
+      "name": "Snapshot Storage Infrastructure (S3): eu-north-1",
+      "group_id": "513887r2w0tx",
+      "status": "up"
+    },
+    {
+      "id": "f4j6wgbtyyd2",
+      "name": "Kibana connectivity: GCP europe-west9",
+      "group_id": "6tmkz4cf4x1p",
+      "status": "up"
+    },
+    {
+      "id": "bfpqw070nq2c",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "q4q02pnkgjs7",
+      "status": "up"
+    },
+    {
+      "id": "160wblnwgb31",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "pvt8562mhjh4",
+      "status": "up"
+    },
+    {
+      "id": "2r0y8jqld6hk",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "24t9fv9x8tnc",
+      "status": "up"
+    },
+    {
+      "id": "068hgx59725n",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "py6njrdstwv8",
+      "status": "up"
+    },
+    {
+      "id": "2s41yzvphmcd",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "03t8hg2g8h6h",
+      "status": "up"
+    },
+    {
+      "id": "1w9sx0ncgzb7",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "8wnmdkxb97q8",
+      "status": "up"
+    },
+    {
+      "id": "1fp26rzh0p6t",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "n6gbvlvymnsp",
+      "status": "up"
+    },
+    {
+      "id": "qly3263xp6b9",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "nl02qhcn3g0v",
+      "status": "up"
+    },
+    {
+      "id": "57vpgz8yc9pd",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "y1r34m9s44fc",
+      "status": "up"
+    },
+    {
+      "id": "rrp3mw27ykl5",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "b9bhnk643qms",
+      "status": "up"
+    },
+    {
+      "id": "fzmpsc2d77dz",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "spcvkjn367y4",
+      "status": "up"
+    },
+    {
+      "id": "6s3794m052cs",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "j9hbbqmcd07n",
+      "status": "up"
+    },
+    {
+      "id": "p2k8pzsb7qqv",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "89j7x56j3kl2",
+      "status": "up"
+    },
+    {
+      "id": "fj2hcr1tnv91",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "kvkm0cy7mwlh",
+      "status": "up"
+    },
+    {
+      "id": "hmjwjrh4wpjk",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "8msqd4g6b03y",
+      "status": "up"
+    },
+    {
+      "id": "c512vffr0fmq",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "140ttbr26mc9",
+      "status": "up"
+    },
+    {
+      "id": "s53wrrmck76d",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "clk9m327zhvn",
+      "status": "up"
+    },
+    {
+      "id": "h57tmvvywktc",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "x0s8gythhpsk",
+      "status": "up"
+    },
+    {
+      "id": "8mcnl8k5wj9r",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "q099xmjjrl4j",
+      "status": "up"
+    },
+    {
+      "id": "vntvf9cll4ds",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "w32r2ygqr3fw",
+      "status": "up"
+    },
+    {
+      "id": "tq0kyrtzxw5b",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "nm44tpwhrd0h",
+      "status": "up"
+    },
+    {
+      "id": "l710v57vp71t",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "fqxd4m2x0yhj",
+      "status": "up"
+    },
+    {
+      "id": "20nt5frcfddz",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "2zd8kpl9ntl7",
+      "status": "up"
+    },
+    {
+      "id": "90gqx3qcm10p",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "kz9q2w7xnq5f",
+      "status": "up"
+    },
+    {
+      "id": "sfm3wylg05mw",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "gpvx6gpl3pjj",
+      "status": "up"
+    },
+    {
+      "id": "nhy02rpgzmtj",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "x2qnbsjqyshl",
+      "status": "up"
+    },
+    {
+      "id": "xst8y9f70jmh",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "h0fpys47wrdm",
+      "status": "up"
+    },
+    {
+      "id": "ckr1w2c3pxjy",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "2zcczqm5gpdn",
+      "status": "up"
+    },
+    {
+      "id": "rq0bl4xllrbt",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "skbrj6dcnh7q",
+      "status": "up"
+    },
+    {
+      "id": "bcbdr5kvrfpk",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "7y45rpvybfvl",
+      "status": "up"
+    },
+    {
+      "id": "7x6w4gzf174d",
+      "name": "Azure Infrastructure Health",
+      "group_id": "jgdjrmzztqym",
+      "status": "up"
+    },
+    {
+      "id": "jw1yl82ccyb0",
+      "name": "APM connectivity: GCP asia-northeast1",
+      "group_id": "vhz72mjnzrw1",
+      "status": "up"
+    },
+    {
+      "id": "qckknyb06m95",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS ap-northeast-1",
+      "group_id": "bf2gjylwq6pl",
+      "status": "up"
+    },
+    {
+      "id": "6gmgdb8nfq6t",
+      "name": "AWS Infrastructure health: ap-southeast-2",
+      "group_id": "mfzcpgk5jk63",
+      "status": "up"
+    },
+    {
+      "id": "cmpptyj2c24m",
+      "name": "AWS Infrastructure health: us-east-1",
+      "group_id": "26lmjtwxgkk6",
+      "status": "up"
+    },
+    {
+      "id": "hmgbfns21k23",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS eu-west-1",
+      "group_id": "jytl0h21fycc",
+      "status": "up"
+    },
+    {
+      "id": "lwtkjrtv6tzd",
+      "name": "APM connectivity: AWS eu-central-1",
+      "group_id": "521kq7sx14g0",
+      "status": "up"
+    },
+    {
+      "id": "nxyl1y6p4kw8",
+      "name": "APM connectivity: GCP europe-west2",
+      "group_id": "gpqn5cgf2bcx",
+      "status": "up"
+    },
+    {
+      "id": "jrz2pkp513tb",
+      "name": "Deployment snapshots: Azure azure-southeastasia",
+      "group_id": "18w75m750982",
+      "status": "up"
+    },
+    {
+      "id": "zdxj5s271k92",
+      "name": "APM connectivity: GCP northamerica-northeast1",
+      "group_id": "3jfsgdcm37wt",
+      "status": "up"
+    },
+    {
+      "id": "8psr0y01wvnj",
+      "name": "Elasticsearch connectivity: GCP asia-south1",
+      "group_id": "f8y8gkk4b5hp",
+      "status": "up"
+    },
+    {
+      "id": "fsyc48lcjvhw",
+      "name": "Kibana connectivity: Azure azure-japaneast",
+      "group_id": "97mdt63fhb5y",
+      "status": "up"
+    },
+    {
+      "id": "4rfzhqrm2dvz",
+      "name": "Elasticsearch connectivity: GCP southamerica-east1",
+      "group_id": "8bz7ck0ddyyz",
+      "status": "up"
+    },
+    {
+      "id": "7b2tslddfwlz",
+      "name": "Kibana connectivity: GCP asia-southeast1",
+      "group_id": "41ss5m88rpb1",
+      "status": "up"
+    },
+    {
+      "id": "wy06vtmxz5gn",
+      "name": "Elasticsearch connectivity: GCP us-east1",
+      "group_id": "h2l73ks4x733",
+      "status": "up"
+    },
+    {
+      "id": "0czz6cb1vf49",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): Azure azure-uksouth",
+      "group_id": "7q4ck6x1dnsl",
+      "status": "up"
+    },
+    {
+      "id": "rkb38wrndt3f",
+      "name": "APM connectivity: GCP asia-east1",
+      "group_id": "5gx0hy6jx178",
+      "status": "up"
+    },
+    {
+      "id": "5p5nd62r7lxv",
+      "name": "Kibana connectivity: GCP europe-north1",
+      "group_id": "51ssnvn9c7xp",
+      "status": "up"
+    },
+    {
+      "id": "bp7gg16bllwv",
+      "name": "APM connectivity: GCP europe-west4",
+      "group_id": "48rftmtb05xj",
+      "status": "up"
+    },
+    {
+      "id": "cn7gdzqj7dbl",
+      "name": "AWS Infrastructure health: ap-northeast-2",
+      "group_id": "wyw3g4wg2fyl",
+      "status": "up"
+    },
+    {
+      "id": "hblym98q1pjv",
+      "name": "Elasticsearch connectivity: AWS eu-west-3",
+      "group_id": "91nhznd6y26z",
+      "status": "up"
+    },
+    {
+      "id": "02zt95ybn38w",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "hl0xnsyvk5ml",
+      "status": "up"
+    },
+    {
+      "id": "9ynts7rg20n5",
+      "name": "Kibana connectivity: Azure azure-centralus",
+      "group_id": "rncnvd1yb6kb",
+      "status": "up"
+    },
+    {
+      "id": "16jzlb67dc00",
+      "name": "Elasticsearch connectivity: AWS ap-south-1",
+      "group_id": "3x774tkjqy2q",
+      "status": "up"
+    },
+    {
+      "id": "9bqwxnccw780",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): Azure azure-australiaeast",
+      "group_id": "pcmd1xlf0y9h",
+      "status": "up"
+    },
+    {
+      "id": "ygkg3b8y6180",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS ca-central-1",
+      "group_id": "t388kp18fmbc",
+      "status": "up"
+    },
+    {
+      "id": "69ngsk8hwhg5",
+      "name": "Kibana connectivity: AWS af-south-1",
+      "group_id": "p4djt4v4xs3p",
+      "status": "up"
+    },
+    {
+      "id": "2pwg3d055vm5",
+      "name": "Kibana connectivity: AWS eu-south-1",
+      "group_id": "px1x3pn1m41y",
+      "status": "up"
+    },
+    {
+      "id": "8m7l2514mkf7",
+      "name": "Elasticsearch connectivity: Azure azure-centralindia",
+      "group_id": "fp9hhtx5zq53",
+      "status": "up"
+    },
+    {
+      "id": "72f2zdwcqnpj",
+      "name": "Elasticsearch connectivity: Azure azure-brazilsouth",
+      "group_id": "jpwqltcngxl5",
+      "status": "up"
+    },
+    {
+      "id": "g93drjnshcsp",
+      "name": "Asia/Pacific - Japan",
+      "group_id": "pcc6z9tr8hs4",
+      "status": "up"
+    },
+    {
+      "id": "1pgzjfpyg2px",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP me-west1",
+      "group_id": "0ckb9j2nm1rh",
+      "status": "up"
+    },
+    {
+      "id": "qvbxdxgqvwrj",
+      "name": "APM connectivity: AWS eu-central-2",
+      "group_id": "w403vhxg3ts8",
+      "status": "up"
+    },
+    {
+      "id": "np4hc3kl777d",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS eu-north-1",
+      "group_id": "513887r2w0tx",
+      "status": "up"
+    },
+    {
+      "id": "pss4t1g8q5wc",
+      "name": "Elasticsearch Availability",
+      "group_id": "q4q02pnkgjs7",
+      "status": "up"
+    },
+    {
+      "id": "770mswv446sk",
+      "name": "Elasticsearch Availability",
+      "group_id": "pvt8562mhjh4",
+      "status": "up"
+    },
+    {
+      "id": "ttj3914j9vnm",
+      "name": "Elasticsearch Availability",
+      "group_id": "24t9fv9x8tnc",
+      "status": "up"
+    },
+    {
+      "id": "kk94yv9xwkk1",
+      "name": "Elastic Cloud Hosted",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "n6wxgpbc20y3",
+      "name": "Elasticsearch Availability",
+      "group_id": "py6njrdstwv8",
+      "status": "up"
+    },
+    {
+      "id": "kswrl51njyxq",
+      "name": "Elasticsearch Availability",
+      "group_id": "03t8hg2g8h6h",
+      "status": "up"
+    },
+    {
+      "id": "438c01rrgqvv",
+      "name": "Elasticsearch Availability",
+      "group_id": "8wnmdkxb97q8",
+      "status": "up"
+    },
+    {
+      "id": "nl9zlfy4r68t",
+      "name": "Elasticsearch Availability",
+      "group_id": "n6gbvlvymnsp",
+      "status": "up"
+    },
+    {
+      "id": "6psmxlwzdbgj",
+      "name": "Elasticsearch Availability",
+      "group_id": "nl02qhcn3g0v",
+      "status": "up"
+    },
+    {
+      "id": "5x6t8s88k67v",
+      "name": "Elasticsearch Availability",
+      "group_id": "y1r34m9s44fc",
+      "status": "up"
+    },
+    {
+      "id": "6sz1xtqs9gj1",
+      "name": "Elasticsearch Availability",
+      "group_id": "b9bhnk643qms",
+      "status": "up"
+    },
+    {
+      "id": "clc1v5q1z8t5",
+      "name": "Elasticsearch Availability",
+      "group_id": "spcvkjn367y4",
+      "status": "up"
+    },
+    {
+      "id": "qggl38yh8x54",
+      "name": "Elasticsearch Availability",
+      "group_id": "j9hbbqmcd07n",
+      "status": "up"
+    },
+    {
+      "id": "47sktrmz218f",
+      "name": "Elasticsearch Availability",
+      "group_id": "89j7x56j3kl2",
+      "status": "up"
+    },
+    {
+      "id": "ny0cz1xxgxm2",
+      "name": "Elasticsearch Availability",
+      "group_id": "kvkm0cy7mwlh",
+      "status": "up"
+    },
+    {
+      "id": "fxkdvkxfppq1",
+      "name": "Elasticsearch Availability",
+      "group_id": "8msqd4g6b03y",
+      "status": "up"
+    },
+    {
+      "id": "pwvggp6mnqlj",
+      "name": "Elasticsearch Availability",
+      "group_id": "140ttbr26mc9",
+      "status": "up"
+    },
+    {
+      "id": "m8vd47zsn1gc",
+      "name": "Elasticsearch Availability",
+      "group_id": "clk9m327zhvn",
+      "status": "up"
+    },
+    {
+      "id": "887hfkpyytgp",
+      "name": "Elasticsearch Availability",
+      "group_id": "x0s8gythhpsk",
+      "status": "up"
+    },
+    {
+      "id": "c53hnrhw21gk",
+      "name": "Elasticsearch Availability",
+      "group_id": "q099xmjjrl4j",
+      "status": "up"
+    },
+    {
+      "id": "3ynds0g0j22d",
+      "name": "Elasticsearch Availability",
+      "group_id": "w32r2ygqr3fw",
+      "status": "up"
+    },
+    {
+      "id": "7pbpld6rgvxf",
+      "name": "Elasticsearch Availability",
+      "group_id": "nm44tpwhrd0h",
+      "status": "up"
+    },
+    {
+      "id": "wlrcpz34c0t5",
+      "name": "Elasticsearch Availability",
+      "group_id": "fqxd4m2x0yhj",
+      "status": "up"
+    },
+    {
+      "id": "hz9ngxvbhlw9",
+      "name": "Elasticsearch Availability",
+      "group_id": "2zd8kpl9ntl7",
+      "status": "up"
+    },
+    {
+      "id": "yfm7x3g15976",
+      "name": "Elasticsearch Availability",
+      "group_id": "kz9q2w7xnq5f",
+      "status": "up"
+    },
+    {
+      "id": "h2d4v0tfvxhx",
+      "name": "Elasticsearch Availability",
+      "group_id": "gpvx6gpl3pjj",
+      "status": "up"
+    },
+    {
+      "id": "6hf59n3tnz46",
+      "name": "Elasticsearch Availability",
+      "group_id": "x2qnbsjqyshl",
+      "status": "up"
+    },
+    {
+      "id": "bbkvztzdrttv",
+      "name": "Elasticsearch Availability",
+      "group_id": "h0fpys47wrdm",
+      "status": "up"
+    },
+    {
+      "id": "py8bx932m9n0",
+      "name": "Elasticsearch Availability",
+      "group_id": "2zcczqm5gpdn",
+      "status": "up"
+    },
+    {
+      "id": "4jfy940tkk8h",
+      "name": "Elasticsearch Availability",
+      "group_id": "skbrj6dcnh7q",
+      "status": "up"
+    },
+    {
+      "id": "2dtz8n68vy3j",
+      "name": "Elasticsearch Availability",
+      "group_id": "7y45rpvybfvl",
+      "status": "up"
+    },
+    {
+      "id": "t53srf9vmnvy",
+      "name": "Fleet Availability",
+      "group_id": "jgdjrmzztqym",
+      "status": "up"
+    },
+    {
+      "id": "x3cnm9ckhnx5",
+      "name": "Elastic Maps Service",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "lfqbvrdczvgp",
+      "name": "Elasticsearch connectivity: GCP asia-northeast1",
+      "group_id": "vhz72mjnzrw1",
+      "status": "up"
+    },
+    {
+      "id": "j632146dmfnl",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP us-west1",
+      "group_id": "19cwgcpx10wg",
+      "status": "up"
+    },
+    {
+      "id": "p92ypm7grx2t",
+      "name": "GCP Infrastructure health: europe-west1",
+      "group_id": "kgwy73zypxc5",
+      "status": "up"
+    },
+    {
+      "id": "0nclk56pr13l",
+      "name": "Deployment snapshots: AWS ap-southeast-1",
+      "group_id": "dl8pdyf9hpc3",
+      "status": "up"
+    },
+    {
+      "id": "l95qxy9bg8m6",
+      "name": "AWS Infrastructure health: us-west-1",
+      "group_id": "z20zlfbt11k5",
+      "status": "up"
+    },
+    {
+      "id": "s3s8wg6nwys0",
+      "name": "GCP Infrastructure health: europe-west2",
+      "group_id": "gpqn5cgf2bcx",
+      "status": "up"
+    },
+    {
+      "id": "drhh6w88433k",
+      "name": "APM connectivity: GCP australia-southeast1",
+      "group_id": "bny8ljsgc5g7",
+      "status": "up"
+    },
+    {
+      "id": "d7wryh0cytmt",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): Azure azure-eastus2",
+      "group_id": "3gm2hz8rd9jz",
+      "status": "up"
+    },
+    {
+      "id": "kqnmnzfky9qy",
+      "name": "Deployment hosts: Azure azure-southeastasia",
+      "group_id": "18w75m750982",
+      "status": "up"
+    },
+    {
+      "id": "szr111pyzzb0",
+      "name": "Azure Infrastructure health: azure-westus2",
+      "group_id": "3b7nkqg8ts6w",
+      "status": "up"
+    },
+    {
+      "id": "5g8k94g9nk19",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP northamerica-northeast1",
+      "group_id": "3jfsgdcm37wt",
+      "status": "up"
+    },
+    {
+      "id": "0y39z4wqbpqf",
+      "name": "Kibana connectivity: GCP asia-south1",
+      "group_id": "f8y8gkk4b5hp",
+      "status": "up"
+    },
+    {
+      "id": "b4h8kpbn0l3k",
+      "name": "GCP Infrastructure health: southamerica-east1",
+      "group_id": "8bz7ck0ddyyz",
+      "status": "up"
+    },
+    {
+      "id": "fqt9cyddccnn",
+      "name": "APM connectivity: Azure azure-uksouth",
+      "group_id": "7q4ck6x1dnsl",
+      "status": "up"
+    },
+    {
+      "id": "xvjvhn2wjlg7",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP asia-east1",
+      "group_id": "5gx0hy6jx178",
+      "status": "up"
+    },
+    {
+      "id": "62x2f1fvyb3l",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP europe-west4",
+      "group_id": "48rftmtb05xj",
+      "status": "up"
+    },
+    {
+      "id": "jpb9t7b3r183",
+      "name": "APM connectivity: AWS ap-northeast-2",
+      "group_id": "wyw3g4wg2fyl",
+      "status": "up"
+    },
+    {
+      "id": "hryg66rf8l91",
+      "name": "Kibana connectivity: AWS eu-west-3",
+      "group_id": "91nhznd6y26z",
+      "status": "up"
+    },
+    {
+      "id": "26xnwp5mdy97",
+      "name": "APM connectivity: AWS ap-south-1",
+      "group_id": "3x774tkjqy2q",
+      "status": "up"
+    },
+    {
+      "id": "9t3dlpp8dwsb",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS us-east-2",
+      "group_id": "08rggr481pzg",
+      "status": "up"
+    },
+    {
+      "id": "n25c93007cwj",
+      "name": "AWS Infrastructure health: ca-central-1",
+      "group_id": "t388kp18fmbc",
+      "status": "up"
+    },
+    {
+      "id": "hvw78vq84yn6",
+      "name": "Kibana connectivity: Azure azure-eastus",
+      "group_id": "l4m1ws1gvs6f",
+      "status": "up"
+    },
+    {
+      "id": "y51y6b7sxbf4",
+      "name": "Azure Infrastructure health: azure-northeurope",
+      "group_id": "11ptzg92kfdb",
+      "status": "up"
+    },
+    {
+      "id": "nvzn9bg82190",
+      "name": "Kibana connectivity: Azure azure-southcentralus",
+      "group_id": "99lnf5ts8nmg",
+      "status": "up"
+    },
+    {
+      "id": "f8rc6dktkq13",
+      "name": "APM connectivity: GCP asia-northeast3",
+      "group_id": "f98mb8flhr56",
+      "status": "up"
+    },
+    {
+      "id": "7qc36d1x3yyh",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS me-south-1",
+      "group_id": "k2f3mbxddm2t",
+      "status": "down"
+    },
+    {
+      "id": "3mtkty1n2h8j",
+      "name": "Elasticsearch connectivity: Azure azure-canadacentral",
+      "group_id": "0d3hyh1c46rj",
+      "status": "up"
+    },
+    {
+      "id": "wf32bkvvrys4",
+      "name": "Azure Infrastructure health: azure-brazilsouth",
+      "group_id": "jpwqltcngxl5",
+      "status": "up"
+    },
+    {
+      "id": "bzdxft9djh97",
+      "name": "Asia/Pacific - Singapore",
+      "group_id": "pcc6z9tr8hs4",
+      "status": "up"
+    },
+    {
+      "id": "lv9vjpm0qbt9",
+      "name": "Elasticsearch connectivity: GCP me-west1",
+      "group_id": "0ckb9j2nm1rh",
+      "status": "up"
+    },
+    {
+      "id": "w1mx13m74wq1",
+      "name": "APM connectivity: AWS eu-north-1",
+      "group_id": "513887r2w0tx",
+      "status": "up"
+    },
+    {
+      "id": "kx4ggf120db7",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP europe-west9",
+      "group_id": "6tmkz4cf4x1p",
+      "status": "up"
+    },
+    {
+      "id": "dl1rb24h01qg",
+      "name": "APM connectivity: GCP asia-southeast2",
+      "group_id": "2hm3vf5c2bhp",
+      "status": "up"
+    },
+    {
+      "id": "pg7q889cnb3q",
+      "name": "Kibana Availability",
+      "group_id": "q4q02pnkgjs7",
+      "status": "up"
+    },
+    {
+      "id": "12h5q80q282r",
+      "name": "Kibana Availability",
+      "group_id": "pvt8562mhjh4",
+      "status": "up"
+    },
+    {
+      "id": "23f42tfp1dk9",
+      "name": "Kibana Availability",
+      "group_id": "24t9fv9x8tnc",
+      "status": "up"
+    },
+    {
+      "id": "mnwthfcdrxwc",
+      "name": "Kibana Availability",
+      "group_id": "py6njrdstwv8",
+      "status": "up"
+    },
+    {
+      "id": "t98w2m4z5bl7",
+      "name": "Kibana Availability",
+      "group_id": "03t8hg2g8h6h",
+      "status": "up"
+    },
+    {
+      "id": "p91001zg9m4p",
+      "name": "Kibana Availability",
+      "group_id": "8wnmdkxb97q8",
+      "status": "up"
+    },
+    {
+      "id": "zjr87ffr9bq1",
+      "name": "Kibana Availability",
+      "group_id": "n6gbvlvymnsp",
+      "status": "up"
+    },
+    {
+      "id": "59sqbmjwqytz",
+      "name": "Kibana Availability",
+      "group_id": "nl02qhcn3g0v",
+      "status": "up"
+    },
+    {
+      "id": "lrvmp38b06fj",
+      "name": "Kibana Availability",
+      "group_id": "y1r34m9s44fc",
+      "status": "up"
+    },
+    {
+      "id": "krvx8cl2hng2",
+      "name": "Kibana Availability",
+      "group_id": "b9bhnk643qms",
+      "status": "up"
+    },
+    {
+      "id": "9y0xzqs7vfgc",
+      "name": "Kibana Availability",
+      "group_id": "spcvkjn367y4",
+      "status": "up"
+    },
+    {
+      "id": "xf17nmdg3x0w",
+      "name": "Kibana Availability",
+      "group_id": "j9hbbqmcd07n",
+      "status": "up"
+    },
+    {
+      "id": "wjr2d9xvslp0",
+      "name": "Kibana Availability",
+      "group_id": "89j7x56j3kl2",
+      "status": "up"
+    },
+    {
+      "id": "9v6fnprm7yjt",
+      "name": "Kibana Availability",
+      "group_id": "kvkm0cy7mwlh",
+      "status": "up"
+    },
+    {
+      "id": "42w0s74k1w2c",
+      "name": "Kibana Availability",
+      "group_id": "8msqd4g6b03y",
+      "status": "up"
+    },
+    {
+      "id": "2rzx9bx6t547",
+      "name": "Kibana Availability",
+      "group_id": "140ttbr26mc9",
+      "status": "up"
+    },
+    {
+      "id": "dmjsv3nfqq5c",
+      "name": "Kibana Availability",
+      "group_id": "clk9m327zhvn",
+      "status": "up"
+    },
+    {
+      "id": "bs0d9gh2gn37",
+      "name": "Kibana Availability",
+      "group_id": "x0s8gythhpsk",
+      "status": "up"
+    },
+    {
+      "id": "dmr3sd1vn3d8",
+      "name": "Project orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "hl0xnsyvk5ml",
+      "status": "up"
+    },
+    {
+      "id": "92mblg9tfpth",
+      "name": "Kibana Availability",
+      "group_id": "q099xmjjrl4j",
+      "status": "up"
+    },
+    {
+      "id": "cqgrbc9ldmzz",
+      "name": "Kibana Availability",
+      "group_id": "w32r2ygqr3fw",
+      "status": "up"
+    },
+    {
+      "id": "4gwfqntx1s22",
+      "name": "Kibana Availability",
+      "group_id": "nm44tpwhrd0h",
+      "status": "up"
+    },
+    {
+      "id": "b21670cv6d4k",
+      "name": "Kibana Availability",
+      "group_id": "fqxd4m2x0yhj",
+      "status": "up"
+    },
+    {
+      "id": "3h5g3c9yqtmg",
+      "name": "Kibana Availability",
+      "group_id": "2zd8kpl9ntl7",
+      "status": "up"
+    },
+    {
+      "id": "jpqfrkfs3wdh",
+      "name": "Kibana Availability",
+      "group_id": "kz9q2w7xnq5f",
+      "status": "up"
+    },
+    {
+      "id": "cgmn86flbrs0",
+      "name": "Kibana Availability",
+      "group_id": "gpvx6gpl3pjj",
+      "status": "up"
+    },
+    {
+      "id": "4g8j5hj78xtj",
+      "name": "Kibana Availability",
+      "group_id": "x2qnbsjqyshl",
+      "status": "up"
+    },
+    {
+      "id": "wc3p3z56jc9c",
+      "name": "Kibana Availability",
+      "group_id": "h0fpys47wrdm",
+      "status": "up"
+    },
+    {
+      "id": "3tql8ph40jdz",
+      "name": "Kibana Availability",
+      "group_id": "2zcczqm5gpdn",
+      "status": "up"
+    },
+    {
+      "id": "bf79xlmh86sz",
+      "name": "Kibana Availability",
+      "group_id": "skbrj6dcnh7q",
+      "status": "up"
+    },
+    {
+      "id": "c1pg2c5zh3yf",
+      "name": "Kibana Availability",
+      "group_id": "7y45rpvybfvl",
+      "status": "up"
+    },
+    {
+      "id": "pq5bbc7h629x",
+      "name": "Elasticsearch Availability",
+      "group_id": "jgdjrmzztqym",
+      "status": "up"
+    },
+    {
+      "id": "wvq71hvgtbft",
+      "name": "Heroku",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "q2qj658315fv",
+      "name": "AWS Marketplace",
+      "group_id": "hl0xnsyvk5ml",
+      "status": "up"
+    },
+    {
+      "id": "4xg6bvsqzv5n",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP asia-northeast1",
+      "group_id": "vhz72mjnzrw1",
+      "status": "up"
+    },
+    {
+      "id": "28ltfm20lhvv",
+      "name": "GCP Infrastructure health: us-central1",
+      "group_id": "6yy6b3yxkk8m",
+      "status": "up"
+    },
+    {
+      "id": "q3q1177rc44p",
+      "name": "GCP Infrastructure health: europe-west3",
+      "group_id": "1dj42gfgxjl2",
+      "status": "up"
+    },
+    {
+      "id": "v1wjt1s3cy63",
+      "name": "AWS Infrastructure health: ap-northeast-1",
+      "group_id": "bf2gjylwq6pl",
+      "status": "up"
+    },
+    {
+      "id": "vs4bwlkwkr0t",
+      "name": "AWS Infrastructure health: sa-east-1",
+      "group_id": "w56yq2p5z3gm",
+      "status": "up"
+    },
+    {
+      "id": "rbhh4cmp7xnp",
+      "name": "Kibana connectivity: GCP europe-west2",
+      "group_id": "gpqn5cgf2bcx",
+      "status": "up"
+    },
+    {
+      "id": "67qxct96fqk9",
+      "name": "Kibana connectivity: GCP us-east4",
+      "group_id": "zt6nsn2hb3bb",
+      "status": "up"
+    },
+    {
+      "id": "fq51txvsk233",
+      "name": "APM connectivity: Azure azure-eastus2",
+      "group_id": "3gm2hz8rd9jz",
+      "status": "up"
+    },
+    {
+      "id": "h74n63c3nm04",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): Azure azure-westeurope",
+      "group_id": "jqp8rd87qg3r",
+      "status": "up"
+    },
+    {
+      "id": "5974z692ybzh",
+      "name": "APM connectivity: Azure azure-westus2",
+      "group_id": "3b7nkqg8ts6w",
+      "status": "up"
+    },
+    {
+      "id": "8kd0rp7xlt2g",
+      "name": "GCP Infrastructure health: northamerica-northeast1",
+      "group_id": "3jfsgdcm37wt",
+      "status": "up"
+    },
+    {
+      "id": "s69fk6lmnrf7",
+      "name": "Azure Infrastructure health: azure-japaneast",
+      "group_id": "97mdt63fhb5y",
+      "status": "up"
+    },
+    {
+      "id": "j4x017mfb2qf",
+      "name": "APM connectivity: GCP asia-southeast1",
+      "group_id": "41ss5m88rpb1",
+      "status": "up"
+    },
+    {
+      "id": "zr29xxfbfhs5",
+      "name": "Kibana connectivity: GCP asia-east1",
+      "group_id": "5gx0hy6jx178",
+      "status": "up"
+    },
+    {
+      "id": "1szfsxyy2h3d",
+      "name": "APM connectivity: GCP europe-north1",
+      "group_id": "51ssnvn9c7xp",
+      "status": "up"
+    },
+    {
+      "id": "qftlz6h073xq",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS eu-west-3",
+      "group_id": "91nhznd6y26z",
+      "status": "up"
+    },
+    {
+      "id": "yz1rk8qq2f13",
+      "name": "Elasticsearch connectivity: Azure azure-centralus",
+      "group_id": "rncnvd1yb6kb",
+      "status": "up"
+    },
+    {
+      "id": "myn71vxtknr2",
+      "name": "Kibana connectivity: Azure azure-australiaeast",
+      "group_id": "pcmd1xlf0y9h",
+      "status": "up"
+    },
+    {
+      "id": "4cct1z5vvsfl",
+      "name": "AWS Infrastructure health: ap-east-1",
+      "group_id": "rfghy568t0w5",
+      "status": "up"
+    },
+    {
+      "id": "1ky66qsgf41d",
+      "name": "AWS Infrastructure health: af-south-1",
+      "group_id": "p4djt4v4xs3p",
+      "status": "up"
+    },
+    {
+      "id": "mjfdv3n2nbq4",
+      "name": "Europe - Germany",
+      "group_id": "pcc6z9tr8hs4",
+      "status": "up"
+    },
+    {
+      "id": "h01zdqvfx761",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP asia-southeast2",
+      "group_id": "2hm3vf5c2bhp",
+      "status": "up"
+    },
+    {
+      "id": "qz9vw7d4f5fp",
+      "name": "Fleet Availability",
+      "group_id": "7y45rpvybfvl",
+      "status": "up"
+    },
+    {
+      "id": "c2g6l8p3p03w",
+      "name": "Managed Inputs",
+      "group_id": "jgdjrmzztqym",
+      "status": "up"
+    },
+    {
+      "id": "7j83wk411bj7",
+      "name": "GCP Infrastructure health: asia-northeast1",
+      "group_id": "vhz72mjnzrw1",
+      "status": "up"
+    },
+    {
+      "id": "p3k3lpbs4s2v",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS ap-southeast-2",
+      "group_id": "mfzcpgk5jk63",
+      "status": "up"
+    },
+    {
+      "id": "9fdlbns6jr4m",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS us-west-2",
+      "group_id": "4v71fnycqb40",
+      "status": "up"
+    },
+    {
+      "id": "wx6db98drwkl",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS us-west-1",
+      "group_id": "z20zlfbt11k5",
+      "status": "up"
+    },
+    {
+      "id": "x5kmr55jfz40",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS eu-west-2",
+      "group_id": "ln2xlkrf38zk",
+      "status": "up"
+    },
+    {
+      "id": "cxhyc0z39wfc",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP us-east4",
+      "group_id": "zt6nsn2hb3bb",
+      "status": "up"
+    },
+    {
+      "id": "705y730wt28b",
+      "name": "APM connectivity: Azure azure-westeurope",
+      "group_id": "jqp8rd87qg3r",
+      "status": "up"
+    },
+    {
+      "id": "s8hq9k6crw0b",
+      "name": "Kibana connectivity: GCP northamerica-northeast1",
+      "group_id": "3jfsgdcm37wt",
+      "status": "up"
+    },
+    {
+      "id": "vchk1p2nvc9z",
+      "name": "APM connectivity: GCP asia-south1",
+      "group_id": "f8y8gkk4b5hp",
+      "status": "up"
+    },
+    {
+      "id": "k6zz0d59t0fb",
+      "name": "Kibana connectivity: Azure azure-uksouth",
+      "group_id": "7q4ck6x1dnsl",
+      "status": "up"
+    },
+    {
+      "id": "mnds6rjc6rz7",
+      "name": "Elasticsearch connectivity: GCP asia-east1",
+      "group_id": "5gx0hy6jx178",
+      "status": "up"
+    },
+    {
+      "id": "04xw7x4qsydq",
+      "name": "Elasticsearch connectivity: GCP europe-west4",
+      "group_id": "48rftmtb05xj",
+      "status": "up"
+    },
+    {
+      "id": "0y2n5gvt0wll",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS ap-northeast-2",
+      "group_id": "wyw3g4wg2fyl",
+      "status": "up"
+    },
+    {
+      "id": "qpxw4f3psvhb",
+      "name": "APM connectivity: AWS eu-west-3",
+      "group_id": "91nhznd6y26z",
+      "status": "up"
+    },
+    {
+      "id": "k2g1k9t4fk1j",
+      "name": "APM connectivity: Azure azure-centralus",
+      "group_id": "rncnvd1yb6kb",
+      "status": "up"
+    },
+    {
+      "id": "p3gmpb9xdb81",
+      "name": "Kibana connectivity: AWS ap-south-1",
+      "group_id": "3x774tkjqy2q",
+      "status": "up"
+    },
+    {
+      "id": "hcfbvq3l54cw",
+      "name": "Azure Marketplace",
+      "group_id": "hl0xnsyvk5ml",
+      "status": "up"
+    },
+    {
+      "id": "5kyjmtzvqmmd",
+      "name": "APM connectivity: AWS us-east-2",
+      "group_id": "08rggr481pzg",
+      "status": "up"
+    },
+    {
+      "id": "rwbxlf77cnll",
+      "name": "GCP Infrastructure health: asia-northeast3",
+      "group_id": "f98mb8flhr56",
+      "status": "up"
+    },
+    {
+      "id": "lbk29y6gny91",
+      "name": "Elasticsearch connectivity: AWS af-south-1",
+      "group_id": "p4djt4v4xs3p",
+      "status": "up"
+    },
+    {
+      "id": "pq83vpv7fy67",
+      "name": "APM connectivity: AWS eu-south-1",
+      "group_id": "px1x3pn1m41y",
+      "status": "up"
+    },
+    {
+      "id": "ctqq8vyzgxnm",
+      "name": "Elasticsearch connectivity: Azure azure-southafricanorth",
+      "group_id": "5knsshh2t0y6",
+      "status": "up"
+    },
+    {
+      "id": "3h8bh87d6zy6",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): Azure azure-brazilsouth",
+      "group_id": "jpwqltcngxl5",
+      "status": "up"
+    },
+    {
+      "id": "zh2wznzmxbql",
+      "name": "Europe - United Kingdom",
+      "group_id": "pcc6z9tr8hs4",
+      "status": "up"
+    },
+    {
+      "id": "nqsbgx70t19h",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS eu-central-2",
+      "group_id": "w403vhxg3ts8",
+      "status": "up"
+    },
+    {
+      "id": "q2hzjshnwhcw",
+      "name": "Elasticsearch connectivity: GCP europe-west9",
+      "group_id": "6tmkz4cf4x1p",
+      "status": "up"
+    },
+    {
+      "id": "4qf5gdkyd3dv",
+      "name": "Kibana connectivity: GCP asia-southeast2",
+      "group_id": "2hm3vf5c2bhp",
+      "status": "up"
+    },
+    {
+      "id": "pzpgltxw81gp",
+      "name": "Fleet Availability",
+      "group_id": "q099xmjjrl4j",
+      "status": "up"
+    },
+    {
+      "id": "xk1y75f4l3j4",
+      "name": "Fleet Availability",
+      "group_id": "w32r2ygqr3fw",
+      "status": "up"
+    },
+    {
+      "id": "p0brkyryz4cd",
+      "name": "Fleet Availability",
+      "group_id": "nm44tpwhrd0h",
+      "status": "up"
+    },
+    {
+      "id": "fj8qd9l8mbvy",
+      "name": "Fleet Availability",
+      "group_id": "fqxd4m2x0yhj",
+      "status": "up"
+    },
+    {
+      "id": "76wqs1vp34pj",
+      "name": "Fleet Availability",
+      "group_id": "2zd8kpl9ntl7",
+      "status": "up"
+    },
+    {
+      "id": "9d80jzvsqcc6",
+      "name": "Fleet Availability",
+      "group_id": "kz9q2w7xnq5f",
+      "status": "up"
+    },
+    {
+      "id": "0jqpxkfm5l4h",
+      "name": "Fleet Availability",
+      "group_id": "gpvx6gpl3pjj",
+      "status": "up"
+    },
+    {
+      "id": "k827h3mnfwd1",
+      "name": "Fleet Availability",
+      "group_id": "x2qnbsjqyshl",
+      "status": "up"
+    },
+    {
+      "id": "s22xgp1q3hzt",
+      "name": "Fleet Availability",
+      "group_id": "h0fpys47wrdm",
+      "status": "up"
+    },
+    {
+      "id": "57g467cwbfmb",
+      "name": "Fleet Availability",
+      "group_id": "2zcczqm5gpdn",
+      "status": "up"
+    },
+    {
+      "id": "v7g872vfcgfw",
+      "name": "Fleet Availability",
+      "group_id": "skbrj6dcnh7q",
+      "status": "up"
+    },
+    {
+      "id": "n3w2ps60v70s",
+      "name": "Managed Inputs",
+      "group_id": "7y45rpvybfvl",
+      "status": "up"
+    },
+    {
+      "id": "zgcshcp3p28s",
+      "name": "Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "jgdjrmzztqym",
+      "status": "up"
+    },
+    {
+      "id": "mc887yy7r142",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP us-central1",
+      "group_id": "6yy6b3yxkk8m",
+      "status": "up"
+    },
+    {
+      "id": "d5nxgdtnvs2j",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS eu-central-1",
+      "group_id": "521kq7sx14g0",
+      "status": "up"
+    },
+    {
+      "id": "t186b12nrs4c",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP australia-southeast1",
+      "group_id": "bny8ljsgc5g7",
+      "status": "up"
+    },
+    {
+      "id": "2jw5f8klx43h",
+      "name": "Azure Infrastructure health: azure-eastus2",
+      "group_id": "3gm2hz8rd9jz",
+      "status": "up"
+    },
+    {
+      "id": "tw5zf4shs962",
+      "name": "APM connectivity: Azure azure-southeastasia",
+      "group_id": "18w75m750982",
+      "status": "up"
+    },
+    {
+      "id": "cf22mm39npqn",
+      "name": "Elasticsearch connectivity: Azure azure-westeurope",
+      "group_id": "jqp8rd87qg3r",
+      "status": "up"
+    },
+    {
+      "id": "hs3qwhnbsryx",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): Azure azure-westus2",
+      "group_id": "3b7nkqg8ts6w",
+      "status": "up"
+    },
+    {
+      "id": "vlpyxwfnj6n5",
+      "name": "APM connectivity: Azure azure-japaneast",
+      "group_id": "97mdt63fhb5y",
+      "status": "up"
+    },
+    {
+      "id": "y935pnx3c5q6",
+      "name": "Kibana connectivity: GCP us-east1",
+      "group_id": "h2l73ks4x733",
+      "status": "up"
+    },
+    {
+      "id": "khftgy9wk65y",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP asia-southeast1",
+      "group_id": "41ss5m88rpb1",
+      "status": "up"
+    },
+    {
+      "id": "5l8pxgjm831h",
+      "name": "Azure Infrastructure health: azure-uksouth",
+      "group_id": "7q4ck6x1dnsl",
+      "status": "up"
+    },
+    {
+      "id": "852sb5xrxcbq",
+      "name": "GCP Infrastructure health: asia-east1",
+      "group_id": "5gx0hy6jx178",
+      "status": "up"
+    },
+    {
+      "id": "q3fdtpqn6zqy",
+      "name": "GCP Infrastructure health: europe-north1",
+      "group_id": "51ssnvn9c7xp",
+      "status": "up"
+    },
+    {
+      "id": "1vt52mkcmmn8",
+      "name": "Elasticsearch connectivity: AWS ap-northeast-2",
+      "group_id": "wyw3g4wg2fyl",
+      "status": "up"
+    },
+    {
+      "id": "zwfnk04g55bb",
+      "name": "GCP Marketplace",
+      "group_id": "hl0xnsyvk5ml",
+      "status": "up"
+    },
+    {
+      "id": "pryqhcbhk2p7",
+      "name": "APM connectivity: AWS ap-east-1",
+      "group_id": "rfghy568t0w5",
+      "status": "up"
+    },
+    {
+      "id": "1pvjwrrrj5qz",
+      "name": "Kibana connectivity: AWS us-east-2",
+      "group_id": "08rggr481pzg",
+      "status": "up"
+    },
+    {
+      "id": "qjl58z53dl9c",
+      "name": "Elasticsearch connectivity: AWS ca-central-1",
+      "group_id": "t388kp18fmbc",
+      "status": "up"
+    },
+    {
+      "id": "qjp61djyp7j4",
+      "name": "APM connectivity: Azure azure-eastus",
+      "group_id": "l4m1ws1gvs6f",
+      "status": "up"
+    },
+    {
+      "id": "96jg5ktsm34b",
+      "name": "Elasticsearch connectivity: Azure azure-southcentralus",
+      "group_id": "99lnf5ts8nmg",
+      "status": "up"
+    },
+    {
+      "id": "pxbbljx1r0j6",
+      "name": "Kibana connectivity: Azure azure-francecentral",
+      "group_id": "43y8w1v036sy",
+      "status": "up"
+    },
+    {
+      "id": "tfhggchk7vlr",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP asia-northeast3",
+      "group_id": "f98mb8flhr56",
+      "status": "up"
+    },
+    {
+      "id": "xxvsz212ntb6",
+      "name": "APM connectivity: Azure azure-centralindia",
+      "group_id": "fp9hhtx5zq53",
+      "status": "up"
+    },
+    {
+      "id": "m3692z3x3k5x",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): Azure azure-southafricanorth",
+      "group_id": "5knsshh2t0y6",
+      "status": "up"
+    },
+    {
+      "id": "9hrp00dr04dq",
+      "name": "North America - Canada East",
+      "group_id": "pcc6z9tr8hs4",
+      "status": "up"
+    },
+    {
+      "id": "jbbjzvl0f7k7",
+      "name": "Kibana connectivity: AWS eu-central-2",
+      "group_id": "w403vhxg3ts8",
+      "status": "up"
+    },
+    {
+      "id": "06bm023pfxl9",
+      "name": "Elasticsearch connectivity: GCP asia-southeast2",
+      "group_id": "2hm3vf5c2bhp",
+      "status": "up"
+    },
+    {
+      "id": "5rd07s0cdp0f",
+      "name": "Fleet Availability",
+      "group_id": "q4q02pnkgjs7",
+      "status": "up"
+    },
+    {
+      "id": "yxpr2ym8fbp7",
+      "name": "Fleet Availability",
+      "group_id": "pvt8562mhjh4",
+      "status": "up"
+    },
+    {
+      "id": "yxw3d3blv9tc",
+      "name": "Fleet Availability",
+      "group_id": "24t9fv9x8tnc",
+      "status": "up"
+    },
+    {
+      "id": "tfp23vqpjs1q",
+      "name": "Fleet Availability",
+      "group_id": "py6njrdstwv8",
+      "status": "up"
+    },
+    {
+      "id": "drq9js5g28gp",
+      "name": "Fleet Availability",
+      "group_id": "03t8hg2g8h6h",
+      "status": "up"
+    },
+    {
+      "id": "18h6z4skp60s",
+      "name": "Fleet Availability",
+      "group_id": "8wnmdkxb97q8",
+      "status": "up"
+    },
+    {
+      "id": "qrk8rvsypccq",
+      "name": "Fleet Availability",
+      "group_id": "n6gbvlvymnsp",
+      "status": "up"
+    },
+    {
+      "id": "8vv596fj2t0h",
+      "name": "Fleet Availability",
+      "group_id": "nl02qhcn3g0v",
+      "status": "up"
+    },
+    {
+      "id": "c4x0nfzy3h80",
+      "name": "Fleet Availability",
+      "group_id": "y1r34m9s44fc",
+      "status": "up"
+    },
+    {
+      "id": "jhpyv33mvhfq",
+      "name": "Fleet Availability",
+      "group_id": "b9bhnk643qms",
+      "status": "up"
+    },
+    {
+      "id": "g98xkxb5665l",
+      "name": "Fleet Availability",
+      "group_id": "spcvkjn367y4",
+      "status": "up"
+    },
+    {
+      "id": "cjwg4ryh5xhm",
+      "name": "Fleet Availability",
+      "group_id": "j9hbbqmcd07n",
+      "status": "up"
+    },
+    {
+      "id": "5lshzfwbhd2m",
+      "name": "Fleet Availability",
+      "group_id": "89j7x56j3kl2",
+      "status": "up"
+    },
+    {
+      "id": "q88jkzjsysg5",
+      "name": "Fleet Availability",
+      "group_id": "kvkm0cy7mwlh",
+      "status": "up"
+    },
+    {
+      "id": "59k9pz4tvwql",
+      "name": "Fleet Availability",
+      "group_id": "8msqd4g6b03y",
+      "status": "up"
+    },
+    {
+      "id": "bmszskhgtyb8",
+      "name": "Fleet Availability",
+      "group_id": "140ttbr26mc9",
+      "status": "up"
+    },
+    {
+      "id": "h4tgk8nrg5cp",
+      "name": "Fleet Availability",
+      "group_id": "clk9m327zhvn",
+      "status": "up"
+    },
+    {
+      "id": "xcr2dlly2chq",
+      "name": "Fleet Availability",
+      "group_id": "x0s8gythhpsk",
+      "status": "up"
+    },
+    {
+      "id": "d5l11k10xwbb",
+      "name": "Managed Inputs",
+      "group_id": "q099xmjjrl4j",
+      "status": "up"
+    },
+    {
+      "id": "s55t501jhwlr",
+      "name": "Managed Inputs",
+      "group_id": "w32r2ygqr3fw",
+      "status": "up"
+    },
+    {
+      "id": "h9mrg3gt16q2",
+      "name": "Managed Inputs",
+      "group_id": "nm44tpwhrd0h",
+      "status": "up"
+    },
+    {
+      "id": "bs6w4460kzq5",
+      "name": "Managed Inputs",
+      "group_id": "fqxd4m2x0yhj",
+      "status": "up"
+    },
+    {
+      "id": "96w0mxz800ld",
+      "name": "Managed Inputs",
+      "group_id": "2zd8kpl9ntl7",
+      "status": "up"
+    },
+    {
+      "id": "vlzhbgj063x1",
+      "name": "Managed Inputs",
+      "group_id": "kz9q2w7xnq5f",
+      "status": "up"
+    },
+    {
+      "id": "84q6qgzwtppy",
+      "name": "Managed Inputs",
+      "group_id": "gpvx6gpl3pjj",
+      "status": "up"
+    },
+    {
+      "id": "nyb4vxrylxj3",
+      "name": "Managed Inputs",
+      "group_id": "x2qnbsjqyshl",
+      "status": "up"
+    },
+    {
+      "id": "lh6scypmrn6x",
+      "name": "Managed Inputs",
+      "group_id": "h0fpys47wrdm",
+      "status": "up"
+    },
+    {
+      "id": "zxfsdqcv3wyp",
+      "name": "Managed Inputs",
+      "group_id": "2zcczqm5gpdn",
+      "status": "up"
+    },
+    {
+      "id": "7m6hb8shp97n",
+      "name": "Managed Inputs",
+      "group_id": "skbrj6dcnh7q",
+      "status": "up"
+    },
+    {
+      "id": "q0z11tz3nd8p",
+      "name": "Elasticsearch connectivity: AWS ap-northeast-1",
+      "group_id": "bf2gjylwq6pl",
+      "status": "up"
+    },
+    {
+      "id": "93wwkw2x29y1",
+      "name": "Elasticsearch connectivity: GCP europe-west3",
+      "group_id": "1dj42gfgxjl2",
+      "status": "up"
+    },
+    {
+      "id": "mfdstzq8lt9j",
+      "name": "Deployment hosts: AWS ap-southeast-1",
+      "group_id": "dl8pdyf9hpc3",
+      "status": "up"
+    },
+    {
+      "id": "45ph5gs34yl5",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS sa-east-1",
+      "group_id": "w56yq2p5z3gm",
+      "status": "up"
+    },
+    {
+      "id": "4l4jrlk6x1yk",
+      "name": "AWS Infrastructure health: us-west-2",
+      "group_id": "4v71fnycqb40",
+      "status": "up"
+    },
+    {
+      "id": "ddnwsm4blfm6",
+      "name": "Kibana connectivity: AWS eu-central-1",
+      "group_id": "521kq7sx14g0",
+      "status": "up"
+    },
+    {
+      "id": "37xdnnn7vq4j",
+      "name": "GCP Infrastructure health: australia-southeast1",
+      "group_id": "bny8ljsgc5g7",
+      "status": "up"
+    },
+    {
+      "id": "kxwyq8739d13",
+      "name": "Elasticsearch connectivity: GCP europe-west2",
+      "group_id": "gpqn5cgf2bcx",
+      "status": "up"
+    },
+    {
+      "id": "nbbq4p29lygx",
+      "name": "Kibana connectivity: Azure azure-eastus2",
+      "group_id": "3gm2hz8rd9jz",
+      "status": "up"
+    },
+    {
+      "id": "tskwgdvp0m5z",
+      "name": "Kibana connectivity: Azure azure-southeastasia",
+      "group_id": "18w75m750982",
+      "status": "up"
+    },
+    {
+      "id": "hv2k0vl6qmxp",
+      "name": "Kibana connectivity: Azure azure-westeurope",
+      "group_id": "jqp8rd87qg3r",
+      "status": "up"
+    },
+    {
+      "id": "537l3yv3hbz5",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP asia-south1",
+      "group_id": "f8y8gkk4b5hp",
+      "status": "up"
+    },
+    {
+      "id": "559f4hhggfzg",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): Azure azure-japaneast",
+      "group_id": "97mdt63fhb5y",
+      "status": "up"
+    },
+    {
+      "id": "29tbnlnmj2cd",
+      "name": "Kibana connectivity: GCP southamerica-east1",
+      "group_id": "8bz7ck0ddyyz",
+      "status": "up"
+    },
+    {
+      "id": "xvy2n9g8z3js",
+      "name": "GCP Infrastructure health: us-east1",
+      "group_id": "h2l73ks4x733",
+      "status": "up"
+    },
+    {
+      "id": "czrwrr8y09pf",
+      "name": "Elasticsearch connectivity: GCP asia-southeast1",
+      "group_id": "41ss5m88rpb1",
+      "status": "up"
+    },
+    {
+      "id": "clxgpsq21szk",
+      "name": "Elasticsearch connectivity: Azure azure-uksouth",
+      "group_id": "7q4ck6x1dnsl",
+      "status": "up"
+    },
+    {
+      "id": "wpjsy9tcqq69",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP europe-north1",
+      "group_id": "51ssnvn9c7xp",
+      "status": "up"
+    },
+    {
+      "id": "gv9ftr8jl7wq",
+      "name": "Kibana connectivity: GCP europe-west4",
+      "group_id": "48rftmtb05xj",
+      "status": "up"
+    },
+    {
+      "id": "wyvhvj910cg8",
+      "name": "Kibana connectivity: AWS ap-northeast-2",
+      "group_id": "wyw3g4wg2fyl",
+      "status": "up"
+    },
+    {
+      "id": "vzz7xr3fq3b0",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): Azure azure-centralus",
+      "group_id": "rncnvd1yb6kb",
+      "status": "up"
+    },
+    {
+      "id": "tjwrpn51qgyb",
+      "name": "Azure Infrastructure health: azure-australiaeast",
+      "group_id": "pcmd1xlf0y9h",
+      "status": "up"
+    },
+    {
+      "id": "tgf985bgqz7k",
+      "name": "Elasticsearch connectivity: AWS ap-east-1",
+      "group_id": "rfghy568t0w5",
+      "status": "up"
+    },
+    {
+      "id": "2pg63wpmr3gt",
+      "name": "Elasticsearch connectivity: AWS us-east-2",
+      "group_id": "08rggr481pzg",
+      "status": "up"
+    },
+    {
+      "id": "wdk3y1wg90mt",
+      "name": "Azure Infrastructure health: azure-eastus",
+      "group_id": "l4m1ws1gvs6f",
+      "status": "up"
+    },
+    {
+      "id": "j424zjy2d5rm",
+      "name": "Kibana connectivity: Azure azure-northeurope",
+      "group_id": "11ptzg92kfdb",
+      "status": "up"
+    },
+    {
+      "id": "fn78ctm5r7kw",
+      "name": "Azure Infrastructure health: azure-southcentralus",
+      "group_id": "99lnf5ts8nmg",
+      "status": "up"
+    },
+    {
+      "id": "5l8tnxml1n64",
+      "name": "Support portal",
+      "group_id": "hl0xnsyvk5ml",
+      "status": "up"
+    },
+    {
+      "id": "7pfdr0sp7np2",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): Azure azure-francecentral",
+      "group_id": "43y8w1v036sy",
+      "status": "up"
+    },
+    {
+      "id": "k4g06kw7kxwt",
+      "name": "APM connectivity: AWS me-south-1",
+      "group_id": "k2f3mbxddm2t",
+      "status": "down"
+    },
+    {
+      "id": "cfbm7rjv5p0q",
+      "name": "Azure Infrastructure health: azure-southafricanorth",
+      "group_id": "5knsshh2t0y6",
+      "status": "up"
+    },
+    {
+      "id": "tnmzsb5z1xx8",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): Azure azure-canadacentral",
+      "group_id": "0d3hyh1c46rj",
+      "status": "up"
+    },
+    {
+      "id": "vs7xqkzs8lj8",
+      "name": "North America - US East",
+      "group_id": "pcc6z9tr8hs4",
+      "status": "up"
+    },
+    {
+      "id": "gvc1wgwbg7mj",
+      "name": "Elasticsearch connectivity: AWS eu-central-2",
+      "group_id": "w403vhxg3ts8",
+      "status": "up"
+    },
+    {
+      "id": "rkbrfmkh3y8c",
+      "name": "Kibana connectivity: AWS eu-north-1",
+      "group_id": "513887r2w0tx",
+      "status": "up"
+    },
+    {
+      "id": "kthwj90rhrc7",
+      "name": "Managed Inputs",
+      "group_id": "q4q02pnkgjs7",
+      "status": "up"
+    },
+    {
+      "id": "xpj1gz3nctc4",
+      "name": "Managed Inputs",
+      "group_id": "pvt8562mhjh4",
+      "status": "up"
+    },
+    {
+      "id": "q5pb09h97ffd",
+      "name": "Managed Inputs",
+      "group_id": "24t9fv9x8tnc",
+      "status": "up"
+    },
+    {
+      "id": "vq580zfz8lng",
+      "name": "Managed Inputs",
+      "group_id": "py6njrdstwv8",
+      "status": "up"
+    },
+    {
+      "id": "2tlc7r555z8r",
+      "name": "Managed Inputs",
+      "group_id": "03t8hg2g8h6h",
+      "status": "up"
+    },
+    {
+      "id": "j9hzhkxgkf19",
+      "name": "Managed Inputs",
+      "group_id": "8wnmdkxb97q8",
+      "status": "up"
+    },
+    {
+      "id": "r003vpcwn2pl",
+      "name": "Managed Inputs",
+      "group_id": "n6gbvlvymnsp",
+      "status": "up"
+    },
+    {
+      "id": "3xpdk83jrd3k",
+      "name": "Managed Inputs",
+      "group_id": "nl02qhcn3g0v",
+      "status": "up"
+    },
+    {
+      "id": "4sxsy329zbn3",
+      "name": "Managed Inputs",
+      "group_id": "y1r34m9s44fc",
+      "status": "up"
+    },
+    {
+      "id": "gl2pc0t6zcg1",
+      "name": "Managed Inputs",
+      "group_id": "b9bhnk643qms",
+      "status": "up"
+    },
+    {
+      "id": "1c182hlm5xvn",
+      "name": "Managed Inputs",
+      "group_id": "spcvkjn367y4",
+      "status": "up"
+    },
+    {
+      "id": "c0sn46wpn2s0",
+      "name": "Managed Inputs",
+      "group_id": "j9hbbqmcd07n",
+      "status": "up"
+    },
+    {
+      "id": "mk12pcmmlmpm",
+      "name": "Managed Inputs",
+      "group_id": "89j7x56j3kl2",
+      "status": "up"
+    },
+    {
+      "id": "51sj66kf1xjd",
+      "name": "Managed Inputs",
+      "group_id": "kvkm0cy7mwlh",
+      "status": "up"
+    },
+    {
+      "id": "70nb4shnj55h",
+      "name": "Managed Inputs",
+      "group_id": "8msqd4g6b03y",
+      "status": "up"
+    },
+    {
+      "id": "sssk2hbtl3f1",
+      "name": "Managed Inputs",
+      "group_id": "140ttbr26mc9",
+      "status": "up"
+    },
+    {
+      "id": "z0jj9bqyfrc8",
+      "name": "Managed Inputs",
+      "group_id": "clk9m327zhvn",
+      "status": "up"
+    },
+    {
+      "id": "8djsb4mlqwwn",
+      "name": "Managed Inputs",
+      "group_id": "x0s8gythhpsk",
+      "status": "up"
+    },
+    {
+      "id": "mn0ly5zm438s",
+      "name": "Elasticsearch connectivity: AWS sa-east-1",
+      "group_id": "w56yq2p5z3gm",
+      "status": "up"
+    },
+    {
+      "id": "qpsm6cjdvrvs",
+      "name": "Elasticsearch connectivity: GCP us-central1",
+      "group_id": "6yy6b3yxkk8m",
+      "status": "up"
+    },
+    {
+      "id": "bpwp0m6gs14f",
+      "name": "Elasticsearch connectivity: GCP us-west1",
+      "group_id": "19cwgcpx10wg",
+      "status": "up"
+    },
+    {
+      "id": "3hhtsjd548mn",
+      "name": "Kibana connectivity: GCP europe-west1",
+      "group_id": "kgwy73zypxc5",
+      "status": "up"
+    },
+    {
+      "id": "6wrr4qcgjkl2",
+      "name": "Kibana connectivity: GCP europe-west3",
+      "group_id": "1dj42gfgxjl2",
+      "status": "up"
+    },
+    {
+      "id": "mz5qkyp3rnhw",
+      "name": "Kibana connectivity: AWS ap-northeast-1",
+      "group_id": "bf2gjylwq6pl",
+      "status": "up"
+    },
+    {
+      "id": "yrgnnvtnj1qb",
+      "name": "AWS Infrastructure health: eu-central-1",
+      "group_id": "521kq7sx14g0",
+      "status": "up"
+    },
+    {
+      "id": "155x0h93llzx",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS ap-south-1",
+      "group_id": "3x774tkjqy2q",
+      "status": "up"
+    },
+    {
+      "id": "8ms31f8wn3rz",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS ap-east-1",
+      "group_id": "rfghy568t0w5",
+      "status": "up"
+    },
+    {
+      "id": "ynns9dhhh7pm",
+      "name": "Kibana connectivity: AWS ca-central-1",
+      "group_id": "t388kp18fmbc",
+      "status": "up"
+    },
+    {
+      "id": "84zdrd1g7c3x",
+      "name": "Elasticsearch connectivity: Azure azure-eastus",
+      "group_id": "l4m1ws1gvs6f",
+      "status": "up"
+    },
+    {
+      "id": "0d7fg5c57nc4",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): Azure azure-northeurope",
+      "group_id": "11ptzg92kfdb",
+      "status": "up"
+    },
+    {
+      "id": "ghftnbdr53p3",
+      "name": "APM connectivity: Azure azure-southcentralus",
+      "group_id": "99lnf5ts8nmg",
+      "status": "up"
+    },
+    {
+      "id": "jq94md52vk80",
+      "name": "Azure Infrastructure health: azure-francecentral",
+      "group_id": "43y8w1v036sy",
+      "status": "up"
+    },
+    {
+      "id": "v7x4cbmww521",
+      "name": "APM connectivity: AWS af-south-1",
+      "group_id": "p4djt4v4xs3p",
+      "status": "up"
+    },
+    {
+      "id": "26m2d5g3ztzb",
+      "name": "Elasticsearch connectivity: AWS eu-south-1",
+      "group_id": "px1x3pn1m41y",
+      "status": "up"
+    },
+    {
+      "id": "t3mmr2z84fjz",
+      "name": "APM connectivity: Azure azure-southafricanorth",
+      "group_id": "5knsshh2t0y6",
+      "status": "up"
+    },
+    {
+      "id": "nnf947dbs1gb",
+      "name": "Kibana connectivity: Azure azure-canadacentral",
+      "group_id": "0d3hyh1c46rj",
+      "status": "up"
+    },
+    {
+      "id": "l42w0xd1txnt",
+      "name": "Kibana connectivity: Azure azure-brazilsouth",
+      "group_id": "jpwqltcngxl5",
+      "status": "up"
+    },
+    {
+      "id": "t4jvsykztckq",
+      "name": "North America - US West",
+      "group_id": "pcc6z9tr8hs4",
+      "status": "up"
+    },
+    {
+      "id": "rz1zzpvnckms",
+      "name": "Elastic Docker Registry",
+      "group_id": "hl0xnsyvk5ml",
+      "status": "up"
+    },
+    {
+      "id": "89hl6dnxjxzb",
+      "name": "Kibana connectivity: GCP me-west1",
+      "group_id": "0ckb9j2nm1rh",
+      "status": "up"
+    },
+    {
+      "id": "sxssk493w1wj",
+      "name": "AWS Infrastructure health: eu-north-1",
+      "group_id": "513887r2w0tx",
+      "status": "up"
+    },
+    {
+      "id": "y62dpx14rdpn",
+      "name": "GCP Infrastructure health: europe-west9",
+      "group_id": "6tmkz4cf4x1p",
+      "status": "up"
+    },
+    {
+      "id": "54r2lhnnscsx",
+      "name": "App Search connectivity: Azure azure-southeastasia",
+      "group_id": "18w75m750982",
+      "status": "up"
+    },
+    {
+      "id": "q8fhns12j850",
+      "name": "Elasticsearch connectivity: AWS us-west-1",
+      "group_id": "z20zlfbt11k5",
+      "status": "up"
+    },
+    {
+      "id": "dms6rlcjwghc",
+      "name": "Elasticsearch connectivity: AWS us-west-2",
+      "group_id": "4v71fnycqb40",
+      "status": "up"
+    },
+    {
+      "id": "wt1zd6fvwvvh",
+      "name": "Kibana connectivity: GCP us-central1",
+      "group_id": "6yy6b3yxkk8m",
+      "status": "up"
+    },
+    {
+      "id": "47s8pgzcc120",
+      "name": "Kibana connectivity: GCP us-west1",
+      "group_id": "19cwgcpx10wg",
+      "status": "up"
+    },
+    {
+      "id": "4myhx52kv5b8",
+      "name": "Kibana connectivity: AWS sa-east-1",
+      "group_id": "w56yq2p5z3gm",
+      "status": "up"
+    },
+    {
+      "id": "ttgn0bkdm08y",
+      "name": "APM connectivity: GCP europe-west1",
+      "group_id": "kgwy73zypxc5",
+      "status": "up"
+    },
+    {
+      "id": "jct4wmt0lqp4",
+      "name": "APM connectivity: GCP europe-west3",
+      "group_id": "1dj42gfgxjl2",
+      "status": "up"
+    },
+    {
+      "id": "fsr9l34lsxwn",
+      "name": "APM connectivity: AWS ap-northeast-1",
+      "group_id": "bf2gjylwq6pl",
+      "status": "up"
+    },
+    {
+      "id": "91mvbcq6gnw2",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS ap-southeast-1",
+      "group_id": "dl8pdyf9hpc3",
+      "status": "up"
+    },
+    {
+      "id": "6ts0gtsddznq",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS us-east-1",
+      "group_id": "26lmjtwxgkk6",
+      "status": "up"
+    },
+    {
+      "id": "s9gmfbnx8fw6",
+      "name": "AWS Infrastructure health: eu-west-2",
+      "group_id": "ln2xlkrf38zk",
+      "status": "up"
+    },
+    {
+      "id": "4kbvjk77jw1m",
+      "name": "Elasticsearch connectivity: AWS eu-central-1",
+      "group_id": "521kq7sx14g0",
+      "status": "up"
+    },
+    {
+      "id": "2q1g6qzs5whn",
+      "name": "AWS Infrastructure health: eu-west-1",
+      "group_id": "jytl0h21fycc",
+      "status": "up"
+    },
+    {
+      "id": "p8jrrrswct5w",
+      "name": "AWS Infrastructure health: eu-west-3",
+      "group_id": "91nhznd6y26z",
+      "status": "up"
+    },
+    {
+      "id": "yyzz7zrjzb3t",
+      "name": "AWS Infrastructure health: ap-south-1",
+      "group_id": "3x774tkjqy2q",
+      "status": "up"
+    },
+    {
+      "id": "3v0jth1h74my",
+      "name": "Kibana connectivity: AWS ap-east-1",
+      "group_id": "rfghy568t0w5",
+      "status": "up"
+    },
+    {
+      "id": "lkghtb8nz9p9",
+      "name": "AWS Infrastructure health: us-east-2",
+      "group_id": "08rggr481pzg",
+      "status": "up"
+    },
+    {
+      "id": "vmsxnvb6bq8g",
+      "name": "APM connectivity: AWS ca-central-1",
+      "group_id": "t388kp18fmbc",
+      "status": "up"
+    },
+    {
+      "id": "7l4bfsy5bfpr",
+      "name": "GCP Infrastructure Health: us-east4",
+      "group_id": "zt6nsn2hb3bb",
+      "status": "up"
+    },
+    {
+      "id": "tktybjctgmyb",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): GCP us-east1",
+      "group_id": "h2l73ks4x733",
+      "status": "up"
+    },
+    {
+      "id": "kt7g4gxd9xl7",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): Azure azure-eastus",
+      "group_id": "l4m1ws1gvs6f",
+      "status": "up"
+    },
+    {
+      "id": "ynkvbvvwmx9w",
+      "name": "Elasticsearch connectivity: Azure azure-northeurope",
+      "group_id": "11ptzg92kfdb",
+      "status": "up"
+    },
+    {
+      "id": "d3cm0xgqqpvk",
+      "name": "Elasticsearch connectivity: Azure azure-francecentral",
+      "group_id": "43y8w1v036sy",
+      "status": "up"
+    },
+    {
+      "id": "kq9bh2src444",
+      "name": "AWS Infrastructure health: me-south-1",
+      "group_id": "k2f3mbxddm2t",
+      "status": "down"
+    },
+    {
+      "id": "xzr6qzl21dv6",
+      "name": "Azure Infrastructure health: azure-centralindia",
+      "group_id": "fp9hhtx5zq53",
+      "status": "up"
+    },
+    {
+      "id": "hwnclf77fvmy",
+      "name": "APM connectivity: Azure azure-brazilsouth",
+      "group_id": "jpwqltcngxl5",
+      "status": "up"
+    },
+    {
+      "id": "0slptkzt6s0f",
+      "name": "South America - Brazil",
+      "group_id": "pcc6z9tr8hs4",
+      "status": "up"
+    },
+    {
+      "id": "m8zclpxxm83w",
+      "name": "Elasticsearch connectivity: AWS eu-north-1",
+      "group_id": "513887r2w0tx",
+      "status": "up"
+    },
+    {
+      "id": "lldd0nznb8jh",
+      "name": "Elastic Downloads",
+      "group_id": "hl0xnsyvk5ml",
+      "status": "up"
+    },
+    {
+      "id": "2nsxynl9wl6b",
+      "name": "Enterprise Search connectivity: Azure azure-southeastasia",
+      "group_id": "18w75m750982",
+      "status": "up"
+    },
+    {
+      "id": "sh0vnq5nqgxl",
+      "name": "Elasticsearch connectivity: AWS eu-west-1",
+      "group_id": "jytl0h21fycc",
+      "status": "up"
+    },
+    {
+      "id": "gyw827z7fkyy",
+      "name": "Elasticsearch connectivity: AWS us-east-1",
+      "group_id": "26lmjtwxgkk6",
+      "status": "up"
+    },
+    {
+      "id": "spy7rch22kg0",
+      "name": "Elasticsearch connectivity: AWS ap-southeast-1",
+      "group_id": "dl8pdyf9hpc3",
+      "status": "up"
+    },
+    {
+      "id": "kwxcwqc4t3bj",
+      "name": "Elasticsearch connectivity: AWS ap-southeast-2",
+      "group_id": "mfzcpgk5jk63",
+      "status": "up"
+    },
+    {
+      "id": "rc457nclz1hp",
+      "name": "Kibana connectivity: AWS us-west-1",
+      "group_id": "z20zlfbt11k5",
+      "status": "up"
+    },
+    {
+      "id": "3lb1287grwj8",
+      "name": "Kibana connectivity: AWS us-west-2",
+      "group_id": "4v71fnycqb40",
+      "status": "up"
+    },
+    {
+      "id": "bdsmqyf9x6nf",
+      "name": "APM connectivity: GCP us-central1",
+      "group_id": "6yy6b3yxkk8m",
+      "status": "up"
+    },
+    {
+      "id": "5rgccfdkkkn0",
+      "name": "APM connectivity: GCP us-west1",
+      "group_id": "19cwgcpx10wg",
+      "status": "up"
+    },
+    {
+      "id": "v9j0kdxr2p8v",
+      "name": "APM connectivity: AWS sa-east-1",
+      "group_id": "w56yq2p5z3gm",
+      "status": "up"
+    },
+    {
+      "id": "27nv7zb1nrm0",
+      "name": "Elasticsearch connectivity: AWS eu-west-2",
+      "group_id": "ln2xlkrf38zk",
+      "status": "up"
+    },
+    {
+      "id": "ln15ctz2qv95",
+      "name": "AWS EC2 Health: ap-northeast-1",
+      "group_id": "bf2gjylwq6pl",
+      "status": "up"
+    },
+    {
+      "id": "yrjp5zj1tdhr",
+      "name": "APM connectivity: Azure azure-francecentral",
+      "group_id": "43y8w1v036sy",
+      "status": "up"
+    },
+    {
+      "id": "4y3m3tbhcf41",
+      "name": "Elasticsearch connectivity: GCP asia-northeast3",
+      "group_id": "f98mb8flhr56",
+      "status": "up"
+    },
+    {
+      "id": "ld3yg3fhsb3n",
+      "name": "Elasticsearch connectivity: AWS me-south-1",
+      "group_id": "k2f3mbxddm2t",
+      "status": "down"
+    },
+    {
+      "id": "gszs7nndqrmf",
+      "name": "APM connectivity: Azure azure-canadacentral",
+      "group_id": "0d3hyh1c46rj",
+      "status": "up"
+    },
+    {
+      "id": "z03l35xjnh8k",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): Azure azure-centralindia",
+      "group_id": "fp9hhtx5zq53",
+      "status": "up"
+    },
+    {
+      "id": "y0c3lg2b27c8",
+      "name": "Kibana connectivity: Azure azure-southafricanorth",
+      "group_id": "5knsshh2t0y6",
+      "status": "up"
+    },
+    {
+      "id": "k1hn3cfxy11p",
+      "name": "APM connectivity: GCP me-west1",
+      "group_id": "0ckb9j2nm1rh",
+      "status": "up"
+    },
+    {
+      "id": "mhw6qb4zp601",
+      "name": "AWS Infrastructure health: eu-central-2",
+      "group_id": "w403vhxg3ts8",
+      "status": "up"
+    },
+    {
+      "id": "807rfrtphqtf",
+      "name": "GCP Infrastructure health: asia-southeast2",
+      "group_id": "2hm3vf5c2bhp",
+      "status": "up"
+    },
+    {
+      "id": "5xsst3y274y7",
+      "name": "APM connectivity: GCP europe-west9",
+      "group_id": "6tmkz4cf4x1p",
+      "status": "up"
+    },
+    {
+      "id": "9c1fwnr1gnbj",
+      "name": "Elastic website - elastic.co",
+      "group_id": "hl0xnsyvk5ml",
+      "status": "up"
+    },
+    {
+      "id": "g0lrl9kp59yd",
+      "name": "Deployment logging: Azure azure-southeastasia",
+      "group_id": "18w75m750982",
+      "status": "up"
+    },
+    {
+      "id": "7j03pk62kpc1",
+      "name": "Snapshot Storage Infrastructure (S3): ap-northeast-1",
+      "group_id": "bf2gjylwq6pl",
+      "status": "up"
+    },
+    {
+      "id": "r0sc5hflhf3d",
+      "name": "Kibana connectivity: AWS us-east-1",
+      "group_id": "26lmjtwxgkk6",
+      "status": "up"
+    },
+    {
+      "id": "03fqr49d2wt2",
+      "name": "Kibana connectivity: AWS eu-west-1",
+      "group_id": "jytl0h21fycc",
+      "status": "up"
+    },
+    {
+      "id": "lr12h7h1w2ds",
+      "name": "Kibana connectivity: AWS ap-southeast-1",
+      "group_id": "dl8pdyf9hpc3",
+      "status": "up"
+    },
+    {
+      "id": "60msks13pymz",
+      "name": "APM connectivity: AWS us-west-1",
+      "group_id": "z20zlfbt11k5",
+      "status": "up"
+    },
+    {
+      "id": "4zt2p9srdg7z",
+      "name": "APM connectivity: AWS us-west-2",
+      "group_id": "4v71fnycqb40",
+      "status": "up"
+    },
+    {
+      "id": "l743sbgl8fb8",
+      "name": "Kibana connectivity: AWS eu-west-2",
+      "group_id": "ln2xlkrf38zk",
+      "status": "up"
+    },
+    {
+      "id": "whtqgp4mq75l",
+      "name": "Elasticsearch connectivity: GCP europe-west1",
+      "group_id": "kgwy73zypxc5",
+      "status": "up"
+    },
+    {
+      "id": "rr5rd1fxffll",
+      "name": "AWS Infrastructure health: eu-south-1",
+      "group_id": "px1x3pn1m41y",
+      "status": "up"
+    },
+    {
+      "id": "rr1rlv5bs6b0",
+      "name": "Kibana connectivity: AWS me-south-1",
+      "group_id": "k2f3mbxddm2t",
+      "status": "down"
+    },
+    {
+      "id": "b3b5lcqk6slv",
+      "name": "AutoOps",
+      "group_id": "hl0xnsyvk5ml",
+      "status": "up"
+    },
+    {
+      "id": "tgzn657x6mwg",
+      "name": "Deployment metrics: Azure azure-southeastasia",
+      "group_id": "18w75m750982",
+      "status": "up"
+    },
+    {
+      "id": "j8ykfsqksvvf",
+      "name": "APM connectivity: AWS us-east-1",
+      "group_id": "26lmjtwxgkk6",
+      "status": "up"
+    },
+    {
+      "id": "b6n8d1n23my2",
+      "name": "APM connectivity: AWS eu-west-1",
+      "group_id": "jytl0h21fycc",
+      "status": "up"
+    },
+    {
+      "id": "y4b9fsttdl3p",
+      "name": "APM connectivity: AWS ap-southeast-1",
+      "group_id": "dl8pdyf9hpc3",
+      "status": "up"
+    },
+    {
+      "id": "ty8q6mkmb74l",
+      "name": "APM connectivity: AWS ap-southeast-2",
+      "group_id": "mfzcpgk5jk63",
+      "status": "up"
+    },
+    {
+      "id": "5mt8z5w35x1r",
+      "name": "APM connectivity: AWS eu-west-2",
+      "group_id": "ln2xlkrf38zk",
+      "status": "up"
+    },
+    {
+      "id": "vmbfy0k1ndpg",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS af-south-1",
+      "group_id": "p4djt4v4xs3p",
+      "status": "up"
+    },
+    {
+      "id": "1gnn649fg8f9",
+      "name": "Deployment orchestration (Create/Edit/Restart/Delete): AWS eu-south-1",
+      "group_id": "px1x3pn1m41y",
+      "status": "up"
+    },
+    {
+      "id": "lkg6x9k0gny2",
+      "name": "Elastic Inference Service",
+      "group_id": "hl0xnsyvk5ml",
+      "status": "up"
+    },
+    {
+      "id": "2pdwb09h05b6",
+      "name": "AWS ec2-ap-northeast-2",
+      "group_id": "wyw3g4wg2fyl",
+      "status": "up"
+    },
+    {
+      "id": "t7h5q48r9xsv",
+      "name": "AWS s3-ap-northeast-2",
+      "group_id": "wyw3g4wg2fyl",
+      "status": "up"
+    },
+    {
+      "id": "7wf6y4f1hspd",
+      "name": "App Search connectivity: AWS ap-southeast-1",
+      "group_id": "dl8pdyf9hpc3",
+      "status": "up"
+    },
+    {
+      "id": "btr2g2rxt22q",
+      "name": "Kibana connectivity: AWS ap-southeast-2",
+      "group_id": "mfzcpgk5jk63",
+      "status": "up"
+    },
+    {
+      "id": "ql3w8h8tkpng",
+      "name": "Enterprise Search connectivity: AWS ap-southeast-1",
+      "group_id": "dl8pdyf9hpc3",
+      "status": "up"
+    },
+    {
+      "id": "3mlmly7n1mpz",
+      "name": "Serverless - Project Orchestration (Create/Edit/Restart/Delete)",
+      "group_id": "jytl0h21fycc",
+      "status": "up"
+    },
+    {
+      "id": "s9x508ltv083",
+      "name": "Deployment logging: AWS ap-southeast-1",
+      "group_id": "dl8pdyf9hpc3",
+      "status": "up"
+    },
+    {
+      "id": "2gjzhhqdrmzt",
+      "name": "Deployment metrics: AWS ap-southeast-1",
+      "group_id": "dl8pdyf9hpc3",
+      "status": "up"
+    },
+    {
+      "id": "sw61l085lyj3",
+      "name": "Elastic Cloud Serverless",
+      "group_id": null,
+      "status": "up"
+    },
+    {
+      "id": "p1vjk8y2yddw",
+      "name": "Elastic Cloud Connect",
+      "group_id": null,
+      "status": "up"
+    }
+  ]
+}
